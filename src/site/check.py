@@ -1,0 +1,147 @@
+"""Whole-site integrity check for madebyparadox.com.
+
+Run before every push:   python3 src/site/check.py
+GitHub runs it on every push and pull request (.github/workflows/site-check.yml).
+Exit code 1 = something is broken. Each problem says what to do.
+"""
+import os, re, sys, subprocess, tempfile, filecmp
+from pathlib import Path
+from html.parser import HTMLParser
+
+ROOT = Path(__file__).resolve().parents[2]
+DOMAIN = 'madebyparadox.com'
+errors, warnings = [], []
+def err(m): errors.append(m)
+def warn(m): warnings.append(m)
+
+# ---------- content model (from the generator, the single source of truth) ----------
+src = (ROOT / 'src/site/build.py').read_text()
+ns = {'__file__': str(ROOT / 'src/site/build.py')}
+exec(src[:src.index("CSS = r'''")], ns)
+APPS, SERVICES = ns['APPS'], ns['SERVICES']
+ALL = APPS + SERVICES
+
+# ---------- HTML parsing ----------
+class P(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.refs, self.ids, self.meta = [], set(), {}
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if 'id' in a: self.ids.add(a['id'])
+        for k in ('href', 'src'):
+            if a.get(k) is not None and tag != 'base': self.refs.append((tag, k, a[k]))
+        if tag == 'meta' and a.get('name'): self.meta[a['name']] = a.get('content', '')
+
+SKIP_DIRS = {'.git', 'src', 'node_modules', '.github'}
+pages = [p for p in ROOT.rglob('*.html') if not (set(p.relative_to(ROOT).parts) & SKIP_DIRS)]
+parsed = {}
+for p in pages:
+    h = P()
+    try: h.feed(p.read_text(errors='replace'))
+    except Exception as e: err(f'{p.relative_to(ROOT)}: HTML could not be parsed ({e})')
+    parsed[p] = h
+
+def resolve(page, url):
+    url = url.split('#')[0].split('?')[0]
+    if not url: return page
+    t = (ROOT / url.lstrip('/')) if url.startswith('/') else (page.parent / url)
+    t = Path(os.path.normpath(t))
+    if t.is_dir() or url.endswith('/'): t = t / 'index.html'
+    return t
+
+# ---------- 1. every internal link and asset exists ----------
+EXTERNAL = re.compile(r'^(https?:|mailto:|tel:|data:|blob:|javascript:|//)', re.I)
+for page, h in parsed.items():
+    rel = page.relative_to(ROOT)
+    for tag, attr, url in h.refs:
+        if not url or EXTERNAL.match(url) or '${' in url or '{{' in url: continue
+        if url.startswith('#'):
+            frag = url[1:]
+            if frag and frag not in h.ids: err(f'{rel}: link to "#{frag}" but no element has id="{frag}" on this page')
+            continue
+        t = resolve(page, url)
+        if not t.exists(): err(f'{rel}: broken {attr} "{url}" (nothing at /{t.relative_to(ROOT) if ROOT in t.parents else t})')
+        elif '#' in url and t.suffix == '.html':
+            frag = url.split('#', 1)[1].split('?')[0]
+            th = parsed.get(t)
+            if frag and th and frag not in th.ids: err(f'{rel}: link "{url}" points to #{frag}, which does not exist on that page')
+
+# ---------- 2. required site structure ----------
+cname = ROOT / 'CNAME'
+if not cname.exists() or cname.read_text().strip() != DOMAIN: err(f'CNAME must exist and contain exactly "{DOMAIN}" (without it GitHub Pages drops the custom domain)')
+if not (ROOT / '.nojekyll').exists(): err('.nojekyll is missing (GitHub Pages would hide folders starting with _)')
+for f in ('index.html', '404.html', 'assets/site.css'):
+    if not (ROOT / f).exists(): err(f'{f} is missing')
+home = ROOT / 'index.html'
+home_links = {resolve(home, u) for _, a, u in parsed.get(home, P()).refs if a == 'href' and not EXTERNAL.match(u or '')}
+for a in ALL:
+    pg = ROOT / a['k'] / 'index.html'
+    if not pg.exists(): err(f'/{a["k"]}/ page for {a["name"]} is missing: run python3 src/site/build.py'); continue
+    if pg not in home_links: err(f'home page does not link to /{a["k"]}/ ({a["name"]})')
+    t = pg.read_text()
+    if f'--c:{a["col"]}' not in t: err(f'/{a["k"]}/ does not use its brand colour {a["col"]}')
+    if f'paradox-wordmark-{a["k"]}' not in t: err(f'/{a["k"]}/ header logo is not the {a["name"]}-coloured PARADOX wordmark')
+    if a.get('open'):
+        app = resolve(pg, a['open'])
+        if not app.exists(): err(f'{a["name"]} page links to its app at {a["open"]} but the app is not there')
+for p in [home, ROOT / '404.html'] + [ROOT / a['k'] / 'index.html' for a in ALL]:
+    if p.exists():
+        t = p.read_text(); rel = p.relative_to(ROOT)
+        if 'by-paradox' not in t: err(f'{rel}: missing the "by PARADOX" sign-off in the footer')
+        if 'hello@madebyparadox.com' not in t: err(f'{rel}: missing the hello@madebyparadox.com contact')
+        if 'paradox-wordmark' not in t: err(f'{rel}: missing the PARADOX wordmark in the header')
+
+# motion-lab variants must stay out of search engines
+for p in (ROOT / 'v').rglob('*.html') if (ROOT / 'v').exists() else []:
+    if 'noindex' not in parsed[p].meta.get('robots', ''): err(f'{p.relative_to(ROOT)}: motion-lab page must have <meta name="robots" content="noindex">')
+
+# ---------- 3. generated pages match the generator (no hand edits) ----------
+def regen(script, env_key, rel_out, include):
+    with tempfile.TemporaryDirectory() as tmp:
+        env = dict(os.environ, **{env_key: tmp})
+        r = subprocess.run([sys.executable, str(ROOT / script)], env=env, capture_output=True, text=True)
+        if r.returncode: err(f'{script} failed to run:\n{r.stderr.strip()[-800:]}'); return
+        for f in Path(tmp).rglob('*'):
+            if f.is_dir() or not include(f): continue
+            rel = f.relative_to(tmp); live = ROOT / rel_out / rel
+            if not live.exists(): err(f'/{rel_out / rel} is missing: run python3 {script}')
+            elif not filecmp.cmp(f, live, shallow=False):
+                err(f'/{(rel_out / rel).as_posix()} differs from what {script} generates. Someone edited the generated file by hand: put the change in {script} and rebuild')
+try:
+    import shapely  # noqa: F401  (needed by the variants generator)
+    have_shapely = True
+except ImportError:
+    have_shapely = False
+regen('src/site/build.py', 'SITE_OUT', Path('.'), lambda f: f.suffix in ('.html', '.css') or f.name in ('CNAME',))
+if have_shapely: regen('src/site/variants.py', 'VARIANTS_OUT', Path('v'), lambda f: f.suffix == '.html')
+else: warn('shapely not installed, so motion-lab pages were not compared with their generator (pip install shapely)')
+
+# ---------- 4. nothing deleted by accident ----------
+base = os.environ.get('CHECK_BASE')
+try:
+    if not base:
+        base = subprocess.run(['git', 'rev-parse', 'HEAD~1'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    if base:
+        d = subprocess.run(['git', 'diff', '--name-only', '--diff-filter=D', f'{base}', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.split()
+        msg = subprocess.run(['git', 'log', '-1', '--pretty=%B'], cwd=ROOT, capture_output=True, text=True).stdout
+        if d:
+            text = 'files deleted in this change:\n  ' + '\n  '.join(d[:30]) + ('\n  …' if len(d) > 30 else '')
+            if '[allow-delete]' in msg: warn(text + '\n  (allowed by [allow-delete] in the commit message)')
+            else: err(text + '\n  If this is on purpose, put [allow-delete] in the commit message. Never delete files another chat or app owns.')
+except FileNotFoundError:
+    pass
+
+# ---------- 5. size limits ----------
+for f in ROOT.rglob('*'):
+    if f.is_file() and '.git' not in f.parts and f.stat().st_size > 50 * 1024 * 1024:
+        err(f'{f.relative_to(ROOT)} is {f.stat().st_size // 1048576} MB. Put big downloads in GitHub Releases, not the site')
+
+# ---------- report ----------
+print(f'Checked {len(pages)} HTML pages, {len(ALL)} products/services.')
+for w in warnings: print('WARNING:', w)
+for e in errors: print('ERROR:', e)
+if os.environ.get('GITHUB_ACTIONS'):
+    for w in warnings: print(f'::warning::{w.splitlines()[0]}')
+    for e in errors: print(f'::error::{e.splitlines()[0]}')
+print('RESULT:', 'FAIL' if errors else 'PASS', f'({len(errors)} errors, {len(warnings)} warnings)')
+sys.exit(1 if errors else 0)
