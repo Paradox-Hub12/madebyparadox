@@ -1,4 +1,6 @@
 @font-face{font-family:"Bricolage";src:url(/assets/fonts/BricolageGrotesque-Variable.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Chakra Petch";src:url(/assets/fonts/ChakraPetch-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Chakra Petch";src:url(/assets/fonts/ChakraPetch-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Inter";src:url(/assets/fonts/Inter-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(/assets/fonts/JetBrainsMono-Variable.woff2) format("woff2");font-weight:100 800;font-display:swap}
 :root{--surface:#F6F3EC;--raised:#FFFFFF;--ink:#16141A;--muted:#5F5A66;--line:#E2DDD3;--orange:#FF5B1F;--orange-text:#C2410C;--soft:#FFE4D6}
@@ -10,7 +12,8 @@ a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 .over{font:600 12px/16px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-h1,h2,h3{font-family:Bricolage,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.02}
+h3{font-weight:600}
 h1{font-size:clamp(40px,7vw,72px)}
 h2{font-size:clamp(28px,4vw,40px)}
 h3{font-size:20px;line-height:1.3}
