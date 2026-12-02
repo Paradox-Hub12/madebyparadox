@@ -27,7 +27,7 @@ header.top nav a:hover{color:var(--ink)}
 .hero h1 .dot{color:var(--orange)}
 .hero .lead{margin-top:18px}
 section{padding:64px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:20px;margin-top:28px}
 .card{display:flex;flex-direction:column;gap:18px;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:24px;text-decoration:none;transition:transform .15s,border-color .15s}
 .card:hover{transform:translateY(-2px);border-color:var(--c)}
 .card .icon{width:64px;height:64px}
@@ -43,7 +43,16 @@ section{padding:64px 0}
 .apphero .icon{width:168px;height:168px}
 .apphero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
 .apphero .plat{font:500 13px "JetBrains Mono",monospace;color:var(--muted)}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
 @media (max-width:720px){.apphero{grid-template-columns:1fr}.apphero .icon{width:96px;height:96px;order:-1}}
+.brandline{font:600 13px/16px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--orange-text));margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:28px;counter-reset:st}
+.steps div{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:20px}
+.steps div::before{counter-increment:st;content:'0' counter(st);font:600 13px "JetBrains Mono",monospace;color:var(--c)}
+.steps h3{margin-top:6px}.steps p{color:var(--muted);margin-top:4px}
+.secthead{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+.secthead p{color:var(--muted);max-width:420px}
 .feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px 32px;margin-top:28px}
 .feats div{border-top:3px solid var(--c);padding-top:14px}
 .feats p{color:var(--muted);margin-top:4px}
