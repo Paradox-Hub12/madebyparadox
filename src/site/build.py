@@ -134,7 +134,8 @@ h2{font-size:clamp(28px,4vw,40px)}
 h3{font-size:20px;line-height:1.3}
 .lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:560px}
 header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-header.top .home img{height:26px;width:auto}
+header.top .home img{height:44px;width:auto}
+@media (max-width:640px){header.top{gap:14px}header.top .home img{height:32px}header.top nav{gap:12px;font-size:13px}}
 header.top nav{display:flex;gap:20px;font-weight:600;font-size:14px}
 header.top nav a{text-decoration:none;color:var(--muted)}
 header.top nav a:hover{color:var(--ink)}
@@ -182,7 +183,7 @@ section{padding:64px 0}
 @media (max-width:720px){.about{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);padding:40px 0 56px;margin-top:24px}
 footer .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-footer .sign img{height:18px;width:auto}
+footer .sign img{height:22px;width:auto}
 footer small{color:var(--muted);font-size:14px}
 footer a{color:var(--c,var(--orange-text))}
 '''
@@ -191,7 +192,7 @@ def pic(light, dark, alt, cls=''):
     return (f'<img class="{cls} lt" src="/assets/img/{light}" alt="{alt}">'
             f'<img class="{cls} dk" src="/assets/img/{dark}" alt="" aria-hidden="true">')
 
-def page(title, desc, body, path, accent=None, sign=('by-paradox.svg', 'by-paradox-reverse.svg'), key=None):
+def page(title, desc, body, path, accent=None, sign=('made-by-paradox-inline.svg', 'made-by-paradox-inline-reverse.svg'), key=None):
     sfx = f'-{key}' if key else ''
     canon = f'https://{DOMAIN}{path}'
     style = f' style="--c:{accent}"' if accent else ''
@@ -215,13 +216,13 @@ def page(title, desc, body, path, accent=None, sign=('by-paradox.svg', 'by-parad
 </head>
 <body{style}>
 <div class="wrap">
-<header class="top"><a class="home" href="/" aria-label="Paradox home">{pic(f'paradox-wordmark{sfx}.svg',f'paradox-wordmark{sfx}-reverse.svg','PARADOX')}</a><nav>{nav}</nav></header>
+<header class="top"><a class="home" href="/" aria-label="Paradox home">{pic(f'made-by-paradox-stacked{sfx}.svg',f'made-by-paradox-stacked{sfx}-reverse.svg','Made by Paradox')}</a><nav>{nav}</nav></header>
 </div>
 <main>
 {body}
 </main>
 <footer><div class="wrap row">
-<div class="sign">{pic(sign[0], sign[1], 'by PARADOX')}</div>
+<div class="sign">{pic(sign[0], sign[1], 'Made by Paradox')}</div>
 <small>Apps and services by Paradox. Say hello: <a href="mailto:{EMAIL}">{EMAIL}</a> · © 2026 Paradox</small>
 </div></footer>
 </body>
@@ -296,7 +297,7 @@ def app(a, service=False):
 </section>
 {extra_sec}
 </div>"""
-    sign = (f"by-paradox-{a['k']}.svg", f"by-paradox-{a['k']}-reverse.svg")
+    sign = (f"made-by-paradox-inline-{a['k']}.svg", f"made-by-paradox-inline-{a['k']}-reverse.svg")
     out = page(f"{a['name']} · {a['line']}", f"{a['name']}: {a['short']} By Paradox.", body, f"/{a['k']}/", a['col'], sign, a['k'])
     extra = f'<style>@media (prefers-color-scheme:dark){{body{{--c:{a["colD"]} !important}}}}</style>'
     return out.replace('</head>', extra + '\n</head>')

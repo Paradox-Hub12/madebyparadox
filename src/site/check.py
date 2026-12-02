@@ -80,16 +80,16 @@ for a in ALL:
     if pg not in home_links: err(f'home page does not link to /{a["k"]}/ ({a["name"]})')
     t = pg.read_text()
     if f'--c:{a["col"]}' not in t: err(f'/{a["k"]}/ does not use its brand colour {a["col"]}')
-    if f'paradox-wordmark-{a["k"]}' not in t: err(f'/{a["k"]}/ header logo is not the {a["name"]}-coloured PARADOX wordmark')
+    if f'made-by-paradox-stacked-{a["k"]}' not in t: err(f'/{a["k"]}/ header logo is not the {a["name"]}-coloured MADE BY PARADOX logo')
     if a.get('open'):
         app = resolve(pg, a['open'])
         if not app.exists(): err(f'{a["name"]} page links to its app at {a["open"]} but the app is not there')
 for p in [home, ROOT / '404.html'] + [ROOT / a['k'] / 'index.html' for a in ALL]:
     if p.exists():
         t = p.read_text(); rel = p.relative_to(ROOT)
-        if 'by-paradox' not in t: err(f'{rel}: missing the "by PARADOX" sign-off in the footer')
+        if 'made-by-paradox-inline' not in t: err(f'{rel}: missing the inline MADE BY PARADOX sign-off in the footer')
         if 'hello@madebyparadox.com' not in t: err(f'{rel}: missing the hello@madebyparadox.com contact')
-        if 'paradox-wordmark' not in t: err(f'{rel}: missing the PARADOX wordmark in the header')
+        if 'made-by-paradox-stacked' not in t: err(f'{rel}: missing the stacked MADE BY PARADOX logo in the header')
 
 # motion-lab variants must stay out of search engines
 for p in (ROOT / 'v').rglob('*.html') if (ROOT / 'v').exists() else []:

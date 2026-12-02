@@ -5,7 +5,7 @@ This repo **is** the live website (GitHub Pages → https://madebyparadox.com). 
 ## Who owns what
 | Path | Owner | How to change it |
 |---|---|---|
-| `index.html`, `404.html`, `/<product or service>/index.html`, `assets/site.css`, `assets/img/paradox-wordmark-*`, `by-paradox-*`, `paradox-mark-*` (per-page colours) | **Website chat** | Edit `src/site/build.py`, then run it. **Never hand-edit these files**: the next rebuild overwrites them and the check fails. |
+| `index.html`, `404.html`, `/<product or service>/index.html`, `assets/site.css`, `assets/img/paradox-wordmark-*`, `by-paradox-*`, `paradox-mark-*` (per-page colours; `made-by-paradox-*` come from `src/brand/madeby.py`) | **Website chat** | Edit `src/site/build.py`, then run it. **Never hand-edit these files**: the next rebuild overwrites them and the check fails. |
 | `v/` (motion lab: variants A, B, C) | Website chat | Edit `src/site/variants.py` (pages) or `v/*.css`, `v/*.js` (motion), then run `python3 src/site/variants.py`. |
 | `/<app>/app/` (e.g. `/staple/app/`) | **That app's chat** | Anything inside its own folder. Nothing outside it. |
 | `assets/img/*` base logos, `assets/fonts/` | Brand | Generate with `src/brand/` scripts; follow the brand guide. |
@@ -17,7 +17,7 @@ This repo **is** the live website (GitHub Pages → https://madebyparadox.com). 
 3. **App chats: prefer a pull request.** Put your app in `/<app>/app/`. If the product page needs a new button or text (e.g. "Open JustX"), add the fields to that app's entry in `src/site/build.py` (see `open`, `privacy`, `hint` on JustStaple) and rebuild. Don't edit the page HTML.
 4. **Run the check before every push:** `python3 src/site/check.py` (needs Python 3.12+, plus `pip install shapely`). It must say `RESULT: PASS`. GitHub runs it again on every push and pull request and flags failures with a red ✗.
 5. **Big files** (installers, .exe, .zip) go in GitHub Releases, not the site. Nothing over 50 MB.
-6. **Brand:** follow the Paradox brand guide (colours, boxy logos, "JUST" in mono, "by PARADOX" footer on every page, "Just what you need." under each tagline, pay-what-you-feel pricing). App colours: Staple #F23B3B, Grade #0F9A4B, Flix #FFC21A (text #B07D00), Forge #2F7BF5, Craft #9B5CF6, Draft #0A968F, Figure #E0368F.
+6. **Brand:** follow the Paradox brand guide (colours, boxy logos, "JUST" in mono, MADE BY PARADOX logo (stacked in headers, inline in footers; generate with `src/brand/madeby.py`), "Just what you need." under each tagline, pay-what-you-feel pricing). App colours: Staple #F23B3B, Grade #0F9A4B, Flix #FFC21A (text #B07D00), Forge #2F7BF5, Craft #9B5CF6, Draft #0A968F, Figure #E0368F.
 
 ## Adding a new product or service
 1. Add an entry to `APPS` or `SERVICES` in `src/site/build.py` (key, name, colours, line, short, about, feats, platform).
