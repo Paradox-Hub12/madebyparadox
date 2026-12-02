@@ -1,4 +1,5 @@
-"""Builds the live madebyparadox.com pages (home, 404, product + service pages, site.css, per-page logo colours).
+"""Builds the live madebyparadox.com pages: home, Products, Services, one page per app/service, About, Contact,
+Privacy Policy, Terms of Use, Disclaimer & Copyright, Site map, 404, assets/site.css + site.js, sitemap.xml, robots.txt.
 Run from anywhere:  python3 src/site/build.py
 Content (names, taglines, features, prices) lives in APPS / SERVICES below. Edit here, never in the HTML."""
 import os, html
@@ -131,206 +132,374 @@ def hint_html(a):
     return a['hint']
 
 
-CSS = r'''
-@font-face{font-family:"Bricolage";src:url(/assets/fonts/BricolageGrotesque-Variable.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Chakra Petch";src:url(/assets/fonts/ChakraPetch-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Chakra Petch";src:url(/assets/fonts/ChakraPetch-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Inter";src:url(/assets/fonts/Inter-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url(/assets/fonts/JetBrainsMono-Variable.woff2) format("woff2");font-weight:100 800;font-display:swap}
-:root{--surface:#F6F3EC;--raised:#FFFFFF;--ink:#16141A;--muted:#5F5A66;--line:#E2DDD3;--orange:#FF5B1F;--orange-text:#C2410C;--soft:#FFE4D6}
-@media (prefers-color-scheme:dark){:root{--surface:#121016;--raised:#1C1A21;--ink:#F3EFE7;--muted:#A8A2AE;--line:#2E2B33;--orange:#FF6A33;--orange-text:#FF8A5C;--soft:#3A1E14}}
-*{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--surface);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
-a{color:inherit}
-img{display:block;max-width:100%}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-.over{font:600 12px/16px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.02}
-h3{font-weight:600}
-h1{font-size:clamp(40px,7vw,72px)}
-h2{font-size:clamp(28px,4vw,40px)}
-h3{font-size:20px;line-height:1.3}
-.lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:560px}
-header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-header.top .home img{height:44px;width:auto}
-@media (max-width:640px){header.top{gap:14px}header.top .home img{height:32px}header.top nav{gap:12px;font-size:13px}}
-header.top nav{display:flex;gap:20px;font-weight:600;font-size:14px}
-header.top nav a{text-decoration:none;color:var(--muted)}
-header.top nav a:hover{color:var(--ink)}
-.dk{display:none}
-@media (prefers-color-scheme:dark){.lt{display:none}.dk{display:block}}
-.hero{padding:72px 0 64px;border-bottom:1px solid var(--line)}
-.hero .mark{width:120px;height:120px;margin-bottom:32px}
-.hero h1 .dot{color:var(--orange)}
-.hero .lead{margin-top:18px}
-section{padding:64px 0}
-.grid{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:20px;margin-top:28px}
-.card{display:flex;flex-direction:column;gap:18px;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:24px;text-decoration:none;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-2px);border-color:var(--c)}
-.card .icon{width:64px;height:64px}
-.card .lock{height:22px;width:auto;align-self:flex-start}
-.card p{color:var(--muted)}
-.card .go{margin-top:auto;font:600 13px "JetBrains Mono",monospace;color:var(--c)}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;padding:12px 20px;border-radius:12px;text-decoration:none;border:0;cursor:pointer}
-.btn.primary{background:var(--c,var(--orange));color:#16141A}
-.btn.ghost{border:1px solid var(--line);color:var(--ink);background:transparent}
-.btn[aria-disabled=true]{opacity:.55;cursor:default}
-.apphero{padding:56px 0 48px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
-.apphero .lock{height:clamp(34px,6vw,56px);width:auto;margin-bottom:24px}
-.apphero .icon{width:168px;height:168px}
-.apphero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
-.apphero .plat{font:500 13px "JetBrains Mono",monospace;color:var(--muted)}
-@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:620px){.grid{grid-template-columns:1fr}}
-@media (max-width:720px){.apphero{grid-template-columns:1fr}.apphero .icon{width:96px;height:96px;order:-1}}
-.apphero .hint{margin-top:14px;font-size:14px;color:var(--muted);max-width:52ch}
-.brandline{font:600 13px/16px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--orange-text));margin-top:12px}
-.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:28px;counter-reset:st}
-.steps div{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:20px}
-.steps div::before{counter-increment:st;content:'0' counter(st);font:600 13px "JetBrains Mono",monospace;color:var(--c)}
-.steps h3{margin-top:6px}.steps p{color:var(--muted);margin-top:4px}
-.promise{margin-top:24px;border-left:4px solid var(--c,var(--orange));background:var(--raised);border-radius:0 12px 12px 0;padding:18px 22px;max-width:620px}
-.promise p{color:var(--muted);margin-top:4px}
-.price .small{color:var(--muted);font-size:14px;margin-top:12px;max-width:560px}
-.secthead{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
-.secthead p{color:var(--muted);max-width:420px}
-.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px 32px;margin-top:28px}
-.feats div{border-top:3px solid var(--c);padding-top:14px}
-.feats p{color:var(--muted);margin-top:4px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-@media (max-width:720px){.about{grid-template-columns:1fr}}
-footer{border-top:1px solid var(--line);padding:40px 0 56px;margin-top:24px}
-footer .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-footer .sign img{height:22px;width:auto}
-footer small{color:var(--muted);font-size:14px}
-footer a{color:var(--c,var(--orange-text))}
-'''
+# ===================== PAGE TEMPLATES (content above, layout below) =====================
+# Design: dark, one live accent colour, a hand of playing cards that deals out into Products and Services,
+# dealt-card menus, colour curtain between pages. Styles and behaviour: src/site/style/ (built into assets/).
+import sys, hashlib
+sys.path.insert(0, str(ROOT / 'src/brand'))
+from boxy import boxword          # needs shapely: pip install shapely
+e = html.escape
+STYLE = ROOT / 'src/site/style'
+UPDATED = '2 December 2026'       # shown on the Privacy, Terms and Disclaimer pages
 
-def pic(light, dark, alt, cls=''):
-    return (f'<img class="{cls} lt" src="/assets/img/{light}" alt="{alt}">'
-            f'<img class="{cls} dk" src="/assets/img/{dark}" alt="" aria-hidden="true">')
+for a in APPS: a['svc'], a['learn'] = False, False
+for a in SERVICES: a['svc'], a['learn'] = True, False
+for a in LEARN: a['svc'], a['learn'] = False, True
+KIND = {'staple': 'PDF tool', 'grade': 'Answer-sheet grading', 'flix': 'Movie & TV library', 'know': 'Online classes',
+        'forge': 'Websites', 'craft': 'Apps & software', 'draft': 'Documents & design', 'figure': 'Data & analysis'}
+for a in APPS + SERVICES + LEARN:
+    a['kind'] = ('Service' if a['svc'] else 'Product') + ' · ' + KIND.get(a['k'], a['name'][4:])
+ALLM = APPS + LEARN + SERVICES                     # JustKnow sits under Products for now
+GROUPS = {
+    'products': dict(title='Products', h='Apps and classes you can use.', p='One job each. Open them in your browser, download them, or join a class. Pay what you feel.', items=APPS + LEARN),
+    'services': dict(title='Services', h='Made for you.', p='Tell us what you need and we make it. Pay what you feel, or nothing if you don’t like it.', items=SERVICES),
+}
+JUSTON = {'flix': '#7A5600'}   # JUST on a coloured curtain: paper, except on yellow
+LEAD = 'Small apps that each do one job properly, made-to-order websites, apps, documents and analysis, and online classes. All made with passion. Simple on the surface, obsessive underneath.'
+WHY_H = 'Made for the love of it.'
+WHY_P = 'Every app and every service here comes from the same place: passion for making things properly. Someone needs something, and making it well is the fun part. That’s why the apps do one job without the clutter, and why the services have no price list.'
+FOOTER_LINKS = [('About', '/about/'), ('Contact', '/contact/'), ('Privacy Policy', '/privacy/'), ('Terms of Use', '/terms/'),
+                ('Disclaimer & Copyright', '/disclaimer/'), ('Site map', '/site-map/')]
 
-def page(title, desc, body, path, accent=None, sign=('made-by-paradox-inline.svg', 'made-by-paradox-inline-reverse.svg'), key=None):
+# ---------- boxy app names, inline (fill = currentColor, square stop = app colour) ----------
+def _d(g):
+    out = ''
+    for p in ([g] if g.geom_type == 'Polygon' else list(g.geoms)):
+        for ring in [p.exterior, *p.interiors]:
+            out += 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in list(ring.coords)[:-1]) + 'Z'
+    return out
+NAMES = {}
+for a in ALLM:
+    g, w = boxword(a['name'][4:].upper()); NAMES[a['k']] = (_d(g), w)
+def name_svg(k, cls='nm', dot='var(--c)'):
+    d, w = NAMES[k]
+    return (f'<svg class="{cls}" viewBox="0 0 {w+30:.0f} 88" aria-hidden="true" focusable="false" style="--ar:{(w+30)/88:.3f}">'
+            f'<path d="{d}" fill="currentColor"/><rect x="{w+10:.0f}" y="68" width="20" height="20" fill="{dot}"/></svg>')
+
+def inline_logo(name, cls):
+    """The MADE BY PARADOX logo inline, so MADE BY and the X follow the page's live accent colour."""
+    t = open(IMG_SRC + name).read()
+    return t.replace('fill="#FF5B1F"', 'fill="currentColor"').replace('role="img"', f'class="{cls}" role="img"', 1)
+
+def words(text):
+    return ' '.join(f'<span class="w"><span style="--i:{i}">{w}</span></span>' for i, w in enumerate(text.split(' ')))
+
+def breathe_words(t):
+    out, i, ws = [], 0, t.split(' ')
+    for wi, w in enumerate(ws):
+        chars = ''.join(f'<span class="ch" style="--i:{i+j}">{ch}</span>' for j, ch in enumerate(w)); i += len(w) + 1
+        out.append(f'<span class="wd" aria-hidden="true">{chars}{"<span class=dot>.</span>" if wi == len(ws) - 1 else ""}</span>')
+    return ' '.join(out)
+
+def lockup(a):
+    """JUST in the app colour, the name in paper, square stop in the app colour."""
+    return f'<span class="lk" aria-hidden="true"><span class="jw"><span class="j">JUST</span></span>{name_svg(a["k"])}</span>'
+
+def corner(a, where='br'):
+    return f'<span class="idx {where}" aria-hidden="true"><img src="/assets/img/just{a["k"]}-icon.svg" alt=""></span>'
+
+def card(a, i):
+    """A playing card: the app's square icon as the corner mark (a small mirrored one opposite), then the app."""
+    return (f'<a class="pc" href="/{a["k"]}/" data-card="{a["k"]}" data-name="{a["name"]}" style="--c:{a["colD"]};--i:{i}">'
+            f'<span class="face">{corner(a)}<img class="ic" src="/assets/img/just{a["k"]}-icon.svg" alt="">'
+            f'<span class="sr">{a["name"]}: </span>{lockup(a)}<span class="sh">{a["short"]}</span>'
+            f'<span class="go">Open <span class="arr">→</span></span></span></a>')
+
+def mini(a, i):
+    return (f'<a class="mcard" href="/{a["k"]}/" data-mcard="{a["k"]}" style="--c:{a["colD"]};--i:{i}">'
+            f'<span class="mface"><img class="ic" src="/assets/img/just{a["k"]}-icon.svg" alt="">'
+            f'<span class="sr">{a["name"]}: </span>{lockup(a)}<span class="sh">{a["short"]}</span></span></a>')
+
+CHEV = '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+def mega(g):
+    G = GROUPS[g]
+    return (f'<div class="mega" id="mega-{g}" data-mega="{g}" role="region" aria-label="{G["title"]}" style="--n:{len(G["items"])}">'
+            f'<div class="mintro"><p class="over">{G["title"]}</p><p class="mh">{G["h"]}</p><p class="mp">{G["p"]}</p>'
+            f'<a class="mall" href="/{g}/">All {G["title"].lower()} <span class="arr">→</span></a></div>'
+            f'<div class="mcards">{"".join(mini(a, i) for i, a in enumerate(G["items"]))}</div></div>')
+
+def bundle(names):
+    return '\n'.join((STYLE / n).read_text().rstrip() for n in names) + '\n'
+SITE_CSS, SITE_JS = bundle(['base.css', 'site.css']), bundle(['motion.js', 'site.js'])
+VER = hashlib.sha1((SITE_CSS + SITE_JS).encode()).hexdigest()[:8]   # browsers fetch changed files at once
+
+# ---------- the shell every page shares ----------
+def page(title, desc, body, path, key=None, bodycls='', accent=None):
     sfx = f'-{key}' if key else ''
-    canon = f'https://{DOMAIN}{path}'
-    style = f' style="--c:{accent}"' if accent else ''
-    nav = '<a href="/#products">Products</a><a href="/#services">Services</a><a href="mailto:'+EMAIL+'">Contact</a>'
+    style = f' style="--c:{accent};--accent:{accent};--g1:{accent};--g2:{accent}"' if accent else ''
+    names = ''.join(f'<span data-k="{x["k"]}" data-c="{x["colD"]}" data-j="{JUSTON.get(x["k"], "#F6F3EC")}">{name_svg(x["k"], "nm", "currentColor")}</span>' for x in ALLM)
+    mob = ''.join(f'<p class="over">{GROUPS[g]["title"]}</p><div class="mcards">{"".join(mini(a, i) for i, a in enumerate(GROUPS[g]["items"]))}</div><a class="mall" href="/{g}/">All {g} <span class="arr">→</span></a>' for g in GROUPS)
+    dd = lambda g: (f'<div class="dd" data-dd="{g}"><a class="ddl" href="/{g}/">{GROUPS[g]["title"]}</a>'
+                    f'<button type="button" class="ddb" aria-expanded="false" aria-controls="mega-{g}" aria-label="Show {g}">{CHEV}</button></div>')
+    links = ''.join(f'<a href="{u}">{t}</a>' for t, u in FOOTER_LINKS)
     return f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)}</title>
-<meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{canon}">
-<meta property="og:title" content="{html.escape(title)}">
-<meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:url" content="{canon}">
-<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121016" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="https://{DOMAIN}{path}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="https://{DOMAIN}{path}">
+<meta name="theme-color" content="#0E0D11">
 <link rel="icon" href="/assets/img/paradox-mark{sfx}.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/ChakraPetch-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={VER}">
+<script src="/assets/site.js?v={VER}" defer></script>
 </head>
-<body{style}>
-<div class="wrap">
-<header class="top"><a class="home" href="/" aria-label="Made by Paradox home">{pic(f'made-by-paradox-stacked{sfx}.svg',f'made-by-paradox-stacked{sfx}-reverse.svg','Made by Paradox')}</a><nav>{nav}</nav></header>
-</div>
-<main>
+<body class="vm {bodycls}"{style}>
+<div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="home" href="/" aria-label="Made by Paradox: home">{inline_logo('made-by-paradox-stacked-reverse.svg', 'mbp')}</a>
+<nav class="mnav" aria-label="Main">{dd('products')}{dd('services')}<a href="/contact/">Contact</a></nav>
+<button type="button" class="menub" aria-expanded="false" aria-controls="mob"><span>Menu</span><i></i></button>
+</header>
+{mega('products')}{mega('services')}
+<div class="mob" id="mob" role="dialog" aria-label="Menu" aria-modal="true">{mob}<a class="mcontact" href="/contact/">Contact · {EMAIL}</a></div>
+<main id="main">
 {body}
 </main>
-<footer><div class="wrap row">
-<div class="sign">{pic(sign[0], sign[1], 'Made by Paradox')}</div>
-<small>Apps, services and learning, made by Paradox. Say hello: <a href="mailto:{EMAIL}">{EMAIL}</a> · © 2026 Made by Paradox</small>
-</div></footer>
+<footer class="foot"><div class="row">
+<div class="sign">{inline_logo('made-by-paradox-inline-reverse.svg', 'mbi')}</div>
+<nav class="flinks" aria-label="About this site">{links}<button type="button" class="cookieb" aria-haspopup="dialog">Cookie settings</button></nav>
+</div>
+<div class="frow2"><small>Apps, services and learning. Made by Paradox. Say hello: <a href="mailto:{EMAIL}">{EMAIL}</a> · © 2026 Made by Paradox</small></div>
+</footer>
+<dialog class="cookie" aria-labelledby="ck-h"><h2 id="ck-h">No cookies here<span class="dot">.</span></h2>
+<p>This site doesn’t use cookies, analytics, ads or trackers, so there’s nothing to switch on or off.</p>
+<p>While a tab is open, it keeps two small notes in your browser: the last card you opened and where you were on the page, so Back takes you to the same spot. They never leave your device and disappear when you close the tab.</p>
+<p class="done">Cleared.</p>
+<div class="acts"><button type="button" class="btn ghost ck-clear">Clear them now</button><button type="button" class="btn ck-close">Close</button></div></dialog>
+<div class="curtain" aria-hidden="true"><div class="cin"><span class="just">JUST</span><span class="cname"></span></div></div>
+<template id="names">{names}</template>
 </body>
 </html>
 '''
 
-def cardgrid(items):
-    return ''.join(f"""<a class="card" href="/{a['k']}/" style="--c:{a['col']}">
-<img class="icon" src="/assets/img/just{a['k']}-icon.svg" alt="">
-{pic(f"just{a['k']}-lockup.svg", f"just{a['k']}-lockup-reverse.svg", a['name'], 'lock')}
-<p>{a['short']}</p>
-<span class="go">Take a look →</span>
-</a>""" for a in items)
-
+# ---------- home ----------
 def home():
-    body = f"""<div class="wrap">
-<section class="hero">
-{pic('paradox-mark.svg','paradox-mark-reverse.svg','','mark')}
-<p class="over">Made by Paradox · apps, services, learning</p>
-<h1 style="margin-top:12px">Just what you need<span class="dot">.</span></h1>
-<p class="lead">Small apps that each do one job properly, and made-to-order websites, apps, documents and analysis. All made with passion. Simple on the surface, obsessive underneath.</p>
+    rows = ''.join(f'<span class="row" style="--c:{a["colD"]}" data-k="{a["k"]}">{name_svg(a["k"])}</span>' for a in ALLM * 3)
+    data = ''.join(f'<span data-k="{a["k"]}" data-c="{a["colD"]}" data-kind="{e(a["kind"])}" data-line="{e(a["line"])}" data-name="{a["name"]}"></span>' for a in ALLM)
+    pips = ''.join(f'<button type="button" class="pip" data-go="{i}" style="--c:{a["colD"]}" aria-label="Show {a["name"]}"></button>' for i, a in enumerate(ALLM))
+    def grp(g, off):
+        G = GROUPS[g]
+        cards = ''.join(card(a, i + off) for i, a in enumerate(G['items']))
+        return (f'<div class="grp" id="{g}"><a class="ghead" href="/{g}/"><span class="gt">{G["title"]}<span class="dot">.</span></span>'
+                f'<span class="gs">{G["h"]} <span class="all">See all <span class="arr">→</span></span></span></a><div class="cards r{len(G["items"])}">{cards}</div></div>')
+    why = ' '.join(f'<span class="ww">{w}</span>' for w in WHY_P.split(' '))
+    a0 = ALLM[0]
+    body = f'''<section class="mhero wrap">
+<div class="hl">
+<p class="over">Made by Paradox · apps, services and learning</p>
+<h1 class="breathe" aria-label="Just what you need.">{breathe_words("Just what you need")}</h1>
+<p class="lead">{LEAD}</p>
+<div class="acts"><a class="btn" href="#deck" data-jump="products">See everything <span class="arr">↓</span></a><a class="btn ghost" href="/contact/">Start a project</a></div>
+</div>
+<div class="hr">
+<div class="drum" aria-hidden="true"><span class="jw"><span class="just">JUST</span></span><span class="win"><span class="reel">{rows}</span></span></div>
+<div class="sinfo" aria-live="polite"><p class="over skind">{a0["kind"]}</p><p class="sline">{a0["line"]}</p><a class="sopen" href="/{a0["k"]}/" data-scard="{a0["k"]}" style="--c:{a0["colD"]}">Open {a0["name"]} <span class="arr">→</span></a></div>
+<div class="pips">{pips}</div>
+<div hidden class="sdata">{data}</div>
+</div>
 </section>
-<section id="products">
-<div class="secthead"><div><p class="over">Products</p><h2 style="margin-top:8px">Apps and classes you can use.</h2></div><p>One job each. Open them in your browser, download them, or join a class.</p></div>
-<div class="grid" style="--cols:4">{cardgrid(APPS + LEARN)}</div>
+<section class="deck" id="deck" aria-label="Products and services">
+<div class="stage">
+<div class="dtitle" aria-hidden="true"><h2>Pick a card<span class="dot">.</span></h2><p>Hover to look closer. Scroll to deal them out.</p></div>
+<div class="board">{grp('products', 0)}{grp('services', len(GROUPS['products']['items']))}</div>
+</div>
 </section>
-<section id="services" style="border-top:1px solid var(--line)">
-<div class="secthead"><div><p class="over">Services</p><h2 style="margin-top:8px">Made for you.</h2></div><p>Tell us what you need. We make it, from the first idea to the finished thing. Then you pay what you feel it\u2019s worth, or nothing if you don\u2019t like it.</p></div>
-<div class="grid" style="--cols:4">{cardgrid(SERVICES)}</div>
-</section>
-<section id="why" style="border-top:1px solid var(--line)">
-<p class="over">Why</p>
-<h2 style="margin-top:8px">Made for the love of it<span style="color:var(--orange)">.</span></h2>
-<p class="lead" style="margin-top:14px">Every app and every service here comes from the same place: passion for making things properly. Someone needs something, and making it well is the fun part. That\u2019s why the apps do one job without the clutter, and why the services have no price list.</p>
-</section>
-</div>"""
-    return page('Made by Paradox · Just what you need.', 'Small apps that each do one job, websites, apps, documents and analysis made for you, and online classes. Made by Paradox.', body, '/')
+<section class="sec why" id="why"><div class="wrap"><p class="over">Why</p><h2>{WHY_H}</h2><p class="scrub">{why}</p></div></section>'''
+    return page('Made by Paradox · Just what you need.', 'Small apps that each do one job, websites, apps, documents and analysis made for you, and online classes. Made by Paradox.', body, '/', bodycls='is-home')
 
-def app(a, service=False, learn=False):
-    feats = ''.join(f'<div><h3>{t}</h3><p>{d}</p></div>' for t, d in a['feats'])
-    if service:
-        acts = f"""<a class="btn primary" href="mailto:{EMAIL}?subject={a['name']}%20project">Start a project</a>
-<a class="btn ghost" href="/#services">Other services</a>"""
-        steps = ''.join(f'<div><h3>{t}</h3><p>{d}</p></div>' for t, d in STEPS)
-        extra_sec = f"""<section style="border-top:1px solid var(--line)"><p class="over">How it works</p><div class="steps">{steps}</div></section>
-<section class="price" style="border-top:1px solid var(--line)"><p class="over">Price</p><h2 style="margin-top:8px">Pay what you feel.</h2><p class="lead" style="margin-top:14px">We do this because we love making things, not for the money. So there\u2019s no price list. It\u2019s up to you: pay what the work is worth to you, even if that\u2019s the bare minimum. Almost free is fine. We do the job properly either way.</p><div class="promise"><h3>Don\u2019t like it? Pay nothing. Keep it anyway.</h3><p>If what we make isn\u2019t for you, you owe us nothing for the work, and it\u2019s still yours to keep.</p></div><p class="small">The only exception: things we buy in your name, like a domain or paid hosting, are paid at cost, because they belong to you. We always ask before buying anything.</p></section>"""
-        what = "What’s included"
-    elif learn:
-        acts = f"""<a class="btn primary" href="{a['site'][1]}">{a['site'][0]}</a>
-{extra_buttons(a)}"""
-        extra_sec = ''
-        what = 'What’s inside'
-    else:
-        acts = f"""<a class="btn primary" href="{a['open']}">Open {a['name']}</a>
-{extra_buttons(a)}""" if a.get('open') else f"""<a class="btn primary" aria-disabled="true" role="link">Download · coming soon</a>
-<a class="btn ghost" href="mailto:{EMAIL}?subject={a['name']}">Tell me when it’s out</a>"""
-        extra_sec = """<section class="price" style="border-top:1px solid var(--line)"><p class="over">Price</p><h2 style="margin-top:8px">Pay what you feel.</h2><p class="lead" style="margin-top:14px">Made for the love of it, not for the money. Use it, and if it helps, pay what it\u2019s worth to you.</p><div class="promise"><h3>Don\u2019t like it? Pay nothing. Keep it anyway.</h3><p>No trial that runs out, no features locked away.</p></div></section>"""
-        what = 'What it does'
-    body = f"""<div class="wrap">
-<section class="apphero">
-<div>
-{pic(f"just{a['k']}-lockup.svg", f"just{a['k']}-lockup-reverse.svg", a['name'], 'lock')}
-<h1>{a['line']}</h1>
+# ---------- Products / Services pages ----------
+PRICE_PRODUCT = ('<section class="sec price"><div class="wrap"><p class="over">Price</p><h2 data-reveal>Pay what you feel.</h2><p class="lead" style="margin-top:14px">Made for the love of it, not for the money. Use it, and if it helps, pay what it’s worth to you.</p>'
+                 '<div class="promise" data-reveal><h3>Don’t like it? Pay nothing. Keep it anyway.</h3><p>No trial that runs out, no features locked away.</p></div></div></section>')
+PRICE_SERVICE = ('<section class="sec price"><div class="wrap"><p class="over">Price</p><h2 data-reveal>Pay what you feel.</h2><p class="lead" style="margin-top:14px">We do this because we love making things, not for the money. So there’s no price list. It’s up to you: pay what the work is worth to you, even if that’s the bare minimum. Almost free is fine. We do the job properly either way.</p>'
+                 '<div class="promise" data-reveal><h3>Don’t like it? Pay nothing. Keep it anyway.</h3><p>If what we make isn’t for you, you owe us nothing for the work, and it’s still yours to keep.</p></div>'
+                 '<p class="small">The only exception: things we buy in your name, like a domain or paid hosting, are paid at cost, because they belong to you. We always ask before buying anything.</p></div></section>')
+def steps_sec():
+    st = ''.join(f'<div data-reveal style="--i:{i}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(STEPS))
+    return f'<section class="sec"><div class="wrap"><p class="over">How it works</p><div class="steps">{st}</div></div></section>'
+
+def group(g):
+    G = GROUPS[g]; other = 'services' if g == 'products' else 'products'; O = GROUPS[other]
+    cards = ''.join(card(a, i) for i, a in enumerate(G['items']))
+    extra = steps_sec() + PRICE_SERVICE if g == 'services' else PRICE_PRODUCT
+    body = f'''<section class="ghero wrap">
+<a class="backlink" href="/#deck" data-mback><span>←</span> Home</a>
+<p class="over">{G["title"]} · {len(G["items"])}</p>
+<h1 class="words">{words(G["title"])}<span class="dot">.</span></h1>
+<p class="gsub">{G["h"]}</p>
+<p class="lead">{G["p"]}</p>
+</section>
+<section class="wrap"><div class="cards dealt r{len(G['items'])}">{cards}</div></section>
+{extra}
+<section class="sec"><div class="wrap"><a class="cross" href="/{other}/"><span class="over">Also made by Paradox</span><span class="ct">{O["title"]}<span class="dot">.</span></span><span class="cs">{O["h"]} <span class="arr">→</span></span></a></div></section>'''
+    return page(f'{G["title"]} · Made by Paradox', G['p'], body, f'/{g}/', bodycls=f'is-group is-{g}')
+
+# ---------- one page per app / service ----------
+def actions(a):
+    if a['svc']:
+        return (f'<a class="btn" href="mailto:{EMAIL}?subject={a["name"]}%20project">Start a project <span class="arr">→</span></a>'
+                f'<a class="btn ghost" href="/services/">Other services</a><span class="plat">{a["platform"]}</span>')
+    if a['learn']:
+        return f'<a class="btn" href="{a["site"][1]}">{a["site"][0]} <span class="arr">→</span></a>{extra_buttons(a)}<span class="plat">{a["platform"]}</span>'
+    if a.get('open'):
+        hint = f'<p class="hint" style="flex:0 0 100%;font-size:14px;color:var(--muted);margin:2px 0 0"><span style="display:block;max-width:52ch">{hint_html(a)}</span></p>' if a.get('hint') else ''
+        return f'<a class="btn" href="{a["open"]}">Open {a["name"]} <span class="arr">→</span></a>{extra_buttons(a)}<span class="plat">{a["platform"]}</span>{hint}'
+    return (f'<a class="btn" aria-disabled="true" role="link">Download · coming soon</a>'
+            f'<a class="btn ghost" href="mailto:{EMAIL}?subject={a["name"]}">Tell me when it’s out</a><span class="plat">{a["platform"]}</span>')
+
+def sections(a):
+    feats = ''.join(f'<div data-reveal style="--i:{i}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(a['feats']))
+    what = 'What’s inside' if a['learn'] else 'What’s included' if a['svc'] else 'What it does'
+    out = f'<section class="sec"><div class="wrap"><p class="over">{what}</p><div class="feats">{feats}</div></div></section>'
+    if a['svc']: return out + steps_sec() + PRICE_SERVICE
+    return out if a['learn'] else out + PRICE_PRODUCT
+
+def app(a):
+    n = ALLM[(ALLM.index(a) + 1) % len(ALLM)]; g = 'services' if a['svc'] else 'products'
+    body = f'''<section class="dhero"><div class="wrap dgrid">
+<div class="dcopy">
+<a class="backlink" href="/{g}/" data-mback><span>←</span> All {g}</a>
+<p class="over kind">{a['kind']}</p>
+<div class="dname">{lockup(a)}<span class="sr">{a['name']}</span></div>
+<h1 class="words">{words(a['line'])}</h1>
 <p class="brandline">Just what you need.</p>
 <p class="lead" style="margin-top:18px">{a['about']}</p>
-<div class="acts">
-{acts}
-<span class="plat">{a['platform']}</span>
+<div class="acts">{actions(a)}</div>
 </div>
-{('<p class="hint">' + hint_html(a) + '</p>') if a.get('hint') else ''}
+<div class="bigcard" aria-hidden="true" style="--c:{a['colD']}"><span class="face">{corner(a, 'tl')}{corner(a)}<img class="ic" src="/assets/img/just{a['k']}-icon.svg" alt="">{lockup(a)}<span class="glare"></span></span></div>
+</div></section>
+{sections(a)}
+<section class="sec nextsec"><div class="wrap"><p class="over">Next up</p>
+<a class="nextcard" href="/{n['k']}/" data-card="{n['k']}" data-next style="--c:{n['colD']}">
+<img class="ic" src="/assets/img/just{n['k']}-icon.svg" alt="">
+<span class="meta"><span class="sr">{n['name']}: </span>{lockup(n)}<span class="short">{n['line']}</span></span>
+<span class="go">Open <span class="arr">→</span></span></a></div></section>'''
+    return page(f"{a['name']} · {a['line']}", f"{a['name']}: {a['short']} Made by Paradox.", body, f"/{a['k']}/", a['k'], 'is-detail', a['colD'])
+
+# ---------- plain pages (footer links) ----------
+def doc(path, over, title, inner, desc, updated=False):
+    up = f'<p class="updated">Last updated {UPDATED}</p>' if updated else ''
+    body = f'''<section class="doc wrap">
+<a class="backlink" href="/"><span>←</span> Home</a>
+<p class="over" style="margin-top:22px">{over}</p>
+<h1 class="words">{words(title)}<span class="dot">.</span></h1>{up}
+<div class="prose">{inner}</div>
+</section>'''
+    return page(f'{title} · Made by Paradox', desc, body, path, bodycls='is-page')
+
+def about():
+    prods = ', '.join(a['name'] for a in APPS + LEARN); svcs = ', '.join(a['name'] for a in SERVICES)
+    return doc('/about/', 'About', 'About', f'''
+<p class="lead">Made by Paradox makes things that do one job properly: small apps you can use, work made to order, and online classes.</p>
+<h2>What we make</h2>
+<p><strong>Products</strong> are apps and classes you use yourself: {prods}. <a href="/products/">See the products</a>.</p>
+<p><strong>Services</strong> are things we make for you: {svcs}. Websites, custom apps and tools, documents and decks, spreadsheets and dashboards. <a href="/services/">See the services</a>.</p>
+<h2>Why</h2>
+<p>{WHY_P}</p>
+<h2>How we price</h2>
+<p>Pay what you feel. There’s no price list: you pay what something is worth to you, even if that’s the bare minimum. Don’t like it? Pay nothing and keep it anyway. For services, the only exception is anything we buy in your name, like a domain or paid hosting, which is paid at cost and agreed before we buy it.</p>
+<h2>Say hello</h2>
+<p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a> or use the <a href="/contact/">contact page</a>.</p>''',
+        'About Made by Paradox: small apps, made-to-order work and online classes, made for the love of it.')
+
+def contact():
+    body = f'''<p class="lead">The quickest way to reach us is email. We read everything.</p>
 </div>
-<img class="icon" src="/assets/img/just{a['k']}-icon.svg" alt="{a['name']} icon">
-</section>
-<section>
-<p class="over">{what}</p>
-<div class="feats">{feats}</div>
-</section>
-{extra_sec}
-</div>"""
-    sign = (f"made-by-paradox-inline-{a['k']}.svg", f"made-by-paradox-inline-{a['k']}-reverse.svg")
-    out = page(f"{a['name']} · {a['line']}", f"{a['name']}: {a['short']} Made by Paradox.", body, f"/{a['k']}/", a['col'], sign, a['k'])
-    extra = f'<style>@media (prefers-color-scheme:dark){{body{{--c:{a["colD"]} !important}}}}</style>'
-    return out.replace('</head>', extra + '\n</head>')
+<div class="ctcards">
+<a class="ctcard" href="mailto:{EMAIL}"><p class="over">Email</p><h2>{EMAIL}</h2><p>Questions, feedback on an app, or just hello.</p><span class="go">Write to us →</span></a>
+<a class="ctcard" href="mailto:{EMAIL}?subject=New%20project"><p class="over">Start a project</p><h2>Tell us what you need</h2><p>A website, an app or tool, a document or deck, or help with your numbers.</p><span class="go">Start a project →</span></a>
+</div>
+<div class="prose">
+<h2>What helps in a project email</h2>
+<ul><li>What you need, in a sentence or two.</li><li>When you need it by.</li><li>Anything you already have: examples you like, files, a domain name.</li></ul>
+<p>Then we send back a short plan. You pay what you feel when it’s done, or nothing if you don’t like it. <a href="/services/">How services work</a>.</p>'''
+    return doc('/contact/', 'Contact', 'Contact', body, f'Contact Made by Paradox: {EMAIL}.')
+
+def privacy():
+    return doc('/privacy/', 'Legal', 'Privacy Policy', f'''
+<p class="lead">Short version: this website doesn’t use cookies, analytics, ads or trackers, and it doesn’t collect personal information about you.</p>
+<h2>Who we are</h2>
+<p>madebyparadox.com is run by Made by Paradox. You can reach us at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<h2>What this website collects</h2>
+<p>Nothing that identifies you. There are no sign-ups, forms, cookies, analytics or advertising on this site, and no fonts or scripts are loaded from other companies.</p>
+<p>While a tab is open, the site keeps two small notes in your browser’s session storage: the last card you opened and your scroll position, so Back returns you to the same place. They never leave your device, and your browser deletes them when you close the tab. You can also clear them under <strong>Cookie settings</strong> at the bottom of any page.</p>
+<h2>Hosting</h2>
+<p>The website is hosted by GitHub Pages. Like most web hosts, GitHub may record technical information such as your IP address when your browser asks for a page, to keep the service running and secure. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
+<h2>When you email us</h2>
+<p>If you write to us, we receive your email address and whatever you choose to send. We use it only to reply and, for a project, to do the work you asked for. We don’t sell it, share it for marketing, or add you to a mailing list. Our email is hosted by Zoho Mail. Ask us any time to delete your emails and we will, unless we must keep something for a legal reason.</p>
+<h2>Our apps</h2>
+<p>Each app explains its own privacy. JustStaple runs entirely in your browser: your files never leave your computer (<a href="/staple/app/privacy.html">JustStaple privacy</a>). JustKnow’s classes live on My Rough Pages, a separate site with its own policy.</p>
+<h2>Links to other sites</h2>
+<p>Some links take you to other websites. Their own privacy policies apply there.</p>
+<h2>Children</h2>
+<p>This website doesn’t knowingly collect information from anyone, including children.</p>
+<h2>Changes</h2>
+<p>If this policy changes, we’ll update this page and the date at the top.</p>
+<h2>Questions</h2>
+<p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>''',
+        'How Made by Paradox handles privacy: no cookies, analytics, ads or trackers.', updated=True)
+
+def terms():
+    return doc('/terms/', 'Legal', 'Terms of Use', f'''
+<p class="lead">By using madebyparadox.com and the apps on it, you agree to these terms. They’re written to be read.</p>
+<h2>Using the website</h2>
+<p>You’re welcome to browse, link to and share pages from this site. Please don’t try to break it, overload it, or use it for anything unlawful.</p>
+<h2>Our apps</h2>
+<p>Our apps are free to use. If one helps you, you can pay what you feel, but you never have to. They’re provided as they are: we work hard to make them reliable, but we can’t promise they’ll be free of mistakes or suit every purpose. Keep your own copies of anything important before you change it with an app.</p>
+<h2>Services</h2>
+<p>When you ask us to make something, we agree the details with you in writing (usually by email) before we start: what we’ll make, by when, and anything we need to buy in your name. You pay what you feel when it’s done, or nothing if you don’t like it. Things bought in your name, like a domain or paid hosting, are paid at cost and agreed before we buy them. Once you have paid for or chosen to keep the work, it’s yours to use.</p>
+<h2>Classes</h2>
+<p>JustKnow’s classes are on My Rough Pages, which has its own terms.</p>
+<h2>What belongs to whom</h2>
+<p>The website’s text, design, logos and app names belong to Made by Paradox. See <a href="/disclaimer/">Disclaimer &amp; Copyright</a>. What you make with our apps belongs to you.</p>
+<h2>Other websites</h2>
+<p>We link to some other sites. We’re not responsible for their content or how they work.</p>
+<h2>Liability</h2>
+<p>As far as the law allows, Made by Paradox isn’t liable for any loss or damage that comes from using this website or the apps on it. Nothing in these terms limits rights you have that the law doesn’t allow us to limit.</p>
+<h2>Changes</h2>
+<p>We may update these terms. The date at the top shows the latest version.</p>
+<h2>Questions</h2>
+<p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>''',
+        'Terms of use for madebyparadox.com and Made by Paradox apps.', updated=True)
+
+def disclaimer():
+    return doc('/disclaimer/', 'Legal', 'Disclaimer & Copyright', f'''
+<h2>Disclaimer</h2>
+<p>The information on this website is for general purposes. We keep it accurate and up to date as best we can, but we make no promises that it’s complete or current.</p>
+<p>Our apps are provided as they are, without guarantees. Use them sensibly and keep backups of your files. Classes and learning materials are there to help you learn; they’re not a substitute for your school, teacher or exam board.</p>
+<h2>Copyright</h2>
+<p>© 2026 Made by Paradox. All rights reserved. The text, design, logos (including MADE BY PARADOX and the twisted X), app names (JustStaple, JustGrade, JustFlix, JustKnow, JustForge, JustCraft, JustDraft, JustFigure) and app icons on this site belong to Made by Paradox. Please don’t copy or reuse them without asking. You’re welcome to link to any page.</p>
+<h2>Fonts and open-source parts</h2>
+<p>The site uses the Chakra Petch, Inter and JetBrains Mono typefaces under the SIL Open Font License. Our apps credit the open-source libraries they use on their own credits pages, for example <a href="/staple/app/credits.html">JustStaple’s credits</a>.</p>
+<h2>Spotted something?</h2>
+<p>If you think something here is wrong, or uses your work without credit, write to <a href="mailto:{EMAIL}">{EMAIL}</a> and we’ll look at it quickly.</p>''',
+        'Disclaimer and copyright for madebyparadox.com.', updated=True)
+
+def site_map():
+    li = lambda items: ''.join(f'<li><a href="{u}">{t}</a></li>' for t, u in items)
+    cols = [('Made by Paradox', [('Home', '/'), ('Products', '/products/'), ('Services', '/services/'), ('About', '/about/'), ('Contact', '/contact/')]),
+            ('Products', [(a['name'], f'/{a["k"]}/') for a in APPS + LEARN] + [('Open JustStaple', '/staple/app/')]),
+            ('Services', [(a['name'], f'/{a["k"]}/') for a in SERVICES]),
+            ('The small print', [(t, u) for t, u in FOOTER_LINKS if u not in ('/about/', '/contact/', '/site-map/')])]
+    inner = '</div><div class="smap">' + ''.join(f'<div><h2>{h}</h2><ul>{li(it)}</ul></div>' for h, it in cols) + '</div><div>'
+    return doc('/site-map/', 'Site map', 'Site map', inner, 'Every page on madebyparadox.com.')
 
 def notfound():
-    body = '''<div class="wrap"><section class="hero"><p class="over">404</p><h1 style="margin-top:12px">Nothing here<span class="dot">.</span></h1><p class="lead">That page doesn’t exist. <a href="/">Go to the home page</a>.</p></section></div>'''
-    return page('Not found · Made by Paradox', 'Page not found.', body, '/404')
+    body = '''<section class="doc wrap"><p class="over">404</p><h1 class="words">Nothing here<span class="dot">.</span></h1>
+<div class="prose"><p class="lead">That page doesn’t exist, or it moved.</p><div class="acts"><a class="btn" href="/">Go home <span class="arr">→</span></a><a class="btn ghost" href="/site-map/">Site map</a></div></div></section>'''
+    return page('Not found · Made by Paradox', 'Page not found.', body, '/404.html', bodycls='is-page')
 
-os.makedirs(OUT + '/assets', exist_ok=True)
+# ---------- write everything ----------
+def write(rel, s):
+    path = os.path.join(OUT, rel); os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+    open(path, 'w').write(s)
+
 IMG = OUT + '/assets/img/'
 os.makedirs(IMG, exist_ok=True)
 def recolour(src, dst, pairs):
@@ -344,12 +513,19 @@ for a in APPS + SERVICES + LEARN:
     recolour('paradox-mark.svg', f'paradox-mark-{k}.svg', [('#FF5B1F', cl)])
     recolour('by-paradox.svg', f'by-paradox-{k}.svg', [('#C2410C', cl), ('#FF5B1F', cl)])
     recolour('by-paradox-reverse.svg', f'by-paradox-{k}-reverse.svg', [('#FF8A5C', cd), ('#FF5B1F', cd)])
-open(OUT + '/assets/site.css', 'w').write(CSS.strip() + '\n')
-open(OUT + '/index.html', 'w').write(home())
-open(OUT + '/404.html', 'w').write(notfound())
-for a in APPS + SERVICES + LEARN:
-    os.makedirs(f"{OUT}/{a['k']}", exist_ok=True)
-    open(f"{OUT}/{a['k']}/index.html", 'w').write(app(a, a in SERVICES, a in LEARN))
-open(OUT + '/CNAME', 'w').write(DOMAIN + '\n')
-open(OUT + '/.nojekyll', 'w').write('')
-print('ok')
+
+PAGES = {'index.html': home(), '404.html': notfound(), 'about/index.html': about(), 'contact/index.html': contact(),
+         'privacy/index.html': privacy(), 'terms/index.html': terms(), 'disclaimer/index.html': disclaimer(),
+         'site-map/index.html': site_map()}
+for g in GROUPS: PAGES[f'{g}/index.html'] = group(g)
+for a in ALLM: PAGES[f'{a["k"]}/index.html'] = app(a)
+for rel, s in PAGES.items(): write(rel, s)
+write('assets/site.css', SITE_CSS)
+write('assets/site.js', SITE_JS)
+urls = [r[:-len('index.html')] for r in PAGES if r.endswith('index.html')]
+write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+      + ''.join(f'<url><loc>https://{DOMAIN}/{u}</loc></url>\n' for u in sorted(urls)) + '</urlset>\n')
+write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n')
+write('CNAME', DOMAIN + '\n')
+write('.nojekyll', '')
+print('built', len(PAGES), 'pages')

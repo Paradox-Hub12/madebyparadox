@@ -17,7 +17,7 @@ def warn(m): warnings.append(m)
 # ---------- content model (from the generator, the single source of truth) ----------
 src = (ROOT / 'src/site/build.py').read_text()
 ns = {'__file__': str(ROOT / 'src/site/build.py')}
-exec(src[:src.index("CSS = r'''")], ns)
+exec(src[:src.index("# ===================== PAGE TEMPLATES")], ns)
 APPS, SERVICES = ns['APPS'], ns['SERVICES']
 ALL = APPS + SERVICES + ns.get('LEARN', [])
 
@@ -70,7 +70,9 @@ for page, h in parsed.items():
 cname = ROOT / 'CNAME'
 if not cname.exists() or cname.read_text().strip() != DOMAIN: err(f'CNAME must exist and contain exactly "{DOMAIN}" (without it GitHub Pages drops the custom domain)')
 if not (ROOT / '.nojekyll').exists(): err('.nojekyll is missing (GitHub Pages would hide folders starting with _)')
-for f in ('index.html', '404.html', 'assets/site.css'):
+FOOTER = ['/about/', '/contact/', '/privacy/', '/terms/', '/disclaimer/', '/site-map/']
+GROUP_PAGES = ['/products/', '/services/']
+for f in ['index.html', '404.html', 'assets/site.css', 'assets/site.js', 'sitemap.xml', 'robots.txt'] + [u.strip('/') + '/index.html' for u in FOOTER + GROUP_PAGES]:
     if not (ROOT / f).exists(): err(f'{f} is missing')
 home = ROOT / 'index.html'
 home_links = {resolve(home, u) for _, a, u in parsed.get(home, P()).refs if a == 'href' and not EXTERNAL.match(u or '')}
@@ -79,19 +81,21 @@ for a in ALL:
     if not pg.exists(): err(f'/{a["k"]}/ page for {a["name"]} is missing: run python3 src/site/build.py'); continue
     if pg not in home_links: err(f'home page does not link to /{a["k"]}/ ({a["name"]})')
     t = pg.read_text()
-    if f'--c:{a["col"]}' not in t: err(f'/{a["k"]}/ does not use its brand colour {a["col"]}')
-    if f'made-by-paradox-stacked-{a["k"]}' not in t: err(f'/{a["k"]}/ header logo is not the {a["name"]}-coloured MADE BY PARADOX logo')
+    if f'--accent:{a["colD"]}' not in t: err(f'/{a["k"]}/ does not use its brand colour {a["colD"]} (the page accent drives the header logo, sign-off and links)')
     if a.get('open'):
         app = resolve(pg, a['open'])
         if not app.exists(): err(f'{a["name"]} page links to its app at {a["open"]} but the app is not there')
-for p in [home, ROOT / '404.html'] + [ROOT / a['k'] / 'index.html' for a in ALL]:
+for p in [home, ROOT / '404.html'] + [ROOT / a['k'] / 'index.html' for a in ALL] + [ROOT / u.strip('/') / 'index.html' for u in FOOTER + GROUP_PAGES]:
     if p.exists():
         t = p.read_text(); rel = p.relative_to(ROOT)
-        if 'made-by-paradox-inline' not in t: err(f'{rel}: missing the inline MADE BY PARADOX sign-off in the footer')
+        if 'class="mbi"' not in t: err(f'{rel}: missing the inline MADE BY PARADOX sign-off in the footer')
         if 'hello@madebyparadox.com' not in t: err(f'{rel}: missing the hello@madebyparadox.com contact')
-        if 'made-by-paradox-stacked' not in t: err(f'{rel}: missing the stacked MADE BY PARADOX logo in the header')
+        if 'class="mbp"' not in t: err(f'{rel}: missing the stacked MADE BY PARADOX logo in the header')
+        for u in FOOTER:
+            if f'href="{u}"' not in t: err(f'{rel}: footer is missing its link to {u}')
+        if 'class="cookieb"' not in t: err(f'{rel}: footer is missing "Cookie settings"')
 
-# motion-lab variants must stay out of search engines
+# anything under /v/ (old motion lab, removed 2 Dec 2026) must stay out of search engines
 for p in (ROOT / 'v').rglob('*.html') if (ROOT / 'v').exists() else []:
     if 'noindex' not in parsed[p].meta.get('robots', ''): err(f'{p.relative_to(ROOT)}: motion-lab page must have <meta name="robots" content="noindex">')
 
@@ -108,13 +112,10 @@ def regen(script, env_key, rel_out, include):
             elif not filecmp.cmp(f, live, shallow=False):
                 err(f'/{(rel_out / rel).as_posix()} differs from what {script} generates. Someone edited the generated file by hand: put the change in {script} and rebuild')
 try:
-    import shapely  # noqa: F401  (needed by the variants generator)
-    have_shapely = True
+    import shapely  # noqa: F401  (build.py draws the boxy app names with it)
 except ImportError:
-    have_shapely = False
-regen('src/site/build.py', 'SITE_OUT', Path('.'), lambda f: f.suffix in ('.html', '.css') or f.name in ('CNAME',))
-if have_shapely: regen('src/site/variants.py', 'VARIANTS_OUT', Path('v'), lambda f: f.suffix == '.html')
-else: warn('shapely not installed, so motion-lab pages were not compared with their generator (pip install shapely)')
+    err('shapely is not installed, so the pages cannot be compared with build.py: pip install shapely')
+regen('src/site/build.py', 'SITE_OUT', Path('.'), lambda f: f.suffix in ('.html', '.css', '.js', '.xml', '.txt') or f.name in ('CNAME',))
 
 # ---------- 4. nothing deleted by accident ----------
 base = os.environ.get('CHECK_BASE')
@@ -137,7 +138,7 @@ for f in ROOT.rglob('*'):
         err(f'{f.relative_to(ROOT)} is {f.stat().st_size // 1048576} MB. Put big downloads in GitHub Releases, not the site')
 
 # ---------- report ----------
-print(f'Checked {len(pages)} HTML pages, {len(ALL)} products/services.')
+print(f'Checked {len(pages)} HTML pages, {len(ALL)} products and services.')
 for w in warnings: print('WARNING:', w)
 for e in errors: print('ERROR:', e)
 if os.environ.get('GITHUB_ACTIONS'):

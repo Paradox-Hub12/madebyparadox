@@ -1,73 +1,444 @@
-@font-face{font-family:"Bricolage";src:url(/assets/fonts/BricolageGrotesque-Variable.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Chakra Petch";src:url(/assets/fonts/ChakraPetch-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Chakra Petch";src:url(/assets/fonts/ChakraPetch-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+/* Made by Paradox: shared base (fonts, timing, buttons, reveals, footer, detail blocks). */
 @font-face{font-family:"Inter";src:url(/assets/fonts/Inter-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(/assets/fonts/JetBrainsMono-Variable.woff2) format("woff2");font-weight:100 800;font-display:swap}
-:root{--surface:#F6F3EC;--raised:#FFFFFF;--ink:#16141A;--muted:#5F5A66;--line:#E2DDD3;--orange:#FF5B1F;--orange-text:#C2410C;--soft:#FFE4D6}
-@media (prefers-color-scheme:dark){:root{--surface:#121016;--raised:#1C1A21;--ink:#F3EFE7;--muted:#A8A2AE;--line:#2E2B33;--orange:#FF6A33;--orange-text:#FF8A5C;--soft:#3A1E14}}
+
+:root{
+  /* one set of timing + easing rules for every interaction */
+  --t-press:120ms; --t-quick:200ms; --t-base:360ms; --t-slow:640ms; --t-enter:900ms;
+  --ease-out:cubic-bezier(.16,1,.3,1);      /* arrivals, reveals, hovers */
+  --ease-inout:cubic-bezier(.65,0,.35,1);   /* curtains, things that leave and arrive */
+  --ease-press:cubic-bezier(.3,0,.5,1);     /* presses */
+  --stagger:60ms;
+  --paper:#F6F3EC; --raised:#FFFFFF; --ink:#16141A; --muted:#5F5A66; --line:#E2DDD3;
+  --orange:#FF5B1F; --orange-text:#C2410C;
+  --c:var(--orange);
+}
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--surface);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-img{display:block;max-width:100%}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 .over{font:600 12px/16px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.02}
-h3{font-weight:600}
-h1{font-size:clamp(40px,7vw,72px)}
-h2{font-size:clamp(28px,4vw,40px)}
-h3{font-size:20px;line-height:1.3}
-.lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:560px}
-header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-header.top .home img{height:44px;width:auto}
-@media (max-width:640px){header.top{gap:14px}header.top .home img{height:32px}header.top nav{gap:12px;font-size:13px}}
-header.top nav{display:flex;gap:20px;font-weight:600;font-size:14px}
-header.top nav a{text-decoration:none;color:var(--muted)}
-header.top nav a:hover{color:var(--ink)}
-.dk{display:none}
-@media (prefers-color-scheme:dark){.lt{display:none}.dk{display:block}}
-.hero{padding:72px 0 64px;border-bottom:1px solid var(--line)}
-.hero .mark{width:120px;height:120px;margin-bottom:32px}
-.hero h1 .dot{color:var(--orange)}
-.hero .lead{margin-top:18px}
-section{padding:64px 0}
-.grid{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:20px;margin-top:28px}
-.card{display:flex;flex-direction:column;gap:18px;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:24px;text-decoration:none;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-2px);border-color:var(--c)}
-.card .icon{width:64px;height:64px}
-.card .lock{height:22px;width:auto;align-self:flex-start}
-.card p{color:var(--muted)}
-.card .go{margin-top:auto;font:600 13px "JetBrains Mono",monospace;color:var(--c)}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;padding:12px 20px;border-radius:12px;text-decoration:none;border:0;cursor:pointer}
-.btn.primary{background:var(--c,var(--orange));color:#16141A}
-.btn.ghost{border:1px solid var(--line);color:var(--ink);background:transparent}
-.btn[aria-disabled=true]{opacity:.55;cursor:default}
-.apphero{padding:56px 0 48px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
-.apphero .lock{height:clamp(34px,6vw,56px);width:auto;margin-bottom:24px}
-.apphero .icon{width:168px;height:168px}
-.apphero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
-.apphero .plat{font:500 13px "JetBrains Mono",monospace;color:var(--muted)}
-@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:620px){.grid{grid-template-columns:1fr}}
-@media (max-width:720px){.apphero{grid-template-columns:1fr}.apphero .icon{width:96px;height:96px;order:-1}}
-.apphero .hint{margin-top:14px;font-size:14px;color:var(--muted);max-width:52ch}
-.brandline{font:600 13px/16px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--orange-text));margin-top:12px}
-.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:28px;counter-reset:st}
-.steps div{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:20px}
-.steps div::before{counter-increment:st;content:'0' counter(st);font:600 13px "JetBrains Mono",monospace;color:var(--c)}
-.steps h3{margin-top:6px}.steps p{color:var(--muted);margin-top:4px}
-.promise{margin-top:24px;border-left:4px solid var(--c,var(--orange));background:var(--raised);border-radius:0 12px 12px 0;padding:18px 22px;max-width:620px}
-.promise p{color:var(--muted);margin-top:4px}
-.price .small{color:var(--muted);font-size:14px;margin-top:12px;max-width:560px}
-.secthead{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
-.secthead p{color:var(--muted);max-width:420px}
-.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px 32px;margin-top:28px}
-.feats div{border-top:3px solid var(--c);padding-top:14px}
+h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* skip link + focus: always visible, never animated away */
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none;transition:top var(--t-quick) var(--ease-out)}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(18px,4vw,40px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:color-mix(in srgb,var(--paper) 78%,transparent)}
+.top .home img{height:24px;width:auto}
+.top nav{display:flex;gap:4px;font-weight:600;font-size:14px}
+.top nav a{position:relative;text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:999px;transition:color var(--t-quick) var(--ease-out),background var(--t-quick) var(--ease-out)}
+.top nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.top nav a:active{transform:scale(.96);transition-duration:var(--t-press)}
+.lab{font:600 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+@media (max-width:640px){.top nav a.opt{display:none}.lab{display:none}}
+
+/* buttons: hover lifts, press sinks, focus rings; same timings everywhere */
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px Inter,sans-serif;padding:14px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;background:var(--c);color:#16141A;transition:transform var(--t-quick) var(--ease-out),box-shadow var(--t-quick) var(--ease-out),background var(--t-quick)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px color-mix(in srgb,var(--c) 80%,transparent)}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:var(--t-press);transition-timing-function:var(--ease-press)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn[aria-disabled=true]{opacity:.5;cursor:default;transform:none;box-shadow:none}
+.btn .arr{transition:transform var(--t-quick) var(--ease-out)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* reveal on scroll: shared by all variants */
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity var(--t-slow) var(--ease-out),transform var(--t-slow) var(--ease-out);transition-delay:calc(var(--i,0) * var(--stagger))}
+[data-reveal].in{opacity:1;transform:none}
+
+/* masked word rise for headlines */
+.words .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.words .w>span{display:inline-block;transform:translateY(105%);transition:transform var(--t-enter) var(--ease-out);transition-delay:calc(var(--i,0) * 70ms + 80ms)}
+.ready .words .w>span{transform:none}
+
+/* footer */
+footer.foot{border-top:1px solid var(--line);margin-top:40px}
+footer.foot .row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:36px clamp(18px,4vw,40px) 48px;max-width:1180px;margin:0 auto}
+footer.foot .sign img{height:18px;width:auto}
+footer.foot small{color:var(--muted);font-size:14px}
+footer.foot a{color:var(--c)}
+
+/* shared detail-page blocks */
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 32px;margin-top:28px}
+.feats>div{border-top:3px solid var(--c);padding-top:14px}
+.feats h3{font-size:20px;line-height:1.25}
 .feats p{color:var(--muted);margin-top:4px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-@media (max-width:720px){.about{grid-template-columns:1fr}}
-footer{border-top:1px solid var(--line);padding:40px 0 56px;margin-top:24px}
-footer .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-footer .sign img{height:22px;width:auto}
-footer small{color:var(--muted);font-size:14px}
-footer a{color:var(--c,var(--orange-text))}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:28px;counter-reset:st}
+.steps>div{background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:20px}
+.steps>div::before{counter-increment:st;content:'0' counter(st);font:600 13px "JetBrains Mono",monospace;color:var(--c)}
+.steps h3{font-size:20px;margin-top:6px}.steps p{color:var(--muted);margin-top:4px}
+.promise{margin-top:24px;border-left:4px solid var(--c);background:var(--raised);border-radius:0 14px 14px 0;padding:18px 22px;max-width:640px}
+.promise h3{font-size:20px;line-height:1.25}.promise p{color:var(--muted);margin-top:4px}
+.small{color:var(--muted);font-size:14px;margin-top:12px;max-width:600px}
+.lead{font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--muted);max-width:600px}
+.sec{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line)}
+.brandline{font:600 13px/16px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-top:14px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.plat{font:500 13px "JetBrains Mono",monospace;color:var(--muted)}
+.backlink{display:inline-flex;gap:8px;align-items:center;font:600 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-decoration:none;padding:8px 0}
+.backlink:hover{color:var(--ink)}
+.backlink span{transition:transform var(--t-quick) var(--ease-out)}
+.backlink:hover span{transform:translateX(-4px)}
+
+/* reduced motion: content arrives instantly, nothing pinned or scrubbed */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}
+  [data-reveal]{opacity:1;transform:none}
+  .words .w>span{transform:none}
+}
+
+/* light/dark logo swap + dark tokens (A and C follow the visitor's setting; B is always dark) */
+.dk{display:none}
+@media (prefers-color-scheme:dark){
+  html:not(.dark){--paper:#121016;--raised:#1C1A21;--ink:#F3EFE7;--muted:#A8A2AE;--line:#2E2B33;--orange:#FF6A33;--orange-text:#FF8A5C}
+  html:not(.dark) .lt{display:none} html:not(.dark) .dk{display:block}
+}
+html.dark{--paper:#0E0D11;--raised:#1A1820;--ink:#F3EFE7;--muted:#A8A2AE;--line:#2A2731;--orange:#FF6A33;--orange-text:#FF8A5C;color-scheme:dark}
+html{-webkit-tap-highlight-color:transparent}
+/* Made by Paradox: site styles (built into assets/site.css with base.css). Dark, live accent colour, hand-of-cards deck, dealt-card menus, colour curtain. */
+   A's deck as a hand of playing cards, B's colour curtain and dealt-card dropdowns. */
+.vm{--line:#2A2731;--card:#1C1A22;--card2:#16141B}
+@font-face{font-family:"Chakra Petch";src:url(/assets/fonts/ChakraPetch-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Chakra Petch";src:url(/assets/fonts/ChakraPetch-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+.vm h1,.vm h2,.vm h3{font-family:"Chakra Petch",Inter,sans-serif;font-weight:700;letter-spacing:-.005em}
+.vm .feats h3,.vm .steps h3,.vm .promise h3{font-weight:600}
+
+/* one live accent colour: follows the rolling name or whatever is hovered (fixed to the app colour on app pages) */
+@property --accent{syntax:"<color>";inherits:true;initial-value:#FF6A33}
+body.vm{transition:--accent 700ms var(--ease-out)}
+body.vm:not(.is-detail){--c:var(--accent)}
+.mbp{height:36px;width:auto;color:var(--accent)}
+.mbi{height:20px;width:auto;color:var(--accent)}
+.vm footer.foot a{color:var(--accent)}
+.vm .dot{color:var(--accent)}
+body.vm{background:var(--paper)}
+
+/* ---------- background glows (from B), colour follows what you look at ---------- */
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.glow i{position:absolute;width:80vmax;height:80vmax;will-change:transform;transition:background-color 1.1s var(--ease-out);-webkit-mask-image:radial-gradient(closest-side,#000,rgba(0,0,0,.45) 45%,transparent);mask-image:radial-gradient(closest-side,#000,rgba(0,0,0,.45) 45%,transparent)}
+.glow .g1{right:-26vmax;top:-34vmax;background-color:var(--g1,#FF6A33);opacity:.2;animation:drift1 24s ease-in-out infinite alternate}
+.glow .g2{display:none;left:-32vmax;bottom:-42vmax;background-color:var(--g2,#9B5CF6);opacity:.13;animation:drift2 30s ease-in-out infinite alternate}
+.glow::after{content:"";position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes drift1{to{transform:translate(-9vmax,9vmax) scale(1.12)}}
+@keyframes drift2{to{transform:translate(11vmax,-7vmax) scale(1.18)}}
+
+/* ---------- header: "made by PARADOX", dropdowns ---------- */
+.vm .top{z-index:70}
+.vm .home{display:flex;align-items:flex-end;gap:9px;text-decoration:none}
+.madeby{font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-bottom:2px;white-space:nowrap}
+.vm .top .home img{height:22px}
+.mnav{display:flex;align-items:center;gap:2px}
+.dd{display:flex;align-items:center;border-radius:999px;transition:background var(--t-quick) var(--ease-out)}
+.dd .ddl{padding-right:4px!important}
+.ddb{width:26px;height:32px;margin-right:4px;border:0;padding:0;background:none;color:var(--muted);cursor:pointer;border-radius:999px;display:grid;place-items:center}
+.ddb svg{width:10px;height:6px;transition:transform var(--t-base) var(--ease-out)}
+.ddb:hover{color:var(--ink)}
+.dd.open{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.dd.open .ddl{color:var(--ink)!important}
+.dd.open .ddb svg{transform:rotate(180deg)}
+.menub{display:none}
+
+/* ---------- mega panel: a glass sheet unfolds, then the cards are dealt from the menu button ---------- */
+.mega{position:fixed;left:50%;top:66px;z-index:65;width:min(1140px,calc(100vw - 32px));translate:-50% 0;display:grid;grid-template-columns:250px 1fr;gap:28px;padding:26px;border-radius:28px;
+  background:color-mix(in srgb,#17151C 82%,transparent);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:0 0 0 1px var(--line),0 50px 90px -40px #000;
+  visibility:hidden;clip-path:inset(0 0 100% 0 round 28px);transition:clip-path 380ms var(--ease-inout) 120ms,visibility 0s 520ms}
+.mega.open{visibility:visible;clip-path:inset(0 0 0 0 round 28px);transition:clip-path 560ms var(--ease-out),visibility 0s}
+.mega::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity var(--t-base),background-color var(--t-base);
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--mc,var(--accent)) 26%,transparent),transparent 70%)}
+.mega.lit::before{opacity:1}
+.mintro{display:flex;flex-direction:column;gap:10px;position:relative;opacity:0;transform:translateY(10px);transition:opacity 200ms,transform 200ms}
+.mega.open .mintro{opacity:1;transform:none;transition:opacity 400ms 160ms,transform 560ms var(--ease-out) 160ms}
+.mh{font:700 34px/1 "Chakra Petch",Inter,sans-serif;letter-spacing:-.005em}
+.mp{color:var(--muted);font-size:14px;line-height:1.5}
+.mall{margin-top:auto;font:600 13px "JetBrains Mono",monospace;color:var(--ink);text-decoration:none;display:inline-flex;gap:8px}
+.mall .arr{transition:transform var(--t-quick) var(--ease-out)}
+.mall:hover .arr{transform:translateX(5px)}
+.mcards{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:14px;perspective:900px;position:relative}
+.mcard{display:block;text-decoration:none;color:inherit;border-radius:18px;--fx:0px;--fy:-40px;
+  transform:translate(var(--fx),var(--fy)) rotate(-16deg) scale(.35);opacity:0;
+  transition:transform 300ms cubic-bezier(.5,0,.75,0),opacity 220ms;transition-delay:calc((var(--n,4) - var(--i)) * 24ms)}
+.open .mcard{transform:none;opacity:1;transition:transform 760ms cubic-bezier(.3,1.35,.5,1),opacity 240ms;transition-delay:calc(110ms + var(--i) * 70ms)}
+.mface{position:relative;display:flex;flex-direction:column;gap:10px;height:100%;min-height:200px;padding:38px 14px 16px;border-radius:18px;background:linear-gradient(180deg,var(--card),var(--card2));box-shadow:0 0 0 1px var(--line);
+  transform:translateY(var(--ly,0)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform var(--t-base) var(--ease-out),box-shadow var(--t-quick) var(--ease-out);container-type:inline-size}
+.mcard:hover .mface,.mcard:focus-visible .mface{--ly:-8px;box-shadow:0 0 0 1.5px var(--c),0 24px 44px -20px color-mix(in srgb,var(--c) 70%,transparent)}
+.mcard:active .mface{transform:scale(.97);transition-duration:var(--t-press)}
+.mcard:focus-visible{outline:none}
+.mface .ic{width:60px;height:60px;border-radius:15px}
+.mface .lk{font-size:min(24px,12.5cqi)}
+.mface .sh{font-size:13px;line-height:1.4;color:var(--muted)}
+.mface{padding-top:16px!important}
+.mob .mface{padding-top:14px!important}
+
+/* mobile menu: a full-screen sheet; the same cards are dealt in */
+.mob{position:fixed;inset:0;z-index:68;overflow:auto;padding:84px 18px 32px;background:color-mix(in srgb,#0E0D11 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  visibility:hidden;clip-path:circle(0 at calc(100% - 44px) 34px);transition:clip-path 420ms var(--ease-inout),visibility 0s 420ms}
+.mob.open{visibility:visible;clip-path:circle(150vmax at calc(100% - 44px) 34px);transition:clip-path 640ms var(--ease-out),visibility 0s}
+.mob .over{margin:18px 0 10px}
+.mob .mcards{--n:2;grid-template-columns:1fr 1fr;gap:10px}
+.mob .mface{min-height:0;padding:34px 12px 14px}
+.mob .mface .sh{display:none}
+.mob .mall{display:inline-flex;margin-top:12px}
+.mcontact{display:block;margin-top:28px;color:var(--muted);font-size:14px}
+
+/* ---------- the shared lockup: JUST in the app colour, the name in paper ---------- */
+.lk{display:inline-flex;align-items:flex-end;gap:.2em;line-height:1;font-size:26px}
+.lk .jw{display:flex;align-items:flex-end;height:.8em}
+.lk .j{font:700 .62em/.73 "JetBrains Mono",monospace;color:var(--c)}
+.lk .nm{height:.8em;width:auto;aspect-ratio:var(--ar);color:var(--ink);flex:none}
+.lk .nm rect{fill:var(--c)}
+
+/* ---------- playing-card corners: number + the app's icon as its "suit" ---------- */
+.idx{position:absolute;display:flex}
+.idx img{width:24px;height:24px;border-radius:6px}
+.idx.br{right:12px;bottom:12px;transform:rotate(180deg)}
+
+/* ---------- hero: breathing headline (left), endless line-up (right) ---------- */
+.mhero{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(28px,5vw,80px);align-items:center;min-height:calc(100svh - 70px);padding-top:clamp(24px,5vh,56px);padding-bottom:clamp(40px,8vh,90px)}
+.breathe{font-size:clamp(48px,6.2vw,96px);line-height:.95;margin-top:16px;letter-spacing:-.01em}
+.breathe .wd{display:inline-block;white-space:nowrap}
+.breathe .ch{display:inline-block;transform-origin:50% 100%;opacity:0;transform:translateY(.55em) rotate(6deg);
+  color:color-mix(in srgb,var(--accent) calc(var(--fc,0) * 100%),var(--ink));
+  transition:transform 900ms var(--ease-out),opacity 500ms,color 260ms;transition-delay:calc(var(--i) * 32ms)}
+.ready .breathe .ch{opacity:1;transform:translateY(var(--fy,0)) scale(var(--fs,1)) rotate(var(--fr,0deg))}
+.settled .breathe .ch{transition:transform 380ms var(--ease-out),color 260ms;transition-delay:0ms}
+.mhero .lead{margin-top:24px;max-width:520px}
+.hl .over,.hl .lead,.hl .acts{animation:fadeup var(--t-enter) var(--ease-out) both;animation-delay:calc(var(--d,0) * 1ms)}
+.hl .lead{--d:260}.hl .acts{--d:380}
+@keyframes fadeup{from{opacity:0;transform:translateY(18px)}}
+
+.hr{position:relative;font-size:clamp(40px,4.9vw,76px);--c:#FF6A33;animation:fadeup var(--t-enter) var(--ease-out) both 200ms;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.2em}
+.drum{display:contents}
+.drum .jw{display:flex;align-items:flex-end;height:.8em;align-self:center;grid-column:1;grid-row:1}
+.win{grid-column:2;grid-row:1}
+.sinfo,.pips{grid-column:2}
+.drum .just{font:700 .62em/.73 "JetBrains Mono",monospace;color:var(--c);transition:color var(--t-slow) var(--ease-out)}
+.win{display:block;height:3.3em;overflow:hidden;min-width:0;
+  -webkit-mask-image:linear-gradient(transparent,#000 34%,#000 66%,transparent);mask-image:linear-gradient(transparent,#000 34%,#000 66%,transparent)}
+.reel{display:flex;flex-direction:column;transition:transform 760ms var(--ease-inout);will-change:transform}
+.reel.snap{transition:none}
+.reel .row{height:1.1em;flex:none;display:flex;align-items:center;opacity:.28;transform:scale(.84);transform-origin:0 50%;transition:opacity 760ms var(--ease-inout),transform 760ms var(--ease-inout)}
+.reel.snap .row{transition:none}
+.reel .row.on{opacity:1;transform:none}
+.reel .nm{height:.8em;width:auto;aspect-ratio:var(--ar);color:var(--ink);flex:none}
+.reel .nm rect{fill:var(--c)}
+.sinfo{margin-top:6px;font-size:16px;min-height:118px}
+.sinfo>*{transition:opacity 260ms,transform 380ms var(--ease-out)}
+.sinfo.swap>*{opacity:0;transform:translateY(8px)}
+.sline{font:700 clamp(20px,1.9vw,26px)/1.15 "Chakra Petch",Inter,sans-serif;letter-spacing:-.005em;margin-top:6px}
+.sopen{display:inline-flex;gap:8px;margin-top:12px;font:600 13px "JetBrains Mono",monospace;color:var(--c);text-decoration:none}
+.sopen .arr{transition:transform var(--t-quick) var(--ease-out)}
+.sopen:hover .arr{transform:translateX(5px)}
+.pips{display:flex;gap:6px;margin-top:22px}
+.pip{width:18px;height:18px;border:0;padding:7px 0;background:var(--line);background-clip:content-box;border-radius:3px;cursor:pointer;transition:width var(--t-base) var(--ease-out),background-color var(--t-base)}
+.pip.on{width:40px;background-color:var(--c)}
+.pip:hover{background-color:var(--muted)}
+.pip.on:hover{background-color:var(--c)}
+
+/* ---------- the deck: a hand of playing cards that deals out into Products and Services ---------- */
+.deck{position:relative;height:250vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:84px clamp(18px,4vw,40px) 28px;--p:0}
+.dtitle{position:absolute;left:0;right:0;top:clamp(88px,13vh,128px);text-align:center;opacity:calc(1 - var(--p) * 3.2);transform:translateY(calc(var(--p) * -70px));pointer-events:none;z-index:2}
+.dtitle h2{font-size:clamp(40px,5vw,72px)}
+.dtitle p{color:var(--muted);margin-top:10px;font:600 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.board{position:relative;width:100%;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(18px,3vh,34px)}
+.ghead{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;text-decoration:none;color:inherit;opacity:calc((var(--p) - .6) * 2.6);transform:translateY(calc((1 - var(--p)) * 26px));width:max-content;max-width:100%}
+.gt{font:700 clamp(44px,4.6vw,68px)/.95 "Chakra Petch",Inter,sans-serif;letter-spacing:0;transition:letter-spacing var(--t-base) var(--ease-out)}
+.gs{font:600 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.gs .all{color:var(--ink)}
+.gs .arr{display:inline-block;transition:transform var(--t-quick) var(--ease-out)}
+.ghead:hover .gt{letter-spacing:.02em}
+.ghead:hover .arr{transform:translateX(5px)}
+.cards{display:grid;gap:14px}
+.r1{grid-template-columns:minmax(0,1fr)}
+.r3{grid-template-columns:repeat(3,1fr)}
+.r4{grid-template-columns:repeat(4,1fr)}
+
+.pc{position:relative;display:block;text-decoration:none;color:inherit;border-radius:20px;will-change:transform;outline-offset:4px}
+.pc .face{position:relative;display:flex;flex-direction:column;gap:12px;min-height:0;aspect-ratio:var(--ar-card,auto);padding:16px 16px 40px;border-radius:20px;container-type:inline-size;
+  background:linear-gradient(180deg,var(--card),var(--card2));box-shadow:0 0 0 1px var(--line),0 24px 50px -30px #000;
+  transition:transform var(--t-quick) var(--ease-out),box-shadow var(--t-quick) var(--ease-out),opacity var(--t-base) var(--ease-out)}
+.pc .ic{width:var(--icw,72px);height:var(--icw,72px);border-radius:22%}
+.pc .lk{font-size:min(26px,13cqi);margin-top:4px}
+.pc .sh{font-size:14px;line-height:1.45;color:var(--muted)}
+.pc .go{margin-top:auto;font:600 12px "JetBrains Mono",monospace;color:var(--c);letter-spacing:.04em}
+.pc .go .arr{display:inline-block;transition:transform var(--t-quick) var(--ease-out)}
+.pc.lift .face,.deck .pc:hover .face,.deck .pc:focus-visible .face,.dealt .pc:hover .face,.dealt .pc:focus-visible .face{box-shadow:0 0 0 1.5px var(--c),0 30px 60px -26px color-mix(in srgb,var(--c) 75%,transparent)}
+.spread .pc:hover .face,.spread .pc:focus-visible .face,.dealt .pc:hover .face,.dealt .pc:focus-visible .face{transform:translateY(-8px)}
+.spread .board:has(.pc:hover) .pc:not(:hover) .face{opacity:.55}
+.pc:hover .go .arr{transform:translateX(4px)}
+.pc:active .face{transform:scale(.97)!important;transition-duration:var(--t-press)}
+.pc:focus-visible{outline:none}
+.deck .pc:focus-visible .face,.dealt .pc:focus-visible .face{box-shadow:0 0 0 2.5px var(--c),0 30px 60px -26px color-mix(in srgb,var(--c) 75%,transparent)}
+/* focus put back on the card you came from stays invisible until you use the keyboard (the ring pulse marks it once) */
+.pc.quiet:focus-visible:not(:hover):not(.lift) .face{box-shadow:0 0 0 1px var(--line),0 24px 50px -30px #000;transform:none}
+.pc.was-open .face{animation:ring 1.6s var(--ease-out)}
+@keyframes ring{40%{box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 35%,transparent)}}
+
+/* wide screens: playing-card sized cards; Products and Services side by side, wrapping to two rows if they don't fit */
+@media (min-width:1100px){
+  .board{--cw:clamp(130px,calc((min(100vw,1400px) - 80px - 6 * 12px - 24px) / 8),168px);max-width:none;width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-end;column-gap:24px;row-gap:22px}
+  .board .cards{gap:12px;grid-template-columns:repeat(var(--n),var(--cw))}
+  .board .r3{--n:3}.board .r4{--n:4}
+  .board .pc{--ar-card:5/8.2;--icw:46px}
+  .board .pc .face{padding:13px 13px 30px;gap:8px}
+  .board .pc .sh{font-size:12.5px;line-height:1.4}
+  .board .pc .lk{font-size:min(22px,14cqi)}
+  .board .gt{font-size:clamp(40px,3.8vw,56px)}
+}
+/* flat mode: reduced motion or a screen too short to pin the deck */
+.rm .deck,.deck.flat{height:auto}
+.rm .stage,.deck.flat .stage{position:relative;height:auto;overflow:visible;padding-top:40px}
+.rm .dtitle,.deck.flat .dtitle{display:none}
+.rm .ghead,.deck.flat .ghead{opacity:1;transform:none}
+.rm .deck .pc,.deck.flat .pc{transform:none!important}
+
+/* ---------- why: words light up as you read (B) ---------- */
+.why h2{font-size:clamp(40px,6vw,84px);margin-top:10px}
+.scrub{font:700 clamp(26px,3.4vw,46px)/1.18 "Chakra Petch",Inter,sans-serif;letter-spacing:-.005em;max-width:1040px;margin-top:24px}
+.ww{opacity:.18;transition:opacity 180ms linear}
+.rm .ww{opacity:1}
+
+/* ---------- Products / Services pages ---------- */
+.ghero{padding:28px 0 clamp(36px,5vw,56px)}
+.ghero .over{margin-top:22px}
+.ghero h1{font-size:clamp(60px,9.5vw,140px);line-height:.92;margin-top:10px;letter-spacing:0}
+.gsub{font:700 clamp(24px,2.6vw,36px)/1.1 "Chakra Petch",Inter,sans-serif;letter-spacing:-.005em;margin-top:14px}
+.ghero .lead{margin-top:12px}
+.dealt{padding-bottom:clamp(48px,7vw,88px)}
+.dealt.r1{grid-template-columns:minmax(0,340px)}
+.dealt .pc{opacity:0;transform:translateY(60px) rotate(calc((var(--i) - 1.5) * 5deg)) scale(.92);transition:opacity 500ms,transform 900ms cubic-bezier(.3,1.25,.5,1);transition-delay:calc(160ms + var(--i) * 90ms)}
+.ready .dealt .pc{opacity:1;transform:none}
+.price h2{font-size:clamp(32px,4vw,48px);margin-top:8px}
+.cross{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;padding:clamp(24px,4vw,44px);border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--line);transition:box-shadow var(--t-quick),transform var(--t-quick) var(--ease-out)}
+.ct{font:700 clamp(48px,7.5vw,100px)/.95 "Chakra Petch",Inter,sans-serif;letter-spacing:0}
+.cs{color:var(--muted);font-size:18px}
+.cs .arr{display:inline-block;transition:transform var(--t-quick) var(--ease-out)}
+.cross:hover{box-shadow:0 0 0 1.5px var(--accent)}
+.cross:hover .arr{transform:translateX(6px)}
+.cross:active{transform:scale(.99)}
+
+/* ---------- app pages (A's layout) with a big playing card ---------- */
+.dhero{padding:28px 0 clamp(48px,7vw,88px)}
+.dgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,5vw,64px);align-items:center}
+.dcopy .kind{margin-top:22px}
+.dname{margin:14px 0 22px}
+.dname .lk{font-size:clamp(40px,5vw,64px)}
+.dcopy h1{font-size:clamp(40px,6vw,84px);line-height:.95}
+.bigcard{justify-self:center;width:min(320px,100%);perspective:1000px}
+.bigcard .face{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;aspect-ratio:5/7;border-radius:26px;overflow:hidden;container-type:inline-size;
+  background:linear-gradient(160deg,#24212B,var(--card2));box-shadow:0 0 0 1px var(--line),0 50px 90px -40px color-mix(in srgb,var(--c) 70%,transparent);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-3deg);transition:transform 500ms var(--ease-out)}
+.bigcard .ic{width:46%;height:auto;aspect-ratio:1;border-radius:24%}
+.bigcard .lk{font-size:13cqi}
+.bigcard .idx img{width:34px;height:34px;border-radius:8px}
+.bigcard .idx.tl{left:16px;top:16px}.bigcard .idx.br{right:16px;bottom:16px}
+.glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(300px circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.12),transparent 60%)}
+.ready .bigcard .face{animation:flipin 1s var(--ease-out) both 200ms}
+@keyframes flipin{from{transform:rotateY(80deg) rotate(-3deg) translateX(40px);opacity:0}}
+@media (max-width:760px){.dgrid{grid-template-columns:1fr}.bigcard{order:-1;justify-self:start;width:120px}.bigcard .lk,.bigcard .idx{display:none}.bigcard .face{gap:0}}
+.nextcard{display:grid;grid-template-columns:96px 1fr auto;gap:clamp(16px,3vw,32px);align-items:center;margin-top:18px;padding:clamp(16px,3vw,28px);border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--line);text-decoration:none;transition:box-shadow var(--t-quick),transform var(--t-quick) var(--ease-out)}
+.nextcard .ic{width:96px;height:96px;border-radius:24px}
+.nextcard .meta{display:flex;flex-direction:column;gap:10px}
+.nextcard .lk{font-size:30px}
+.nextcard .short{font:700 clamp(20px,2.6vw,32px)/1.1 "Chakra Petch",Inter,sans-serif;color:var(--ink);letter-spacing:-.005em}
+.nextcard .go{font:600 13px "JetBrains Mono",monospace;color:var(--c)}
+.nextcard .go .arr{display:inline-block;transition:transform var(--t-quick) var(--ease-out)}
+.nextcard:hover{box-shadow:0 0 0 1.5px var(--c),0 30px 60px -30px var(--c)}
+.nextcard:hover .go .arr{transform:translateX(5px)}
+.nextcard:active{transform:scale(.985)}
+.nextcard.was-open{animation:ring 1.6s var(--ease-out)}
+@media (max-width:760px){.nextcard{grid-template-columns:64px 1fr}.nextcard .ic{width:64px;height:64px;border-radius:16px}.nextcard .go{display:none}.nextcard .lk{font-size:22px}}
+
+/* ---------- colour curtain between pages (B); JUST and the name in different colours ---------- */
+.curtain{position:fixed;inset:0;z-index:95;background:var(--cc,#FF6A33);display:grid;place-items:center;clip-path:inset(100% 0 0 0);visibility:hidden;pointer-events:none}
+.curtain.in{visibility:visible;clip-path:inset(0);transition:clip-path 520ms var(--ease-inout)}
+.curtain.hold{visibility:visible;clip-path:inset(0)}
+.curtain.out{visibility:visible;clip-path:inset(0 0 100% 0);transition:clip-path 640ms var(--ease-inout) 60ms}
+.cin{display:flex;align-items:flex-end;gap:.2em;font-size:clamp(64px,11vw,150px);line-height:1;transition:transform 520ms var(--ease-out),opacity 300ms}
+.curtain.in .cin{animation:fadeup 520ms var(--ease-out) both 120ms}
+.curtain.out .cin{transform:translateY(-40px);opacity:0}
+.cin .just{font:700 .62em/.73 "JetBrains Mono",monospace;color:var(--cj,#F6F3EC)}
+.cin .nm{height:.8em;width:auto;aspect-ratio:var(--ar);color:#16141A}
+.cin .nm rect{fill:var(--cj,#F6F3EC)}
+
+/* ---------- small screens ---------- */
+@media (max-width:960px){
+  .mhero{grid-template-columns:1fr;min-height:0;gap:44px;padding-top:24px}
+  .hr{font-size:clamp(40px,11vw,64px)}
+}
+@media (max-width:860px){
+  .mnav .dd,.mnav>a:not(.lab){display:none}
+  .menub{display:inline-flex;align-items:center;gap:10px;border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font:600 14px Inter,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;position:relative;z-index:71}
+  .menub i{position:relative;width:14px;height:2px;background:currentColor;border-radius:2px;transition:transform var(--t-base) var(--ease-out),background var(--t-quick)}
+  .menub i::before{content:"";position:absolute;left:0;top:-5px;width:14px;height:2px;background:currentColor;border-radius:2px;transition:transform var(--t-base) var(--ease-out)}
+  .menub[aria-expanded=true] i{transform:rotate(45deg)}
+  .menub[aria-expanded=true] i::before{transform:translateY(5px) rotate(-90deg)}
+  .mega{display:none}
+}
+@media (max-width:760px){
+  .mbp{height:30px}
+  .vm .top .home img{height:18px}
+  .r1,.r3,.r4{grid-template-columns:1fr 1fr;gap:10px}
+  .pc .face{min-height:0;padding:40px 12px 14px;gap:8px}
+  .pc .idx.br{display:none}
+  .pc .face{padding-top:14px}
+  .pc .ic{--icw:52px}
+  .pc .sh{font-size:13px}
+  .gt{font-size:44px}
+  .cin{font-size:clamp(44px,13vw,80px)}
+}
+.rm .breathe .ch{opacity:1!important;transform:none!important}
+.rm .reel .row{opacity:.28}.rm .reel .row.on{opacity:1}
+.rm .dealt .pc{opacity:1;transform:none}
+
+/* ---------- footer: sign-off, site links, cookie settings ---------- */
+.vm footer.foot .row{align-items:center}
+.flinks{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
+.flinks a,.flinks button{color:var(--muted);text-decoration:none;background:none;border:0;padding:4px 0;font:inherit;cursor:pointer;transition:color var(--t-quick)}
+.flinks a:hover,.flinks button:hover{color:var(--ink)}
+.vm footer.foot .flinks a{color:var(--muted)}
+.vm footer.foot .flinks a:hover{color:var(--ink)}
+.frow2{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px) 44px}
+.frow2 small{color:var(--muted);font-size:13px}
+.cookie{margin:auto;max-width:440px;width:calc(100vw - 32px);border:0;border-radius:22px;padding:26px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 40px 80px -30px #000}
+.cookie::backdrop{background:rgba(8,7,10,.6);backdrop-filter:blur(4px)}
+.cookie[open]{animation:fadeup 420ms var(--ease-out)}
+.cookie h2{font-size:28px}
+.cookie p{color:var(--muted);margin-top:10px;font-size:15px}
+.cookie .acts{margin-top:20px}
+.cookie .done{display:none;color:var(--ink)}
+.cookie.cleared .done{display:block}
+
+/* ---------- plain pages: about, contact, privacy, terms, disclaimer, site map ---------- */
+.doc{padding:28px 0 clamp(56px,8vw,96px)}
+.doc h1{font-size:clamp(48px,7vw,96px);line-height:.95;margin-top:10px}
+.doc .updated{font:600 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.prose{max-width:720px;margin-top:34px}
+.prose h2{font-size:clamp(24px,2.4vw,30px);margin-top:40px}
+.prose h2:first-child{margin-top:0}
+.prose p,.prose li{color:var(--muted);font-size:17px;line-height:1.65;margin-top:12px}
+.prose ul{padding-left:20px;margin-top:6px}
+.prose li{margin-top:6px}
+.prose strong{color:var(--ink);font-weight:600}
+.prose a{color:var(--accent)}
+.prose .lead{margin-top:0}
+.smap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:34px;max-width:900px}
+.smap h2{font-size:22px}
+.smap ul{list-style:none;padding:0;margin-top:10px}
+.smap li{margin-top:8px}
+.smap a{color:var(--ink);text-decoration:none}
+.smap a:hover{color:var(--accent)}
+.ctcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:34px;max-width:900px}
+.ctcard{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:22px;background:var(--card);box-shadow:0 0 0 1px var(--line);text-decoration:none;color:inherit;transition:box-shadow var(--t-quick),transform var(--t-quick) var(--ease-out)}
+.ctcard h2{font-size:24px}
+.ctcard p{color:var(--muted)}
+.ctcard .go{margin-top:auto;padding-top:10px;font:600 13px "JetBrains Mono",monospace;color:var(--accent)}
+.ctcard:hover{box-shadow:0 0 0 1.5px var(--accent);transform:translateY(-3px)}
+.ctcard:active{transform:scale(.98)}
