@@ -66,7 +66,7 @@ def page_colours():
     src = (ROOT / 'src/site/build.py').read_text()
     ns = {'__file__': str(ROOT / 'src/site/build.py')}
     exec(src[:src.index("CSS = r'''")], ns)
-    return [(a['k'], a['col'], a['colD']) for a in ns['APPS'] + ns['SERVICES']]
+    return [(a['k'], a['col'], a['colD']) for a in ns['APPS'] + ns['SERVICES'] + ns.get('LEARN', [])]
 
 if __name__ == '__main__':
     out = ROOT / 'assets/img'; out.mkdir(parents=True, exist_ok=True)

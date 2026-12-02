@@ -101,6 +101,22 @@ STEPS = [('Tell us', 'What you need, who it is for, and when.'),
          ('Make', 'We make it and show you along the way.'),
          ('Hand over', 'You get it, with help after launch. Then you pay what you feel it\u2019s worth.')]
 
+# Learning: Paradox's learning company. Its sites live on their own domains (site=).
+LEARN = [
+  dict(k='know', name='JustKnow', col='#5E8F0C', colD='#5E8F0C', tile='#5E8F0C',
+       line='Whatever you need to know.',
+       short='Online classes for school, exams and skills.',
+       about='JustKnow is where Paradox does learning. Its front door is My Rough Pages: online classes, with a section of its own for each subject and exam.',
+       feats=[('My Rough Pages', 'The front door. Online classes, with everything below one click away.'),
+              ('CBSE', 'School subjects for CBSE students.'),
+              ('SAT', 'Help getting ready for the SAT.'),
+              ('More to come', 'Other exams and skills, added one at a time.')],
+       platform='Web',
+       site=('Open My Rough Pages', 'https://myroughpages.com'),
+       more=[('CBSE', 'https://cbse.myroughpages.com', ''),
+             ('SAT', 'https://sat.myroughpages.com', '')]),
+]
+
 def extra_buttons(a):
     """Ghost buttons after "Open X". With `more`, Privacy moves into the hint."""
     if not a.get('more'):
@@ -196,7 +212,7 @@ def page(title, desc, body, path, accent=None, sign=('made-by-paradox-inline.svg
     sfx = f'-{key}' if key else ''
     canon = f'https://{DOMAIN}{path}'
     style = f' style="--c:{accent}"' if accent else ''
-    nav = '<a href="/#products">Products</a><a href="/#services">Services</a><a href="mailto:'+EMAIL+'">Contact</a>'
+    nav = '<a href="/#products">Products</a><a href="/#services">Services</a><a href="/#learning">Learning</a><a href="mailto:'+EMAIL+'">Contact</a>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -253,15 +269,19 @@ def home():
 <div class="secthead"><div><p class="over">Services</p><h2 style="margin-top:8px">Made for you.</h2></div><p>Tell us what you need. We make it, from the first idea to the finished thing. Then you pay what you feel it\u2019s worth, or nothing if you don\u2019t like it.</p></div>
 <div class="grid" style="--cols:4">{cardgrid(SERVICES)}</div>
 </section>
+<section id="learning" style="border-top:1px solid var(--line)">
+<div class="secthead"><div><p class="over">Learning</p><h2 style="margin-top:8px">Learn anything.</h2></div><p>Online classes for school, exams and skills, under one roof.</p></div>
+<div class="grid">{cardgrid(LEARN)}</div>
+</section>
 <section id="why" style="border-top:1px solid var(--line)">
 <p class="over">Why</p>
 <h2 style="margin-top:8px">Made for the love of it<span style="color:var(--orange)">.</span></h2>
 <p class="lead" style="margin-top:14px">Every app and every service here comes from the same place: passion for making things properly. Someone needs something, and making it well is the fun part. That\u2019s why the apps do one job without the clutter, and why the services have no price list.</p>
 </section>
 </div>"""
-    return page('Paradox · Just what you need.', 'Small apps that each do one job, and websites, apps, documents and analysis made for you. By Paradox.', body, '/')
+    return page('Paradox · Just what you need.', 'Small apps that each do one job, websites, apps, documents and analysis made for you, and online classes. By Paradox.', body, '/')
 
-def app(a, service=False):
+def app(a, service=False, learn=False):
     feats = ''.join(f'<div><h3>{t}</h3><p>{d}</p></div>' for t, d in a['feats'])
     if service:
         acts = f"""<a class="btn primary" href="mailto:{EMAIL}?subject={a['name']}%20project">Start a project</a>
@@ -270,6 +290,11 @@ def app(a, service=False):
         extra_sec = f"""<section style="border-top:1px solid var(--line)"><p class="over">How it works</p><div class="steps">{steps}</div></section>
 <section class="price" style="border-top:1px solid var(--line)"><p class="over">Price</p><h2 style="margin-top:8px">Pay what you feel.</h2><p class="lead" style="margin-top:14px">We do this because we love making things, not for the money. So there\u2019s no price list. It\u2019s up to you: pay what the work is worth to you, even if that\u2019s the bare minimum. Almost free is fine. We do the job properly either way.</p><div class="promise"><h3>Don\u2019t like it? Pay nothing. Keep it anyway.</h3><p>If what we make isn\u2019t for you, you owe us nothing for the work, and it\u2019s still yours to keep.</p></div><p class="small">The only exception: things we buy in your name, like a domain or paid hosting, are paid at cost, because they belong to you. We always ask before buying anything.</p></section>"""
         what = "What’s included"
+    elif learn:
+        acts = f"""<a class="btn primary" href="{a['site'][1]}">{a['site'][0]}</a>
+{extra_buttons(a)}"""
+        extra_sec = ''
+        what = 'What’s inside'
     else:
         acts = f"""<a class="btn primary" href="{a['open']}">Open {a['name']}</a>
 {extra_buttons(a)}""" if a.get('open') else f"""<a class="btn primary" aria-disabled="true" role="link">Download · coming soon</a>
@@ -313,7 +338,7 @@ def recolour(src, dst, pairs):
     t = open(IMG_SRC + src).read()
     for a, b in pairs: t = t.replace(a, b)
     open(IMG + dst, 'w').write(t)
-for a in APPS + SERVICES:
+for a in APPS + SERVICES + LEARN:
     k, cl, cd = a['k'], a['col'], a['colD']
     recolour('paradox-wordmark.svg', f'paradox-wordmark-{k}.svg', [('#FF5B1F', cl)])
     recolour('paradox-wordmark-reverse.svg', f'paradox-wordmark-{k}-reverse.svg', [('#FF5B1F', cd)])
@@ -323,9 +348,9 @@ for a in APPS + SERVICES:
 open(OUT + '/assets/site.css', 'w').write(CSS.strip() + '\n')
 open(OUT + '/index.html', 'w').write(home())
 open(OUT + '/404.html', 'w').write(notfound())
-for a in APPS + SERVICES:
+for a in APPS + SERVICES + LEARN:
     os.makedirs(f"{OUT}/{a['k']}", exist_ok=True)
-    open(f"{OUT}/{a['k']}/index.html", 'w').write(app(a, a in SERVICES))
+    open(f"{OUT}/{a['k']}/index.html", 'w').write(app(a, a in SERVICES, a in LEARN))
 open(OUT + '/CNAME', 'w').write(DOMAIN + '\n')
 open(OUT + '/.nojekyll', 'w').write('')
 print('ok')

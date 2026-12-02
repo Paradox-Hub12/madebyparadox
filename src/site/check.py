@@ -19,7 +19,7 @@ src = (ROOT / 'src/site/build.py').read_text()
 ns = {'__file__': str(ROOT / 'src/site/build.py')}
 exec(src[:src.index("CSS = r'''")], ns)
 APPS, SERVICES = ns['APPS'], ns['SERVICES']
-ALL = APPS + SERVICES
+ALL = APPS + SERVICES + ns.get('LEARN', [])
 
 # ---------- HTML parsing ----------
 class P(HTMLParser):
