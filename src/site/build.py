@@ -101,12 +101,12 @@ STEPS = [('Tell us', 'What you need, who it is for, and when.'),
          ('Make', 'We make it and show you along the way.'),
          ('Hand over', 'You get it, with help after launch. Then you pay what you feel it\u2019s worth.')]
 
-# Learning: Paradox's learning company. Its sites live on their own domains (site=).
+# Learning: the learning company, Made by Paradox. Its sites live on their own domains (site=).
 LEARN = [
   dict(k='know', name='JustKnow', col='#5E8F0C', colD='#5E8F0C', tile='#5E8F0C',
        line='Whatever you need to know.',
        short='Online classes for school, exams and skills.',
-       about='JustKnow is where Paradox does learning. Its front door is My Rough Pages: online classes, with a section of its own for each subject and exam.',
+       about='JustKnow is the learning side of Made by Paradox. Its front door is My Rough Pages: online classes, with a section of its own for each subject and exam.',
        feats=[('My Rough Pages', 'The front door. Online classes, with everything below one click away.'),
               ('CBSE', 'School subjects for CBSE students.'),
               ('SAT', 'Help getting ready for the SAT.'),
@@ -235,14 +235,14 @@ def page(title, desc, body, path, accent=None, sign=('made-by-paradox-inline.svg
 </head>
 <body{style}>
 <div class="wrap">
-<header class="top"><a class="home" href="/" aria-label="Paradox home">{pic(f'made-by-paradox-stacked{sfx}.svg',f'made-by-paradox-stacked{sfx}-reverse.svg','Made by Paradox')}</a><nav>{nav}</nav></header>
+<header class="top"><a class="home" href="/" aria-label="Made by Paradox home">{pic(f'made-by-paradox-stacked{sfx}.svg',f'made-by-paradox-stacked{sfx}-reverse.svg','Made by Paradox')}</a><nav>{nav}</nav></header>
 </div>
 <main>
 {body}
 </main>
 <footer><div class="wrap row">
 <div class="sign">{pic(sign[0], sign[1], 'Made by Paradox')}</div>
-<small>Apps and services by Paradox. Say hello: <a href="mailto:{EMAIL}">{EMAIL}</a> · © 2026 Paradox</small>
+<small>Apps, services and learning, made by Paradox. Say hello: <a href="mailto:{EMAIL}">{EMAIL}</a> · © 2026 Made by Paradox</small>
 </div></footer>
 </body>
 </html>
@@ -260,7 +260,7 @@ def home():
     body = f"""<div class="wrap">
 <section class="hero">
 {pic('paradox-mark.svg','paradox-mark-reverse.svg','','mark')}
-<p class="over">Paradox · apps and services</p>
+<p class="over">Made by Paradox · apps, services, learning</p>
 <h1 style="margin-top:12px">Just what you need<span class="dot">.</span></h1>
 <p class="lead">Small apps that each do one job properly, and made-to-order websites, apps, documents and analysis. All made with passion. Simple on the surface, obsessive underneath.</p>
 </section>
@@ -282,7 +282,7 @@ def home():
 <p class="lead" style="margin-top:14px">Every app and every service here comes from the same place: passion for making things properly. Someone needs something, and making it well is the fun part. That\u2019s why the apps do one job without the clutter, and why the services have no price list.</p>
 </section>
 </div>"""
-    return page('Paradox · Just what you need.', 'Small apps that each do one job, websites, apps, documents and analysis made for you, and online classes. By Paradox.', body, '/')
+    return page('Made by Paradox · Just what you need.', 'Small apps that each do one job, websites, apps, documents and analysis made for you, and online classes. Made by Paradox.', body, '/')
 
 def app(a, service=False, learn=False):
     feats = ''.join(f'<div><h3>{t}</h3><p>{d}</p></div>' for t, d in a['feats'])
@@ -326,13 +326,13 @@ def app(a, service=False, learn=False):
 {extra_sec}
 </div>"""
     sign = (f"made-by-paradox-inline-{a['k']}.svg", f"made-by-paradox-inline-{a['k']}-reverse.svg")
-    out = page(f"{a['name']} · {a['line']}", f"{a['name']}: {a['short']} By Paradox.", body, f"/{a['k']}/", a['col'], sign, a['k'])
+    out = page(f"{a['name']} · {a['line']}", f"{a['name']}: {a['short']} Made by Paradox.", body, f"/{a['k']}/", a['col'], sign, a['k'])
     extra = f'<style>@media (prefers-color-scheme:dark){{body{{--c:{a["colD"]} !important}}}}</style>'
     return out.replace('</head>', extra + '\n</head>')
 
 def notfound():
     body = '''<div class="wrap"><section class="hero"><p class="over">404</p><h1 style="margin-top:12px">Nothing here<span class="dot">.</span></h1><p class="lead">That page doesn’t exist. <a href="/">Go to the home page</a>.</p></section></div>'''
-    return page('Not found · Paradox', 'Page not found.', body, '/404')
+    return page('Not found · Made by Paradox', 'Page not found.', body, '/404')
 
 os.makedirs(OUT + '/assets', exist_ok=True)
 IMG = OUT + '/assets/img/'
