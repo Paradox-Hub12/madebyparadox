@@ -284,13 +284,182 @@ def c_detail(a):
 <section class="nextsec"><div class="wrap"><p class="over">Next up</p></div>{c_band(n, 0, ' nextband').replace('data-card=', 'data-next data-card=')}</section>'''
     return page('c', f"{a['name']} · {a['line']}", f"{a['name']}: {a['short']}", body, a['k'], 'is-detail', a['col'])
 
+# =====================================================================
+# M: THE MASHUP (dark). C's breathing headline + B's endless slot in the hero,
+# A's deck as a hand of playing cards, B's curtain and glows, A's app pages,
+# dealt-card dropdowns for Products and Services, and their own pages.
+# =====================================================================
+JUSTON = {'flix': '#7A5600'}   # JUST on a coloured curtain: paper, except on yellow
+
+def m_lk(a, cls='lk'):
+    """Inline lockup: JUST in the app colour, the name in paper, square stop in the app colour."""
+    return f'<span class="{cls}" aria-hidden="true"><span class="jw"><span class="j">JUST</span></span>{name_svg(a["k"], "nm")}</span>'
+
+def m_idx(a):
+    n = f'{ALL.index(a) + 1:02d}'
+    ic = f'<img src="/assets/img/just{a["k"]}-icon.svg" alt="">'
+    return f'<span class="idx tl" aria-hidden="true"><b>{n}</b>{ic}</span><span class="idx br" aria-hidden="true"><b>{n}</b>{ic}</span>'
+
+def m_card(a, i):
+    """A playing card: number and icon in two corners, the app in the middle."""
+    return (f'<a class="pc" href="/v/m/{a["k"]}/" data-card="{a["k"]}" data-name="{a["name"]}" style="--c:{a["colD"]};--i:{i}">'
+            f'<span class="face">{m_idx(a)}<img class="ic" src="/assets/img/just{a["k"]}-icon.svg" alt="">'
+            f'<span class="sr">{a["name"]}: </span>{m_lk(a)}<span class="sh">{a["short"]}</span>'
+            f'<span class="go">Open <span class="arr">→</span></span></span></a>')
+
+def m_mini(a, i):
+    return (f'<a class="mcard" href="/v/m/{a["k"]}/" data-mcard="{a["k"]}" style="--c:{a["colD"]};--i:{i}">'
+            f'<span class="mface">{m_idx(a)}<img class="ic" src="/assets/img/just{a["k"]}-icon.svg" alt="">'
+            f'<span class="sr">{a["name"]}: </span>{m_lk(a)}<span class="sh">{a["short"]}</span></span></a>')
+
+GROUPS = {
+    'products': dict(title='Products', h='Apps you can use.', p='One job each. Download them or open them in your browser. Pay what you feel.', items=APPS),
+    'services': dict(title='Services', h='Made for you.', p='Tell us what you need and we make it. Pay what you feel, or nothing if you don’t like it.', items=SERVICES),
+}
+CHEV = '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+def m_mega(g):
+    G = GROUPS[g]
+    cards = ''.join(m_mini(a, i) for i, a in enumerate(G['items']))
+    return (f'<div class="mega" id="mega-{g}" data-mega="{g}" role="region" aria-label="{G["title"]}" style="--n:{len(G["items"])}">'
+            f'<div class="mintro"><p class="over">{G["title"]}</p><p class="mh">{G["h"]}</p><p class="mp">{G["p"]}</p>'
+            f'<a class="mall" href="/v/m/{g}/">All {G["title"].lower()} <span class="arr">→</span></a></div>'
+            f'<div class="mcards">{cards}</div></div>')
+
+def m_page(title, desc, body, key=None, bodycls='', accent=None):
+    sfx = f'-{key}' if key else ''
+    style = f' style="--c:{accent};--g1:{accent};--g2:{accent}"' if accent else ''
+    names = ''.join(f'<span data-k="{x["k"]}" data-c="{x["colD"]}" data-j="{JUSTON.get(x["k"], "#F6F3EC")}">{name_svg(x["k"], "nm", "currentColor")}</span>' for x in ALL)
+    mob = ''.join(f'<p class="over">{GROUPS[g]["title"]}</p><div class="mcards">{"".join(m_mini(a, i) for i, a in enumerate(GROUPS[g]["items"]))}</div><a class="mall" href="/v/m/{g}/">All {g} <span class="arr">→</span></a>' for g in GROUPS)
+    dd = lambda g: (f'<div class="dd" data-dd="{g}"><a class="ddl" href="/v/m/{g}/">{GROUPS[g]["title"]}</a>'
+                    f'<button type="button" class="ddb" aria-expanded="false" aria-controls="mega-{g}" aria-label="Show {g}">{CHEV}</button></div>')
+    return f'''<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/paradox-mark{sfx}.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/v/base.css">
+<link rel="stylesheet" href="/v/m.css">
+<script src="/v/motion.js" defer></script>
+<script src="/v/m.js" defer></script>
+</head>
+<body class="vm {bodycls}"{style}>
+<div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="home" href="/v/m/" aria-label="Made by Paradox: home"><span class="madeby">made by</span><img src="/assets/img/paradox-wordmark{sfx}-reverse.svg" alt="PARADOX"></a>
+<nav class="mnav" aria-label="Main">{dd('products')}{dd('services')}<a href="mailto:{EMAIL}">Contact</a><a class="lab" href="/v/" title="Switch variant">M · Mashup</a></nav>
+<button type="button" class="menub" aria-expanded="false" aria-controls="mob"><span>Menu</span><i></i></button>
+</header>
+{m_mega('products')}{m_mega('services')}
+<div class="mob" id="mob" role="dialog" aria-label="Menu" aria-modal="true">{mob}<a class="mcontact" href="mailto:{EMAIL}">Say hello: {EMAIL}</a></div>
+<main id="main">
+{body}
+</main>
+<footer class="foot"><div class="row">
+<div class="sign"><img src="/assets/img/by-paradox{sfx}-reverse.svg" alt="by PARADOX"></div>
+<small><a href="/v/" class="vswitch">Motion lab: M · Mashup · switch</a><br>Apps and services by Paradox. Say hello: <a href="mailto:{EMAIL}">{EMAIL}</a> · © 2026 Paradox</small>
+</div></footer>
+<div class="curtain" aria-hidden="true"><div class="cin"><span class="just">JUST</span><span class="cname"></span></div></div>
+<template id="names">{names}</template>
+</body>
+</html>
+'''
+
+def m_home():
+    rows = ''.join(f'<span class="row" style="--c:{a["colD"]}" data-k="{a["k"]}">{name_svg(a["k"])}</span>' for a in ALL * 3)
+    data = ''.join(f'<span data-k="{a["k"]}" data-c="{a["colD"]}" data-kind="{e(a["kind"])}" data-line="{e(a["line"])}" data-name="{a["name"]}"></span>' for a in ALL)
+    pips = ''.join(f'<button type="button" class="pip" data-go="{i}" style="--c:{a["colD"]}" aria-label="Show {a["name"]}"></button>' for i, a in enumerate(ALL))
+    def grp(g, off):
+        G = GROUPS[g]; r = 'r3' if g == 'products' else 'r4'
+        cards = ''.join(m_card(a, i + off) for i, a in enumerate(G['items']))
+        return (f'<div class="grp" id="{g}"><a class="ghead" href="/v/m/{g}/"><span class="gt">{G["title"]}<span class="dot">.</span></span>'
+                f'<span class="gs">{G["h"]} <span class="all">See all <span class="arr">→</span></span></span></a><div class="cards {r}">{cards}</div></div>')
+    why = ' '.join(f'<span class="ww">{w}</span>' for w in WHY_P.split(' '))
+    body = f'''<section class="mhero wrap">
+<div class="hl">
+<p class="over">Paradox · apps and services</p>
+<h1 class="breathe" aria-label="Just what you need.">{breathe_words("Just what you need")}</h1>
+<p class="lead">{LEAD}</p>
+<div class="acts"><a class="btn" href="#deck" data-jump="products">See everything <span class="arr">↓</span></a><a class="btn ghost" href="mailto:{EMAIL}">Start a project</a></div>
+</div>
+<div class="hr">
+<div class="drum" aria-hidden="true"><span class="jw"><span class="just">JUST</span></span><span class="win"><span class="reel">{rows}</span></span></div>
+<div class="sinfo" aria-live="polite"><p class="over skind">{ALL[0]["kind"]}</p><p class="sline">{ALL[0]["line"]}</p><a class="sopen" href="/v/m/{ALL[0]["k"]}/" data-scard="{ALL[0]["k"]}" style="--c:{ALL[0]["colD"]}">Open {ALL[0]["name"]} <span class="arr">→</span></a></div>
+<div class="pips">{pips}</div>
+<div hidden class="sdata">{data}</div>
+</div>
+</section>
+<section class="deck" id="deck" aria-label="Apps and services">
+<div class="stage">
+<div class="dtitle" aria-hidden="true"><h2>Pick a card<span class="dot">.</span></h2><p>Hover to look closer. Scroll to deal them out.</p></div>
+<div class="board">{grp('products', 0)}{grp('services', 3)}</div>
+</div>
+</section>
+<section class="sec why" id="why"><div class="wrap"><p class="over">Why</p><h2>{WHY_H}</h2><p class="scrub">{why}</p></div></section>'''
+    return m_page('Paradox · Just what you need.', 'Small apps and made-for-you services by Paradox.', body, bodycls='is-home')
+
+def m_group(g):
+    G = GROUPS[g]; other = 'services' if g == 'products' else 'products'; O = GROUPS[other]
+    cards = ''.join(m_card(a, i) for i, a in enumerate(G['items']))
+    extra = ''
+    if g == 'services':
+        steps = ''.join(f'<div data-reveal style="--i:{i}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(STEPS))
+        extra = (f'<section class="sec"><div class="wrap"><p class="over">How it works</p><div class="steps">{steps}</div></div></section>'
+                 '<section class="sec price"><div class="wrap"><p class="over">Price</p><h2 data-reveal>Pay what you feel.</h2><p class="lead" style="margin-top:14px">We do this because we love making things, not for the money. So there’s no price list. Pay what the work is worth to you, even if that’s the bare minimum. We do the job properly either way.</p>'
+                 '<div class="promise" data-reveal><h3>Don’t like it? Pay nothing. Keep it anyway.</h3><p>If what we make isn’t for you, you owe us nothing for the work, and it’s still yours to keep.</p></div>'
+                 '<p class="small">The only exception: things we buy in your name, like a domain or paid hosting, are paid at cost, because they belong to you. We always ask before buying anything.</p></div></section>')
+    else:
+        extra = ('<section class="sec price"><div class="wrap"><p class="over">Price</p><h2 data-reveal>Pay what you feel.</h2><p class="lead" style="margin-top:14px">Made for the love of it, not for the money. Use it, and if it helps, pay what it’s worth to you.</p>'
+                 '<div class="promise" data-reveal><h3>Don’t like it? Pay nothing. Keep it anyway.</h3><p>No trial that runs out, no features locked away.</p></div></div></section>')
+    body = f'''<section class="ghero wrap">
+<a class="backlink" href="/v/m/#deck" data-mback><span>←</span> Home</a>
+<p class="over">{G["title"]} · {len(G["items"])}</p>
+<h1 class="words">{words(G["title"])}<span class="dot">.</span></h1>
+<p class="gsub">{G["h"]}</p>
+<p class="lead">{G["p"]}</p>
+</section>
+<section class="wrap"><div class="cards dealt {'r3' if g == 'products' else 'r4'}">{cards}</div></section>
+{extra}
+<section class="sec"><div class="wrap"><a class="cross" href="/v/m/{other}/"><span class="over">Also from Paradox</span><span class="ct">{O["title"]}<span class="dot">.</span></span><span class="cs">{O["h"]} <span class="arr">→</span></span></a></div></section>'''
+    return m_page(f'Paradox · {G["title"]}', G['p'], body, bodycls=f'is-group is-{g}')
+
+def m_detail(a):
+    n = nxt(a); g = 'services' if a['svc'] else 'products'
+    acts = actions(a).replace('href="../#services" data-jump="services"', 'href="/v/m/services/"')
+    body = f'''<section class="dhero"><div class="wrap dgrid">
+<div class="dcopy">
+<a class="backlink" href="/v/m/{g}/" data-mback><span>←</span> All {g}</a>
+<p class="over kind">{a['kind']}</p>
+<div class="dname">{m_lk(a)}<span class="sr">{a['name']}</span></div>
+<h1 class="words">{words(a['line'])}</h1>
+<p class="brandline">Just what you need.</p>
+<p class="lead" style="margin-top:18px">{a['about']}</p>
+<div class="acts">{acts}</div>
+</div>
+<div class="bigcard" aria-hidden="true" style="--c:{a['colD']}"><span class="face">{m_idx(a)}<img class="ic" src="/assets/img/just{a['k']}-icon.svg" alt="">{m_lk(a)}<span class="glare"></span></span></div>
+</div></section>
+{body_sections(a)}
+<section class="sec nextsec"><div class="wrap"><p class="over">Next up</p>
+<a class="nextcard" href="/v/m/{n['k']}/" data-card="{n['k']}" data-next style="--c:{n['colD']}">
+<img class="ic" src="/assets/img/just{n['k']}-icon.svg" alt="">
+<span class="meta"><span class="sr">{n['name']}: </span>{m_lk(n)}<span class="short">{n['line']}</span></span>
+<span class="go">Open <span class="arr">→</span></span></a></div></section>'''
+    return m_page(f"{a['name']} · {a['line']}", f"{a['name']}: {a['short']}", body, a['k'], 'is-detail', a['colD'])
+
 # ---------- picker ----------
 def picker():
     cards = ''.join(f'''<a class="pick" href="/v/{v}/" style="--c:{c}"><span class="over">Variant {v.upper()}</span><h2>{t}</h2><p>{d}</p><span class="go">Open <span class="arr">→</span></span></a>'''
         for v, c, t, d in [('a', '#2F7BF5', 'The Deck', 'The seven cards start as a fanned stack, spread into Products and Services as you scroll, and the picked card’s tile grows into its page.'),
                            ('b', '#FFC21A', 'The Line-up', 'Dark and kinetic. A slot-machine headline, a ticker that follows your scroll, and a rail where the centred card takes focus.'),
-                           ('c', '#E0368F', 'The Bands', 'Bright colour bands that stack like cards as you scroll. The band you pick becomes the header of its page.')])
-    body = f'<section class="wrap" style="padding:72px 0 40px"><p class="over">Paradox · motion lab</p><h1 style="font-size:clamp(40px,7vw,80px);margin-top:12px">Three ways to move<span style="color:var(--orange)">.</span></h1><p class="lead" style="margin-top:16px">Same content as madebyparadox.com, three different centrepieces. Pick one to explore.</p><div class="picks">{cards}</div><p class="small" style="margin-top:28px"><a href="/">Back to the live site</a></p></section>'
+                           ('c', '#E0368F', 'The Bands', 'Bright colour bands that stack like cards as you scroll. The band you pick becomes the header of its page.'),
+                           ('m', '#FF6A33', 'The Mashup', 'The best of all three: a breathing headline, an endless line-up, a hand of playing cards, colour curtains and dealt-card menus.')])
+    body = f'<section class="wrap" style="padding:72px 0 40px"><p class="over">Paradox · motion lab</p><h1 style="font-size:clamp(40px,7vw,80px);margin-top:12px">Four ways to move<span style="color:var(--orange)">.</span></h1><p class="lead" style="margin-top:16px">Same content as madebyparadox.com, four different centrepieces. Pick one to explore.</p><div class="picks">{cards}</div><p class="small" style="margin-top:28px"><a href="/">Back to the live site</a></p></section>'
     s = page('a', 'Paradox · motion lab', 'Three motion variants of madebyparadox.com.', body, bodycls='is-picker')
     return s.replace('<link rel="stylesheet" href="/v/a.css">', '<style>.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:36px}.pick{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:20px;background:var(--raised);border:1px solid var(--line);text-decoration:none;transition:transform var(--t-quick) var(--ease-out),border-color var(--t-quick)}.pick:hover{transform:translateY(-4px);border-color:var(--c)}.pick:active{transform:scale(.98)}.pick h2{font-size:32px}.pick p{color:var(--muted)}.pick .go{margin-top:auto;font:600 13px "JetBrains Mono",monospace;color:var(--c)}</style>').replace('<script src="/v/a.js" defer></script>', '')
 
@@ -301,4 +470,7 @@ if __name__ == '__main__':
         write(f'{OUT}/a/{a["k"]}/index.html', a_detail(a))
         write(f'{OUT}/b/{a["k"]}/index.html', b_detail(a))
         write(f'{OUT}/c/{a["k"]}/index.html', c_detail(a))
-    print('built', len(ALL) * 3 + 4, 'pages')
+    write(f'{OUT}/m/index.html', m_home())
+    for g in GROUPS: write(f'{OUT}/m/{g}/index.html', m_group(g))
+    for a in ALL: write(f'{OUT}/m/{a["k"]}/index.html', m_detail(a))
+    print('built', len(ALL) * 4 + 7, 'pages')
