@@ -17,7 +17,7 @@ This repo **is** the live website (GitHub Pages → https://madebyparadox.com). 
 3. **App chats: prefer a pull request.** Put your app in `/<app>/app/`. If the product page needs a new button or text (e.g. "Open JustX"), add the fields to that app's entry in `src/site/build.py` (see `open`, `privacy`, `hint` on JustStaple) and rebuild. Don't edit the page HTML.
 4. **Run the check before every push:** `python3 src/site/check.py` (needs Python 3.12+, plus `pip install shapely`). It must say `RESULT: PASS`. GitHub runs it again on every push and pull request and flags failures with a red ✗.
 5. **Big files** (installers, .exe, .zip) go in GitHub Releases, not the site. Nothing over 50 MB.
-6. **Brand:** follow the Paradox brand guide (colours, boxy logos, "JUST" in mono, MADE BY PARADOX logo (stacked in headers, inline in footers; generate with `src/brand/madeby.py`), "Just what you need." under each tagline, pay-what-you-feel pricing). App colours: Staple #F23B3B, Grade #0F9A4B, Flix #FFC21A (text #B07D00), Forge #2F7BF5, Craft #9B5CF6, Draft #0A968F, Figure #E0368F, Know #5E8F0C (Learning group).
+6. **Brand:** always write the brand as **Made by Paradox** (never just "Paradox" or "by Paradox"). Follow the brand guide (colours, boxy logos, "JUST" in mono, MADE BY PARADOX logo (stacked in headers, inline in footers; generate with `src/brand/madeby.py`), "Just what you need." under each tagline, pay-what-you-feel pricing). App colours: Staple #F23B3B, Grade #0F9A4B, Flix #FFC21A (text #B07D00), Forge #2F7BF5, Craft #9B5CF6, Draft #0A968F, Figure #E0368F, Know #5E8F0C (Learning group).
 
 ## Adding a new product or service
 1. Add an entry to `APPS` or `SERVICES` in `src/site/build.py` (key, name, colours, line, short, about, feats, platform).
