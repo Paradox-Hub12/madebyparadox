@@ -102,7 +102,6 @@ footer.foot a{color:var(--c)}
 html.dark{--paper:#0E0D11;--raised:#1A1820;--ink:#F3EFE7;--muted:#A8A2AE;--line:#2A2731;--orange:#FF6A33;--orange-text:#FF8A5C;color-scheme:dark}
 html{-webkit-tap-highlight-color:transparent}
 /* Made by Paradox: site styles (built into assets/site.css with base.css). Dark, live accent colour, hand-of-cards deck, dealt-card menus, colour curtain. */
-   A's deck as a hand of playing cards, B's colour curtain and dealt-card dropdowns. */
 .vm{--line:#2A2731;--card:#1C1A22;--card2:#16141B}
 @font-face{font-family:"Chakra Petch";src:url(/assets/fonts/ChakraPetch-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Chakra Petch";src:url(/assets/fonts/ChakraPetch-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}

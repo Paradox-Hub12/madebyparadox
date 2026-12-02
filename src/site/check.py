@@ -99,6 +99,17 @@ for p in [home, ROOT / '404.html'] + [ROOT / a['k'] / 'index.html' for a in ALL]
 for p in (ROOT / 'v').rglob('*.html') if (ROOT / 'v').exists() else []:
     if 'noindex' not in parsed[p].meta.get('robots', ''): err(f'{p.relative_to(ROOT)}: motion-lab page must have <meta name="robots" content="noindex">')
 
+# style sources must be well-formed: a stray line or unclosed comment silently drops the rules after it
+import re as _re
+for f in sorted((ROOT / 'src/site/style').glob('*.css')):
+    t = f.read_text(); rel = f.relative_to(ROOT)
+    if t.count('/*') != t.count('*/'): err(f'{rel}: a /* comment */ is not closed properly')
+    bare = _re.sub(r'/\*.*?\*/', '', t, flags=_re.S)
+    if bare.count('{') != bare.count('}'): err(f'{rel}: the {{ and }} brackets don\'t match')
+    for n, line in enumerate(bare.splitlines(), 1):
+        l = line.strip()
+        if l and not _re.search(r'[{};]$|^[}@]|^\.|^[a-z#:*\[]', l) : err(f'{rel}: line {n} looks like stray text: "{l[:60]}"')
+
 # ---------- 3. generated pages match the generator (no hand edits) ----------
 def regen(script, env_key, rel_out, include):
     with tempfile.TemporaryDirectory() as tmp:
