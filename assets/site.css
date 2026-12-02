@@ -1,0 +1,56 @@
+@font-face{font-family:"Bricolage";src:url(/assets/fonts/BricolageGrotesque-Variable.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Inter";src:url(/assets/fonts/Inter-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(/assets/fonts/JetBrainsMono-Variable.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{--surface:#F6F3EC;--raised:#FFFFFF;--ink:#16141A;--muted:#5F5A66;--line:#E2DDD3;--orange:#FF5B1F;--orange-text:#C2410C;--soft:#FFE4D6}
+@media (prefers-color-scheme:dark){:root{--surface:#121016;--raised:#1C1A21;--ink:#F3EFE7;--muted:#A8A2AE;--line:#2E2B33;--orange:#FF6A33;--orange-text:#FF8A5C;--soft:#3A1E14}}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--surface);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.over{font:600 12px/16px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:Bricolage,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(40px,7vw,72px)}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:20px;line-height:1.3}
+.lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:560px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+header.top .home img{height:26px;width:auto}
+header.top nav{display:flex;gap:20px;font-weight:600;font-size:14px}
+header.top nav a{text-decoration:none;color:var(--muted)}
+header.top nav a:hover{color:var(--ink)}
+.dk{display:none}
+@media (prefers-color-scheme:dark){.lt{display:none}.dk{display:block}}
+.hero{padding:72px 0 64px;border-bottom:1px solid var(--line)}
+.hero .mark{width:120px;height:120px;margin-bottom:32px}
+.hero h1 .dot{color:var(--orange)}
+.hero .lead{margin-top:18px}
+section{padding:64px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:28px}
+.card{display:flex;flex-direction:column;gap:18px;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:24px;text-decoration:none;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--c)}
+.card .icon{width:64px;height:64px}
+.card .lock{height:22px;width:auto;align-self:flex-start}
+.card p{color:var(--muted)}
+.card .go{margin-top:auto;font:600 13px "JetBrains Mono",monospace;color:var(--c)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;padding:12px 20px;border-radius:12px;text-decoration:none;border:0;cursor:pointer}
+.btn.primary{background:var(--c,var(--orange));color:#16141A}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:transparent}
+.btn[aria-disabled=true]{opacity:.55;cursor:default}
+.apphero{padding:56px 0 48px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.apphero .lock{height:clamp(34px,6vw,56px);width:auto;margin-bottom:24px}
+.apphero .icon{width:168px;height:168px}
+.apphero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.apphero .plat{font:500 13px "JetBrains Mono",monospace;color:var(--muted)}
+@media (max-width:720px){.apphero{grid-template-columns:1fr}.apphero .icon{width:96px;height:96px;order:-1}}
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px 32px;margin-top:28px}
+.feats div{border-top:3px solid var(--c);padding-top:14px}
+.feats p{color:var(--muted);margin-top:4px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media (max-width:720px){.about{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:40px 0 56px;margin-top:24px}
+footer .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+footer .sign img{height:18px;width:auto}
+footer small{color:var(--muted);font-size:14px}
+footer a{color:var(--orange-text)}
