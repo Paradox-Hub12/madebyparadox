@@ -290,18 +290,29 @@ def c_detail(a):
 # dealt-card dropdowns for Products and Services, and their own pages.
 # =====================================================================
 JUSTON = {'flix': '#7A5600'}   # JUST on a coloured curtain: paper, except on yellow
+LEARN = ns.get('LEARN', [])
+for a in LEARN:
+    a['svc'] = False; a['learn'] = True; a['kind'] = 'Learning · Online classes'
+    if a['k'] not in NAMES:
+        g, w = boxword(a['name'][4:].upper()); NAMES[a['k']] = (_d(g), w)
+ALLM = APPS + SERVICES + LEARN
+def nxtm(a): i = ALLM.index(a); return ALLM[(i + 1) % len(ALLM)]
+
+def inline_logo(name, cls):
+    """Inline the MADE BY PARADOX logo so its orange parts follow the page's live accent colour."""
+    t = open(ROOT / 'assets/img' / name).read()
+    t = t.replace('fill="#FF5B1F"', 'fill="currentColor"').replace('role="img"', f'class="{cls}" role="img"', 1)
+    return t
 
 def m_lk(a, cls='lk'):
     """Inline lockup: JUST in the app colour, the name in paper, square stop in the app colour."""
     return f'<span class="{cls}" aria-hidden="true"><span class="jw"><span class="j">JUST</span></span>{name_svg(a["k"], "nm")}</span>'
 
 def m_idx(a):
-    n = f'{ALL.index(a) + 1:02d}'
-    ic = f'<img src="/assets/img/just{a["k"]}-icon.svg" alt="">'
-    return f'<span class="idx tl" aria-hidden="true"><b>{n}</b>{ic}</span><span class="idx br" aria-hidden="true"><b>{n}</b>{ic}</span>'
+    return f'<span class="idx br" aria-hidden="true"><img src="/assets/img/just{a["k"]}-icon.svg" alt=""></span>'
 
 def m_card(a, i):
-    """A playing card: number and icon in two corners, the app in the middle."""
+    """A playing card: the app's square icon as the corner mark (a small mirrored one opposite), then the app."""
     return (f'<a class="pc" href="/v/m/{a["k"]}/" data-card="{a["k"]}" data-name="{a["name"]}" style="--c:{a["colD"]};--i:{i}">'
             f'<span class="face">{m_idx(a)}<img class="ic" src="/assets/img/just{a["k"]}-icon.svg" alt="">'
             f'<span class="sr">{a["name"]}: </span>{m_lk(a)}<span class="sh">{a["short"]}</span>'
@@ -309,12 +320,13 @@ def m_card(a, i):
 
 def m_mini(a, i):
     return (f'<a class="mcard" href="/v/m/{a["k"]}/" data-mcard="{a["k"]}" style="--c:{a["colD"]};--i:{i}">'
-            f'<span class="mface">{m_idx(a)}<img class="ic" src="/assets/img/just{a["k"]}-icon.svg" alt="">'
+            f'<span class="mface"><img class="ic" src="/assets/img/just{a["k"]}-icon.svg" alt="">'
             f'<span class="sr">{a["name"]}: </span>{m_lk(a)}<span class="sh">{a["short"]}</span></span></a>')
 
 GROUPS = {
     'products': dict(title='Products', h='Apps you can use.', p='One job each. Download them or open them in your browser. Pay what you feel.', items=APPS),
     'services': dict(title='Services', h='Made for you.', p='Tell us what you need and we make it. Pay what you feel, or nothing if you don’t like it.', items=SERVICES),
+    'learning': dict(title='Learning', h='Learn anything.', p='Online classes for school, exams and skills, under one roof.', items=LEARN),
 }
 CHEV = '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -328,8 +340,8 @@ def m_mega(g):
 
 def m_page(title, desc, body, key=None, bodycls='', accent=None):
     sfx = f'-{key}' if key else ''
-    style = f' style="--c:{accent};--g1:{accent};--g2:{accent}"' if accent else ''
-    names = ''.join(f'<span data-k="{x["k"]}" data-c="{x["colD"]}" data-j="{JUSTON.get(x["k"], "#F6F3EC")}">{name_svg(x["k"], "nm", "currentColor")}</span>' for x in ALL)
+    style = f' style="--c:{accent};--accent:{accent};--g1:{accent};--g2:{accent}"' if accent else ''
+    names = ''.join(f'<span data-k="{x["k"]}" data-c="{x["colD"]}" data-j="{JUSTON.get(x["k"], "#F6F3EC")}">{name_svg(x["k"], "nm", "currentColor")}</span>' for x in ALLM)
     mob = ''.join(f'<p class="over">{GROUPS[g]["title"]}</p><div class="mcards">{"".join(m_mini(a, i) for i, a in enumerate(GROUPS[g]["items"]))}</div><a class="mall" href="/v/m/{g}/">All {g} <span class="arr">→</span></a>' for g in GROUPS)
     dd = lambda g: (f'<div class="dd" data-dd="{g}"><a class="ddl" href="/v/m/{g}/">{GROUPS[g]["title"]}</a>'
                     f'<button type="button" class="ddb" aria-expanded="false" aria-controls="mega-{g}" aria-label="Show {g}">{CHEV}</button></div>')
@@ -342,7 +354,7 @@ def m_page(title, desc, body, key=None, bodycls='', accent=None):
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/img/paradox-mark{sfx}.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ChakraPetch-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/v/base.css">
 <link rel="stylesheet" href="/v/m.css">
 <script src="/v/motion.js" defer></script>
@@ -352,17 +364,17 @@ def m_page(title, desc, body, key=None, bodycls='', accent=None):
 <div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-<a class="home" href="/v/m/" aria-label="Made by Paradox: home"><span class="madeby">made by</span><img src="/assets/img/paradox-wordmark{sfx}-reverse.svg" alt="PARADOX"></a>
-<nav class="mnav" aria-label="Main">{dd('products')}{dd('services')}<a href="mailto:{EMAIL}">Contact</a><a class="lab" href="/v/" title="Switch variant">M · Mashup</a></nav>
+<a class="home" href="/v/m/" aria-label="Made by Paradox: home">{inline_logo('made-by-paradox-stacked-reverse.svg', 'mbp')}</a>
+<nav class="mnav" aria-label="Main">{dd('products')}{dd('services')}{dd('learning')}<a href="mailto:{EMAIL}">Contact</a><a class="lab" href="/v/" title="Switch variant">M · Mashup</a></nav>
 <button type="button" class="menub" aria-expanded="false" aria-controls="mob"><span>Menu</span><i></i></button>
 </header>
-{m_mega('products')}{m_mega('services')}
+{m_mega('products')}{m_mega('services')}{m_mega('learning')}
 <div class="mob" id="mob" role="dialog" aria-label="Menu" aria-modal="true">{mob}<a class="mcontact" href="mailto:{EMAIL}">Say hello: {EMAIL}</a></div>
 <main id="main">
 {body}
 </main>
 <footer class="foot"><div class="row">
-<div class="sign"><img src="/assets/img/by-paradox{sfx}-reverse.svg" alt="by PARADOX"></div>
+<div class="sign">{inline_logo('made-by-paradox-inline-reverse.svg', 'mbi')}</div>
 <small><a href="/v/" class="vswitch">Motion lab: M · Mashup · switch</a><br>Apps and services by Paradox. Say hello: <a href="mailto:{EMAIL}">{EMAIL}</a> · © 2026 Paradox</small>
 </div></footer>
 <div class="curtain" aria-hidden="true"><div class="cin"><span class="just">JUST</span><span class="cname"></span></div></div>
@@ -372,11 +384,11 @@ def m_page(title, desc, body, key=None, bodycls='', accent=None):
 '''
 
 def m_home():
-    rows = ''.join(f'<span class="row" style="--c:{a["colD"]}" data-k="{a["k"]}">{name_svg(a["k"])}</span>' for a in ALL * 3)
-    data = ''.join(f'<span data-k="{a["k"]}" data-c="{a["colD"]}" data-kind="{e(a["kind"])}" data-line="{e(a["line"])}" data-name="{a["name"]}"></span>' for a in ALL)
-    pips = ''.join(f'<button type="button" class="pip" data-go="{i}" style="--c:{a["colD"]}" aria-label="Show {a["name"]}"></button>' for i, a in enumerate(ALL))
+    rows = ''.join(f'<span class="row" style="--c:{a["colD"]}" data-k="{a["k"]}">{name_svg(a["k"])}</span>' for a in ALLM * 3)
+    data = ''.join(f'<span data-k="{a["k"]}" data-c="{a["colD"]}" data-kind="{e(a["kind"])}" data-line="{e(a["line"])}" data-name="{a["name"]}"></span>' for a in ALLM)
+    pips = ''.join(f'<button type="button" class="pip" data-go="{i}" style="--c:{a["colD"]}" aria-label="Show {a["name"]}"></button>' for i, a in enumerate(ALLM))
     def grp(g, off):
-        G = GROUPS[g]; r = 'r3' if g == 'products' else 'r4'
+        G = GROUPS[g]; r = f'r{len(G["items"])}'
         cards = ''.join(m_card(a, i + off) for i, a in enumerate(G['items']))
         return (f'<div class="grp" id="{g}"><a class="ghead" href="/v/m/{g}/"><span class="gt">{G["title"]}<span class="dot">.</span></span>'
                 f'<span class="gs">{G["h"]} <span class="all">See all <span class="arr">→</span></span></span></a><div class="cards {r}">{cards}</div></div>')
@@ -398,14 +410,14 @@ def m_home():
 <section class="deck" id="deck" aria-label="Apps and services">
 <div class="stage">
 <div class="dtitle" aria-hidden="true"><h2>Pick a card<span class="dot">.</span></h2><p>Hover to look closer. Scroll to deal them out.</p></div>
-<div class="board">{grp('products', 0)}{grp('services', 3)}</div>
+<div class="board">{grp('products', 0)}{grp('services', 3)}{grp('learning', 7)}</div>
 </div>
 </section>
 <section class="sec why" id="why"><div class="wrap"><p class="over">Why</p><h2>{WHY_H}</h2><p class="scrub">{why}</p></div></section>'''
     return m_page('Paradox · Just what you need.', 'Small apps and made-for-you services by Paradox.', body, bodycls='is-home')
 
 def m_group(g):
-    G = GROUPS[g]; other = 'services' if g == 'products' else 'products'; O = GROUPS[other]
+    G = GROUPS[g]; order = list(GROUPS); other = order[(order.index(g) + 1) % len(order)]; O = GROUPS[other]
     cards = ''.join(m_card(a, i) for i, a in enumerate(G['items']))
     extra = ''
     if g == 'services':
@@ -414,6 +426,8 @@ def m_group(g):
                  '<section class="sec price"><div class="wrap"><p class="over">Price</p><h2 data-reveal>Pay what you feel.</h2><p class="lead" style="margin-top:14px">We do this because we love making things, not for the money. So there’s no price list. Pay what the work is worth to you, even if that’s the bare minimum. We do the job properly either way.</p>'
                  '<div class="promise" data-reveal><h3>Don’t like it? Pay nothing. Keep it anyway.</h3><p>If what we make isn’t for you, you owe us nothing for the work, and it’s still yours to keep.</p></div>'
                  '<p class="small">The only exception: things we buy in your name, like a domain or paid hosting, are paid at cost, because they belong to you. We always ask before buying anything.</p></div></section>')
+    elif g == 'learning':
+        extra = ''
     else:
         extra = ('<section class="sec price"><div class="wrap"><p class="over">Price</p><h2 data-reveal>Pay what you feel.</h2><p class="lead" style="margin-top:14px">Made for the love of it, not for the money. Use it, and if it helps, pay what it’s worth to you.</p>'
                  '<div class="promise" data-reveal><h3>Don’t like it? Pay nothing. Keep it anyway.</h3><p>No trial that runs out, no features locked away.</p></div></div></section>')
@@ -424,14 +438,22 @@ def m_group(g):
 <p class="gsub">{G["h"]}</p>
 <p class="lead">{G["p"]}</p>
 </section>
-<section class="wrap"><div class="cards dealt {'r3' if g == 'products' else 'r4'}">{cards}</div></section>
+<section class="wrap"><div class="cards dealt r{len(G['items'])}">{cards}</div></section>
 {extra}
 <section class="sec"><div class="wrap"><a class="cross" href="/v/m/{other}/"><span class="over">Also from Paradox</span><span class="ct">{O["title"]}<span class="dot">.</span></span><span class="cs">{O["h"]} <span class="arr">→</span></span></a></div></section>'''
     return m_page(f'Paradox · {G["title"]}', G['p'], body, bodycls=f'is-group is-{g}')
 
+def m_sections(a):
+    if not a.get('learn'): return body_sections(a)
+    feats = ''.join(f'<div data-reveal style="--i:{i}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(a['feats']))
+    return f'<section class="sec"><div class="wrap"><p class="over">What’s inside</p><div class="feats">{feats}</div></div></section>'
+
 def m_detail(a):
-    n = nxt(a); g = 'services' if a['svc'] else 'products'
-    acts = actions(a).replace('href="../#services" data-jump="services"', 'href="/v/m/services/"')
+    n = nxtm(a); g = 'learning' if a.get('learn') else 'services' if a['svc'] else 'products'
+    if a.get('learn'):
+        acts = f'<a class="btn" href="{a["site"][1]}">{a["site"][0]} <span class="arr">→</span></a>{extra_buttons(a)}<span class="plat">{a["platform"]}</span>'
+    else:
+        acts = actions(a).replace('href="../#services" data-jump="services"', 'href="/v/m/services/"')
     body = f'''<section class="dhero"><div class="wrap dgrid">
 <div class="dcopy">
 <a class="backlink" href="/v/m/{g}/" data-mback><span>←</span> All {g}</a>
@@ -442,9 +464,9 @@ def m_detail(a):
 <p class="lead" style="margin-top:18px">{a['about']}</p>
 <div class="acts">{acts}</div>
 </div>
-<div class="bigcard" aria-hidden="true" style="--c:{a['colD']}"><span class="face">{m_idx(a)}<img class="ic" src="/assets/img/just{a['k']}-icon.svg" alt="">{m_lk(a)}<span class="glare"></span></span></div>
+<div class="bigcard" aria-hidden="true" style="--c:{a['colD']}"><span class="face"><span class="idx tl"><img src="/assets/img/just{a['k']}-icon.svg" alt=""></span>{m_idx(a)}<img class="ic" src="/assets/img/just{a['k']}-icon.svg" alt="">{m_lk(a)}<span class="glare"></span></span></div>
 </div></section>
-{body_sections(a)}
+{m_sections(a)}
 <section class="sec nextsec"><div class="wrap"><p class="over">Next up</p>
 <a class="nextcard" href="/v/m/{n['k']}/" data-card="{n['k']}" data-next style="--c:{n['colD']}">
 <img class="ic" src="/assets/img/just{n['k']}-icon.svg" alt="">
@@ -472,5 +494,5 @@ if __name__ == '__main__':
         write(f'{OUT}/c/{a["k"]}/index.html', c_detail(a))
     write(f'{OUT}/m/index.html', m_home())
     for g in GROUPS: write(f'{OUT}/m/{g}/index.html', m_group(g))
-    for a in ALL: write(f'{OUT}/m/{a["k"]}/index.html', m_detail(a))
-    print('built', len(ALL) * 4 + 7, 'pages')
+    for a in ALLM: write(f'{OUT}/m/{a["k"]}/index.html', m_detail(a))
+    print('built', len(ALL) * 3 + 5 + len(GROUPS) + len(ALLM), 'pages')

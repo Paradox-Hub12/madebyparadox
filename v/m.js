@@ -7,7 +7,14 @@
   const easeOut = t => 1 - Math.pow(1 - t, 3);
   const mouse = e => e.pointerType === 'mouse';
   let deckHover = false;
-  const setGlow = (a, b) => { if (a) body.style.setProperty('--g1', a); if (b) body.style.setProperty('--g2', b); };
+  // One live accent: the glow, the logo, buttons and full stops follow the rolling name or whatever is hovered.
+  // App pages keep their own colour (never another app's colour on an app's page).
+  const fixed = body.classList.contains('is-detail');
+  const setGlow = (a, b) => {
+    if (fixed) return;
+    if (a) { body.style.setProperty('--g1', a); body.style.setProperty('--accent', a); }
+    if (b) body.style.setProperty('--g2', b);
+  };
 
   /* ================= colour curtain between pages ================= */
   const cur = document.querySelector('.curtain'), cname = cur && cur.querySelector('.cname');
@@ -181,7 +188,7 @@
 
   /* ================= hero: the endless line-up ================= */
   const hr = document.querySelector('.hr');
-  let slotCol = () => body.style.getPropertyValue('--c') || null;
+  let slotCol = () => '#FF6A33';
   if (hr) {
     const reel = hr.querySelector('.reel'), rows = [...reel.children], data = [...hr.querySelectorAll('.sdata span')];
     const pips = [...hr.querySelectorAll('.pip')], si = hr.querySelector('.sinfo');
@@ -235,10 +242,12 @@
       raf = 0;
       chs.forEach((c, i) => {
         const t = on ? Math.exp(-((C[i][0] - px) ** 2 + ((C[i][1] - py) * 1.4) ** 2) / (2 * 90 * 90)) : 0;
-        if (t < .02) { c.style.removeProperty('--fs'); c.style.removeProperty('--fw'); c.style.removeProperty('--fy'); return; }
-        c.style.setProperty('--fs', (100 - 25 * t).toFixed(1) + '%');
-        c.style.setProperty('--fw', Math.round(800 - 520 * t));
-        c.style.setProperty('--fy', (-6 * t).toFixed(1) + 'px');
+        if (t < .02) { ['--fs', '--fy', '--fr', '--fc'].forEach(v => c.style.removeProperty(v)); return; }
+        const lean = Math.max(-1, Math.min(1, (C[i][0] - px) / 90));
+        c.style.setProperty('--fy', (-.16 * t).toFixed(3) + 'em');
+        c.style.setProperty('--fs', (1 + .14 * t).toFixed(3));
+        c.style.setProperty('--fr', (lean * 7 * t).toFixed(2) + 'deg');
+        c.style.setProperty('--fc', t.toFixed(2));
       });
     };
     const zone = br.closest('.hl') || br;
@@ -329,9 +338,9 @@
     // hover a card in the hand: it rises out of the hand and its neighbours make room
     stage.addEventListener('pointerover', e => {
       const c = e.target.closest('.pc');
-      if (c) { deckHover = true; setGlow(c.style.getPropertyValue('--c')); }
+      if (c) { deckHover = true; setGlow(c.style.getPropertyValue('--c')); } else if (deckHover) { deckHover = false; setGlow(slotCol()); }
       if (flat || !mouse(e)) return;
-      const i = c && cur < .5 ? cards.indexOf(c) : -1;
+      const i = c ? cards.indexOf(c) : -1;
       if (i !== hov) { hov = i; cards.forEach((x, j) => x.classList.toggle('lift', j === i)); kick(); }
     });
     stage.addEventListener('pointerleave', () => {
