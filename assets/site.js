@@ -117,7 +117,8 @@
     const k = sessionStorage.getItem('px-last');
     const c = k && document.querySelector(`.deck [data-card="${k}"],.dealt [data-card="${k}"]`); if (!c) return null;
     const d = c.closest('.deck');
-    return d && !d.classList.contains('flat') ? d : c;   // a pinned deck moves its cards, so anchor to the deck itself
+    if (d && !d.classList.contains('flat')) return d;   // a pinned deck moves its cards, so anchor to the deck itself
+    return c.closest('.cards') || c;                      // cards can be mid-animation; their grid never moves
   };
   addEventListener('pagehide', () => {
     const a = anchorEl();
@@ -348,9 +349,12 @@
 
     function measure() {
       cards.forEach(c => (c.style.transform = 'none'));
-      flat = rm() || board.offsetHeight + 120 > innerHeight;
+      // Touch screens (tablets, phones) get a flat grid with a one-time deal-in: scroll-driven motion is jerky there.
+      const touch = !rm() && (matchMedia('(hover: none)').matches || matchMedia('(pointer: coarse)').matches);
+      deck.classList.toggle('touch', touch);
+      flat = rm() || touch || board.offsetHeight + 120 > innerHeight;
       deck.classList.toggle('flat', flat);
-      if (flat) { stage.style.setProperty('--p', 1); deck.classList.add('spread'); cards.forEach(c => (c.style.transform = c.style.zIndex = '')); return; }
+      if (flat) { stage.style.setProperty('--p', 1); deck.classList.add('spread'); cards.forEach(c => (c.style.transform = c.style.zIndex = c.style.opacity = '')); return; }
       const sr = stage.getBoundingClientRect();
       const cw = cards[0].offsetWidth;
       s0 = clamp(210 / cw, 1, 1.45);
@@ -409,7 +413,18 @@
       cur = -1; kick();
     }
     addEventListener('scroll', kick, { passive: true });
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { measure(); cur = -1; kick(); }, 120); });
+    // Phones and tablets resize the page when the address bar hides or shows: don't rebuild the deck for that.
+    let rt, lastW = innerWidth, lastH = innerHeight;
+    addEventListener('resize', () => {
+      if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) { kick(); return; }
+      lastW = innerWidth; lastH = innerHeight;
+      clearTimeout(rt); rt = setTimeout(() => { measure(); cur = -1; kick(); }, 120);
+    });
+    if (document.fonts) document.fonts.ready.then(() => { measure(); cur = -1; kick(); });   // headings change size once fonts load
+    // touch: deal the cards in once, when the deck comes into view
+    if (navType === 'back_forward') deck.classList.add('in', 'instant');   // coming back: cards are already dealt
+    const dio = new IntersectionObserver(([en]) => { if (en.isIntersecting) { deck.classList.add('in'); dio.disconnect(); } }, { threshold: .15 });
+    dio.observe(board);
 
     // hover a card in the hand: it rises out of the hand and its neighbours make room
     stage.addEventListener('pointerover', e => {

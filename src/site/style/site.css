@@ -193,7 +193,13 @@ body.vm{background:var(--paper)}
 .rm .stage,.deck.flat .stage{position:relative;height:auto;overflow:visible;padding-top:40px}
 .rm .dtitle,.deck.flat .dtitle{display:none}
 .rm .ghead,.deck.flat .ghead{opacity:1;transform:none}
-.rm .deck .pc,.deck.flat .pc{transform:none!important}
+.rm .deck .pc,.deck.flat:not(.touch) .pc{transform:none!important}
+/* touch screens: the cards fly out of a hand into the grid once, using smooth CSS transitions */
+.deck.flat.touch .pc{opacity:0;transform:translateY(80px) rotate(calc((var(--i) - 3.5) * 8deg)) scale(.86);transition:opacity 450ms,transform 900ms cubic-bezier(.3,1.25,.5,1);transition-delay:calc(var(--i) * 70ms)}
+.deck.flat.touch.in .pc{opacity:1;transform:none}
+.deck.instant .pc{transition:none!important}
+/* touch screens: skip the costly drifting glow and grain */
+@media (hover:none){.glow i{animation:none}.glow::after{display:none}}
 
 /* ---------- why: words light up as you read (B) ---------- */
 .why h2{font-size:clamp(40px,6vw,84px);margin-top:10px}
