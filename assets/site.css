@@ -46,6 +46,7 @@ section{padding:64px 0}
 @media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.grid{grid-template-columns:1fr}}
 @media (max-width:720px){.apphero{grid-template-columns:1fr}.apphero .icon{width:96px;height:96px;order:-1}}
+.apphero .hint{margin-top:14px;font-size:14px;color:var(--muted);max-width:52ch}
 .brandline{font:600 13px/16px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--orange-text));margin-top:12px}
 .steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:28px;counter-reset:st}
 .steps div{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:20px}
