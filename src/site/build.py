@@ -360,8 +360,22 @@ def sections(a):
     if a['svc']: return out + steps_sec() + PRICE_SERVICE
     return out if a['learn'] else out + PRICE_PRODUCT
 
+def all_cards(cur):
+    """Every product and service at the foot of an app page; the one you're on is marked."""
+    out, i = '', 0
+    for g, G in GROUPS.items():
+        cs = ''
+        for a in G['items']:
+            c = card(a, i); i += 1
+            if a is cur:
+                c = c.replace('class="pc"', 'class="pc here" aria-current="page"', 1).replace('Open <span class="arr">→</span>', 'You’re here')
+            cs += c
+        out += (f'<div class="grp"><a class="ghead" href="/{g}/"><span class="gt">{G["title"]}<span class="dot">.</span></span>'
+                f'<span class="gs">{G["h"]} <span class="all">See all <span class="arr">→</span></span></span></a><div class="cards dealt r{len(G["items"])}">{cs}</div></div>')
+    return f'<section class="sec allsec"><div class="wrap"><p class="over">Everything made by Paradox</p><div style="margin-top:18px">{out}</div></div></section>'
+
 def app(a):
-    n = ALLM[(ALLM.index(a) + 1) % len(ALLM)]; g = 'services' if a['svc'] else 'products'
+    g = 'services' if a['svc'] else 'products'
     body = f'''<section class="dhero"><div class="wrap dgrid">
 <div class="dcopy">
 <a class="backlink" href="/{g}/" data-mback><span>←</span> All {g}</a>
@@ -375,11 +389,7 @@ def app(a):
 <div class="bigcard" aria-hidden="true" style="--c:{a['colD']}"><span class="face">{corner(a, 'tl')}{corner(a)}<img class="ic" src="/assets/img/just{a['k']}-icon.svg" alt="">{lockup(a)}<span class="glare"></span></span></div>
 </div></section>
 {sections(a)}
-<section class="sec nextsec"><div class="wrap"><p class="over">Next up</p>
-<a class="nextcard" href="/{n['k']}/" data-card="{n['k']}" data-next style="--c:{n['colD']}">
-<img class="ic" src="/assets/img/just{n['k']}-icon.svg" alt="">
-<span class="meta"><span class="sr">{n['name']}: </span>{lockup(n)}<span class="short">{n['line']}</span></span>
-<span class="go">Open <span class="arr">→</span></span></a></div></section>'''
+{all_cards(a)}'''
     return page(f"{a['name']} · {a['line']}", f"{a['name']}: {a['short']} Made by Paradox.", body, f"/{a['k']}/", a['k'], 'is-detail', a['colD'])
 
 # ---------- plain pages (footer links) ----------

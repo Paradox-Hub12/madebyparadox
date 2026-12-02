@@ -7,7 +7,7 @@
 
 /* one live accent colour: follows the rolling name or whatever is hovered (fixed to the app colour on app pages) */
 @property --accent{syntax:"<color>";inherits:true;initial-value:#FF6A33}
-body.vm{transition:--accent 700ms var(--ease-out)}
+/* the accent is faded by site.js around the colour wheel (OKLCH), so opposite colours never pass through grey or white */
 body.vm:not(.is-detail){--c:var(--accent)}
 .mbp{height:36px;width:auto;color:var(--accent)}
 .mbi{height:20px;width:auto;color:var(--accent)}
@@ -338,3 +338,11 @@ body.vm{background:var(--paper)}
 .ctcard .go{margin-top:auto;padding-top:10px;font:600 13px "JetBrains Mono",monospace;color:var(--accent)}
 .ctcard:hover{box-shadow:0 0 0 1.5px var(--accent);transform:translateY(-3px)}
 .ctcard:active{transform:scale(.98)}
+
+/* ---------- app pages: every product and service at the bottom (instead of a single "Next up") ---------- */
+.allsec .grp+.grp{margin-top:34px}
+.allsec .ghead{opacity:1;transform:none;margin-bottom:14px}
+.allsec .gt{font-size:clamp(34px,3.4vw,48px)}
+.allsec .pc.here .face{box-shadow:0 0 0 2px var(--c),0 24px 50px -30px #000}
+.allsec .pc.here .go{color:var(--ink)}
+.allsec .dealt{padding-bottom:0}

@@ -9,9 +9,33 @@
   // One live accent: the glow, the logo, buttons and full stops follow the rolling name or whatever is hovered.
   // App pages keep their own colour (never another app's colour on an app's page).
   const fixed = body.classList.contains('is-detail');
+  // Fade the accent around the colour wheel (OKLCH, shorter way round): yellow → blue goes through green, never grey.
+  const hex2oklch = h => {
+    const n = parseInt(h.slice(1), 16), lin = c => (c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+    const r = lin(n >> 16 & 255), g = lin(n >> 8 & 255), b = lin(n & 255);
+    const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s2 = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+    const L = .2104542553 * l + .793617785 * m - .0040720468 * s2, A = 1.9779984951 * l - 2.428592205 * m + .4505937099 * s2, B = .0259040371 * l + .7827717662 * m - .808675766 * s2;
+    return [L, Math.hypot(A, B), (Math.atan2(B, A) * 180 / Math.PI + 360) % 360];
+  };
+  let accNow = null, accRaf = 0;
+  const fadeAccent = target => {
+    if (!/^#[0-9a-f]{6}$/i.test(target)) { body.style.setProperty('--accent', target); return; }
+    const to = hex2oklch(target), from = accNow || to;
+    cancelAnimationFrame(accRaf);
+    if (rm() || !accNow) { accNow = to; body.style.setProperty('--accent', target); return; }
+    const dh = ((to[2] - from[2] + 540) % 360) - 180, t0 = performance.now(), D = 700;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      const c = Math.max(from[1] + (to[1] - from[1]) * e, Math.min(from[1], to[1]));   // chroma never dips below the duller end: stays vivid
+      accNow = [from[0] + (to[0] - from[0]) * e, c, (from[2] + dh * e + 360) % 360];
+      body.style.setProperty('--accent', k < 1 ? `oklch(${(accNow[0] * 100).toFixed(1)}% ${accNow[1].toFixed(3)} ${accNow[2].toFixed(1)})` : target);
+      if (k < 1) accRaf = requestAnimationFrame(step); else accNow = to;
+    };
+    accRaf = requestAnimationFrame(step);
+  };
   const setGlow = (a, b) => {
     if (fixed) return;
-    if (a) { body.style.setProperty('--g1', a); body.style.setProperty('--accent', a); }
+    if (a) { body.style.setProperty('--g1', a); fadeAccent(a); }
     if (b) body.style.setProperty('--g2', b);
   };
 
