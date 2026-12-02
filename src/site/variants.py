@@ -84,7 +84,7 @@ def page(v, title, desc, body, key=None, bodycls='', accent=None, dark=False):
 </main>
 <footer class="foot"><div class="row">
 <div class="sign">{sg}</div>
-<small><a href="/v/" class="vswitch">Motion lab: {VNAME[v]} · switch</a><br>Apps and services by Paradox. Say hello: <a href="mailto:{EMAIL}">{EMAIL}</a> · © 2026 Paradox</small>
+<small><a href="/v/" class="vswitch">Motion lab: {VNAME[v]} · switch</a><br>Apps, services and learning. Made by Paradox. Say hello: <a href="mailto:{EMAIL}">{EMAIL}</a> · © 2026 Made by Paradox</small>
 </div></footer>
 </body>
 </html>
@@ -256,7 +256,7 @@ def c_home():
     pb = ''.join(c_band(a, i) for i, a in enumerate(APPS))
     sb = ''.join(c_band(a, i) for i, a in enumerate(SERVICES))
     body = f'''<section class="chero wrap">
-<p class="over">Paradox · apps and services</p>
+<p class="over">Made by Paradox · apps, services and learning</p>
 <h1 class="breathe" aria-label="Just what you need.">{breathe_words("Just what you need")}</h1>
 <p class="lead">{LEAD}</p>
 <div class="acts"><a class="btn" href="#products" data-jump="products">See everything <span class="arr">↓</span></a><a class="btn ghost" href="mailto:{EMAIL}">Start a project</a></div>
@@ -375,7 +375,7 @@ def m_page(title, desc, body, key=None, bodycls='', accent=None):
 </main>
 <footer class="foot"><div class="row">
 <div class="sign">{inline_logo('made-by-paradox-inline-reverse.svg', 'mbi')}</div>
-<small><a href="/v/" class="vswitch">Motion lab: M · Mashup · switch</a><br>Apps and services by Paradox. Say hello: <a href="mailto:{EMAIL}">{EMAIL}</a> · © 2026 Paradox</small>
+<small><a href="/v/" class="vswitch">Motion lab: M · Mashup · switch</a><br>Apps, services and learning. Made by Paradox. Say hello: <a href="mailto:{EMAIL}">{EMAIL}</a> · © 2026 Made by Paradox</small>
 </div></footer>
 <div class="curtain" aria-hidden="true"><div class="cin"><span class="just">JUST</span><span class="cname"></span></div></div>
 <template id="names">{names}</template>
@@ -395,7 +395,7 @@ def m_home():
     why = ' '.join(f'<span class="ww">{w}</span>' for w in WHY_P.split(' '))
     body = f'''<section class="mhero wrap">
 <div class="hl">
-<p class="over">Paradox · apps and services</p>
+<p class="over">Made by Paradox · apps, services and learning</p>
 <h1 class="breathe" aria-label="Just what you need.">{breathe_words("Just what you need")}</h1>
 <p class="lead">{LEAD}</p>
 <div class="acts"><a class="btn" href="#deck" data-jump="products">See everything <span class="arr">↓</span></a><a class="btn ghost" href="mailto:{EMAIL}">Start a project</a></div>
@@ -414,7 +414,7 @@ def m_home():
 </div>
 </section>
 <section class="sec why" id="why"><div class="wrap"><p class="over">Why</p><h2>{WHY_H}</h2><p class="scrub">{why}</p></div></section>'''
-    return m_page('Paradox · Just what you need.', 'Small apps and made-for-you services by Paradox.', body, bodycls='is-home')
+    return m_page('Made by Paradox · Just what you need.', 'Small apps, made-for-you services and online classes. Made by Paradox.', body, bodycls='is-home')
 
 def m_group(g):
     G = GROUPS[g]; order = list(GROUPS); other = order[(order.index(g) + 1) % len(order)]; O = GROUPS[other]
@@ -440,8 +440,8 @@ def m_group(g):
 </section>
 <section class="wrap"><div class="cards dealt r{len(G['items'])}">{cards}</div></section>
 {extra}
-<section class="sec"><div class="wrap"><a class="cross" href="/v/m/{other}/"><span class="over">Also from Paradox</span><span class="ct">{O["title"]}<span class="dot">.</span></span><span class="cs">{O["h"]} <span class="arr">→</span></span></a></div></section>'''
-    return m_page(f'Paradox · {G["title"]}', G['p'], body, bodycls=f'is-group is-{g}')
+<section class="sec"><div class="wrap"><a class="cross" href="/v/m/{other}/"><span class="over">Also made by Paradox</span><span class="ct">{O["title"]}<span class="dot">.</span></span><span class="cs">{O["h"]} <span class="arr">→</span></span></a></div></section>'''
+    return m_page(f'Made by Paradox · {G["title"]}', G['p'], body, bodycls=f'is-group is-{g}')
 
 def m_sections(a):
     if not a.get('learn'): return body_sections(a)
@@ -472,7 +472,7 @@ def m_detail(a):
 <img class="ic" src="/assets/img/just{n['k']}-icon.svg" alt="">
 <span class="meta"><span class="sr">{n['name']}: </span>{m_lk(n)}<span class="short">{n['line']}</span></span>
 <span class="go">Open <span class="arr">→</span></span></a></div></section>'''
-    return m_page(f"{a['name']} · {a['line']}", f"{a['name']}: {a['short']}", body, a['k'], 'is-detail', a['colD'])
+    return m_page(f"{a['name']} · {a['line']}", f"{a['name']}: {a['short']} Made by Paradox.", body, a['k'], 'is-detail', a['colD'])
 
 # ---------- picker ----------
 def picker():
@@ -481,8 +481,8 @@ def picker():
                            ('b', '#FFC21A', 'The Line-up', 'Dark and kinetic. A slot-machine headline, a ticker that follows your scroll, and a rail where the centred card takes focus.'),
                            ('c', '#E0368F', 'The Bands', 'Bright colour bands that stack like cards as you scroll. The band you pick becomes the header of its page.'),
                            ('m', '#FF6A33', 'The Mashup', 'The best of all three: a breathing headline, an endless line-up, a hand of playing cards, colour curtains and dealt-card menus.')])
-    body = f'<section class="wrap" style="padding:72px 0 40px"><p class="over">Paradox · motion lab</p><h1 style="font-size:clamp(40px,7vw,80px);margin-top:12px">Four ways to move<span style="color:var(--orange)">.</span></h1><p class="lead" style="margin-top:16px">Same content as madebyparadox.com, four different centrepieces. Pick one to explore.</p><div class="picks">{cards}</div><p class="small" style="margin-top:28px"><a href="/">Back to the live site</a></p></section>'
-    s = page('a', 'Paradox · motion lab', 'Three motion variants of madebyparadox.com.', body, bodycls='is-picker')
+    body = f'<section class="wrap" style="padding:72px 0 40px"><p class="over">Made by Paradox · motion lab</p><h1 style="font-size:clamp(40px,7vw,80px);margin-top:12px">Four ways to move<span style="color:var(--orange)">.</span></h1><p class="lead" style="margin-top:16px">Same content as madebyparadox.com, four different centrepieces. Pick one to explore.</p><div class="picks">{cards}</div><p class="small" style="margin-top:28px"><a href="/">Back to the live site</a></p></section>'
+    s = page('a', 'Made by Paradox · motion lab', 'Three motion variants of madebyparadox.com.', body, bodycls='is-picker')
     return s.replace('<link rel="stylesheet" href="/v/a.css">', '<style>.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:36px}.pick{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:20px;background:var(--raised);border:1px solid var(--line);text-decoration:none;transition:transform var(--t-quick) var(--ease-out),border-color var(--t-quick)}.pick:hover{transform:translateY(-4px);border-color:var(--c)}.pick:active{transform:scale(.98)}.pick h2{font-size:32px}.pick p{color:var(--muted)}.pick .go{margin-top:auto;font:600 13px "JetBrains Mono",monospace;color:var(--c)}</style>').replace('<script src="/v/a.js" defer></script>', '')
 
 if __name__ == '__main__':
