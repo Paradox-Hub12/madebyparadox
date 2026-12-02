@@ -1,0 +1,102 @@
+/* Variant A: The Deck */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-group(*){animation-duration:var(--t-slow);animation-timing-function:var(--ease-out)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:var(--t-base)}
+
+.va h1{font-stretch:82%}
+
+/* ---------- the deck: one pinned stage, stack -> grid ---------- */
+.deck{position:relative;height:260vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:84px clamp(18px,4vw,40px) 28px;--p:0}
+.hero-copy{position:absolute;left:clamp(18px,4vw,40px);top:clamp(96px,16vh,150px);width:min(600px,48%);z-index:5;opacity:calc(1 - var(--p) * 2.6);transform:translateY(calc(var(--p) * -90px))}
+.hero-copy.gone{pointer-events:none;visibility:hidden}
+.hero-copy h1{font-size:clamp(52px,8.4vw,124px);margin-top:14px;line-height:.92}
+.hero-copy .dot{color:var(--orange)}
+.hero-copy .lead{margin-top:22px;max-width:480px}
+.board{position:relative;width:100%;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(18px,3vh,34px)}
+.glabel{display:flex;align-items:baseline;gap:14px;margin-bottom:12px;opacity:calc((var(--p) - .62) * 3);transform:translateY(calc((1 - var(--p)) * 16px))}
+.glabel h2{font-size:clamp(20px,2.2vw,28px);font-stretch:90%}
+.row{display:grid;gap:14px}
+.r3{grid-template-columns:repeat(3,1fr)}
+.r4{grid-template-columns:repeat(4,1fr)}
+
+.card{position:relative;display:block;text-decoration:none;color:inherit;will-change:transform;border-radius:22px;outline-offset:4px}
+.ci{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;padding:18px;border-radius:22px;background:var(--raised);border:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.02),0 18px 40px -28px rgba(22,20,26,.35);transition:transform var(--t-quick) var(--ease-out),box-shadow var(--t-quick) var(--ease-out),opacity var(--t-base) var(--ease-out),background var(--t-base) var(--ease-out),border-color var(--t-quick)}
+.tile img{width:64px;height:64px}
+.meta{display:flex;flex-direction:column;gap:8px;min-width:0}
+.meta .lk{height:19px;width:auto;align-self:flex-start}
+.meta .short{color:var(--muted);font-size:14px;line-height:1.45}
+.meta .go{font:600 12px "JetBrains Mono",monospace;color:var(--c);letter-spacing:.04em}
+.meta .go .arr{display:inline-block;transition:transform var(--t-quick) var(--ease-out)}
+/* browsing: focus is shown with lift, tint and by quieting the rest */
+.deck.spread .card:hover .ci,.deck.spread .card:focus-visible .ci{transform:translateY(-6px) scale(1.02);border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--raised));box-shadow:0 26px 50px -26px color-mix(in srgb,var(--c) 70%,transparent)}
+.deck.spread .board:has(.card:hover) .card:not(:hover) .ci{opacity:.55}
+.card:hover .go .arr{transform:translateX(4px)}
+.card:active .ci{transform:scale(.97)!important;transition-duration:var(--t-press)}
+.card.was-open .ci{animation:ring 1.6s var(--ease-out)}
+@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}40%{box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 30%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.card:focus-visible{outline:3px solid var(--c)}
+
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;font:600 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);opacity:calc(1 - var(--p) * 5);pointer-events:none}
+.hint span{width:1px;height:26px;background:var(--muted);transform-origin:top;animation:drip 1.6s var(--ease-inout) infinite}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+@media (max-width:760px){
+  .deck{height:230vh}
+  .stage{padding:72px 16px 18px}
+  .hero-copy{width:auto;right:16px;left:16px;top:78px}
+  .hero-copy h1{font-size:clamp(46px,14vw,64px)}
+  .hero-copy .lead{font-size:15px;margin-top:14px}
+  .hero-copy .acts{margin-top:18px}
+  .hero-copy .btn{padding:12px 16px;font-size:15px}
+  .r3,.r4{grid-template-columns:1fr 1fr;gap:10px}
+  .ci{grid-template-columns:40px 1fr;gap:10px;padding:12px;border-radius:16px}
+  .tile img{width:40px;height:40px}
+  .meta{gap:4px}.meta .short{display:none}.meta .lk{height:14px}
+  .glabel{margin-bottom:8px}.glabel h2{font-size:18px}
+  .board{gap:14px}
+}
+
+/* flat mode: reduced motion, or a screen too short to pin the deck */
+.rm .deck,.deck.flat{height:auto}
+.rm .stage,.deck.flat .stage{position:relative;height:auto;overflow:visible;padding-top:24px}
+.rm .hero-copy,.deck.flat .hero-copy{position:relative;left:auto;top:auto;width:auto;opacity:1;transform:none;visibility:visible;pointer-events:auto;margin-bottom:48px}
+.rm .glabel,.deck.flat .glabel{opacity:1;transform:none}
+.rm .hint,.deck.flat .hint{display:none}
+.rm .card,.deck.flat .card{transform:none!important}
+.rm .deck .ci:hover{transform:none}
+
+.why h2{font-size:clamp(40px,6vw,80px);margin-top:10px;font-stretch:80%}
+.why .lead{margin-top:20px}
+
+/* ---------- detail ---------- */
+.dhero{padding:28px 0 clamp(48px,7vw,88px)}
+.dgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,5vw,64px);align-items:center}
+.dcopy .kind{margin-top:22px}
+.dlock{height:clamp(26px,3.6vw,42px);width:auto;margin:14px 0 22px}
+.dcopy h1{font-size:clamp(40px,6.4vw,88px);line-height:.95}
+.tile.big{justify-self:center;width:min(320px,100%);aspect-ratio:1;filter:drop-shadow(0 30px 40px color-mix(in srgb,var(--c) 35%,transparent))}
+.tile.big img{width:100%;height:100%}
+@media (max-width:760px){.dgrid{grid-template-columns:1fr}.tile.big{order:-1;justify-self:start;width:112px}}
+.nextcard{display:grid;grid-template-columns:120px 1fr auto;gap:clamp(16px,3vw,32px);align-items:center;margin-top:18px;padding:clamp(16px,3vw,28px);border-radius:28px;background:var(--raised);border:1px solid var(--line);text-decoration:none;transition:background var(--t-base) var(--ease-out),border-color var(--t-quick),transform var(--t-quick) var(--ease-out)}
+.nextcard .tile img{width:120px;height:120px}
+.nextcard .meta .lk{height:22px}
+.nextcard .short{font:800 clamp(22px,3vw,36px)/1.1 Bricolage,sans-serif;color:var(--ink);letter-spacing:-.02em}
+.nextcard .go{font:600 13px "JetBrains Mono",monospace;color:var(--c)}
+.nextcard:hover{background:color-mix(in srgb,var(--c) 9%,var(--raised));border-color:var(--c)}
+.nextcard:active{transform:scale(.985)}
+@media (max-width:760px){.nextcard{grid-template-columns:72px 1fr}.nextcard .tile img{width:72px;height:72px}.nextcard .go{display:none}}
+
+/* portrait cards on wider screens: the deck spreads into one row of seven */
+@media (min-width:761px){
+  .ci{display:flex;flex-direction:column;gap:14px;padding:20px;min-height:250px}
+  .tile img{width:68px;height:68px}
+  .meta{flex:1}
+  .meta .go{margin-top:auto}
+}
+@media (min-width:1100px){
+  .board{flex-direction:row;align-items:flex-end;gap:28px}
+  #products{flex:3}#services{flex:4}
+  .glabel{flex-direction:column;gap:4px}
+  .ci{min-height:290px}
+}
