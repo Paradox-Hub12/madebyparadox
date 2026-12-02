@@ -51,6 +51,8 @@ section{padding:64px 0}
 .steps div{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:20px}
 .steps div::before{counter-increment:st;content:'0' counter(st);font:600 13px "JetBrains Mono",monospace;color:var(--c)}
 .steps h3{margin-top:6px}.steps p{color:var(--muted);margin-top:4px}
+.promise{margin-top:24px;border-left:4px solid var(--c,var(--orange));background:var(--raised);border-radius:0 12px 12px 0;padding:18px 22px;max-width:620px}
+.promise p{color:var(--muted);margin-top:4px}
 .price .small{color:var(--muted);font-size:14px;margin-top:12px;max-width:560px}
 .secthead{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
 .secthead p{color:var(--muted);max-width:420px}
