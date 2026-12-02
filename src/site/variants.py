@@ -10,6 +10,7 @@ src = open(ROOT / 'src/site/build.py').read()
 ns = {'__file__': str(ROOT / 'src/site/build.py')}
 exec(src[:src.index("CSS = r'''")], ns)
 APPS, SERVICES, STEPS, EMAIL = ns['APPS'], ns['SERVICES'], ns['STEPS'], ns['EMAIL']
+extra_buttons, hint_html = ns['extra_buttons'], ns['hint_html']
 ALL = APPS + SERVICES
 KIND = {'staple': 'PDF tool', 'grade': 'Answer-sheet grading', 'flix': 'Movie & TV library',
         'forge': 'Websites', 'craft': 'Apps & software', 'draft': 'Documents & design', 'figure': 'Data & analysis'}
@@ -99,8 +100,8 @@ def actions(a):
                 f'<a class="btn ghost" href="../#services" data-jump="services">Other services</a><span class="plat">{a["platform"]}</span>')
     if a.get('open'):
         return (f'<a class="btn" href="{a["open"]}">Open {a["name"]} <span class="arr">→</span></a>'
-                f'<a class="btn ghost" href="{a["privacy"]}">Privacy</a><span class="plat">{a["platform"]}</span>'
-                f'<p class="hint" style="flex:0 0 100%;font-size:14px;color:var(--muted);margin:2px 0 0"><span style="display:block;max-width:52ch">{a["hint"]}</span></p>')
+                f'{extra_buttons(a)}<span class="plat">{a["platform"]}</span>'
+                f'<p class="hint" style="flex:0 0 100%;font-size:14px;color:var(--muted);margin:2px 0 0"><span style="display:block;max-width:52ch">{hint_html(a)}</span></p>')
     return (f'<a class="btn" aria-disabled="true" role="link">Download · coming soon</a>'
             f'<a class="btn ghost" href="mailto:{EMAIL}?subject={a["name"]}">Tell me when it’s out</a><span class="plat">{a["platform"]}</span>')
 

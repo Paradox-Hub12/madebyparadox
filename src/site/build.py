@@ -21,8 +21,11 @@ APPS = [
               ('Shrink', 'Make big PDFs small enough to email.'),
               ('Fill in forms', 'Type into fillable forms and add a signature picture.'),
               ('Offline', 'Runs in your browser on your own computer.')],
-       platform='Free · web app · works offline', open='/staple/app/', privacy='/staple/app/privacy.html',
-       hint='In Chrome or Edge, click Install in the address bar to keep it as an app on your computer. It then opens without internet.'),
+       platform='Free · works offline', open='/staple/app/', privacy='/staple/app/privacy.html',
+       # extra buttons after "Open": (label, link, download file name or '')
+       more=[('Install the app', '/staple/app/?install', ''),
+             ('Download (2.4 MB)', '/staple/download/JustStaple.html', 'JustStaple.html')],
+       hint='<b>Install</b> keeps it on your computer with its own icon (Chrome or Edge), and it updates itself. <b>Download</b> is one file you can open in any browser or pass on, no internet needed. Your files never leave your computer.'),
   dict(k='grade', name='JustGrade', col='#0F9A4B', colD='#0F9A4B', tile='#0F9A4B',
        line='Grades, sorted.',
        short='Mark a stack of answer sheets in one go.',
@@ -97,6 +100,20 @@ STEPS = [('Tell us', 'What you need, who it is for, and when.'),
          ('Plan', 'We send back a short plan of what we\u2019ll make.'),
          ('Make', 'We make it and show you along the way.'),
          ('Hand over', 'You get it, with help after launch. Then you pay what you feel it\u2019s worth.')]
+
+def extra_buttons(a):
+    """Ghost buttons after "Open X". With `more`, Privacy moves into the hint."""
+    if not a.get('more'):
+        return f'<a class="btn ghost" href="{a["privacy"]}">Privacy</a>'
+    return ''.join(f'<a class="btn ghost" href="{h}"' + (f' download="{d}"' if d else '') + f'>{t}</a>'
+                   for t, h, d in a['more'])
+
+
+def hint_html(a):
+    if a.get('more') and a.get('privacy'):
+        return a['hint'] + f' <a href="{a["privacy"]}">Privacy</a>'
+    return a['hint']
+
 
 CSS = r'''
 @font-face{font-family:"Bricolage";src:url(/assets/fonts/BricolageGrotesque-Variable.woff2) format("woff2");font-weight:200 800;font-display:swap}
@@ -254,7 +271,7 @@ def app(a, service=False):
         what = "What’s included"
     else:
         acts = f"""<a class="btn primary" href="{a['open']}">Open {a['name']}</a>
-<a class="btn ghost" href="{a['privacy']}">Privacy</a>""" if a.get('open') else f"""<a class="btn primary" aria-disabled="true" role="link">Download · coming soon</a>
+{extra_buttons(a)}""" if a.get('open') else f"""<a class="btn primary" aria-disabled="true" role="link">Download · coming soon</a>
 <a class="btn ghost" href="mailto:{EMAIL}?subject={a['name']}">Tell me when it’s out</a>"""
         extra_sec = """<section class="price" style="border-top:1px solid var(--line)"><p class="over">Price</p><h2 style="margin-top:8px">Pay what you feel.</h2><p class="lead" style="margin-top:14px">Made for the love of it, not for the money. Use it, and if it helps, pay what it\u2019s worth to you.</p><div class="promise"><h3>Don\u2019t like it? Pay nothing. Keep it anyway.</h3><p>No trial that runs out, no features locked away.</p></div></section>"""
         what = 'What it does'
@@ -269,7 +286,7 @@ def app(a, service=False):
 {acts}
 <span class="plat">{a['platform']}</span>
 </div>
-{('<p class="hint">' + a['hint'] + '</p>') if a.get('hint') else ''}
+{('<p class="hint">' + hint_html(a) + '</p>') if a.get('hint') else ''}
 </div>
 <img class="icon" src="/assets/img/just{a['k']}-icon.svg" alt="{a['name']} icon">
 </section>

@@ -9,3 +9,5 @@ python3 src/site/build.py      # rebuild the live pages from src/site/build.py
 python3 src/site/variants.py   # rebuild the motion-lab pages in /v/
 python3 src/site/check.py      # whole-site check: must print RESULT: PASS
 ```
+
+JustStaple: the installable web app lives in `staple/app/` and the single-file offline copy in `staple/download/JustStaple.html` (both owned by the JustStaple chat). Replace both together when JustStaple is updated.
