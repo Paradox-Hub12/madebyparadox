@@ -63,4 +63,4 @@ footer{border-top:1px solid var(--line);padding:40px 0 56px;margin-top:24px}
 footer .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 footer .sign img{height:18px;width:auto}
 footer small{color:var(--muted);font-size:14px}
-footer a{color:var(--orange-text)}
+footer a{color:var(--c,var(--orange-text))}
