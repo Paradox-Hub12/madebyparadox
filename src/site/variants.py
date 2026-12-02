@@ -292,10 +292,10 @@ def c_detail(a):
 JUSTON = {'flix': '#7A5600'}   # JUST on a coloured curtain: paper, except on yellow
 LEARN = ns.get('LEARN', [])
 for a in LEARN:
-    a['svc'] = False; a['learn'] = True; a['kind'] = 'Learning · Online classes'
+    a['svc'] = False; a['learn'] = True; a['kind'] = 'Product · Online classes'   # under Products for now
     if a['k'] not in NAMES:
         g, w = boxword(a['name'][4:].upper()); NAMES[a['k']] = (_d(g), w)
-ALLM = APPS + SERVICES + LEARN
+ALLM = APPS + LEARN + SERVICES
 def nxtm(a): i = ALLM.index(a); return ALLM[(i + 1) % len(ALLM)]
 
 def inline_logo(name, cls):
@@ -324,9 +324,8 @@ def m_mini(a, i):
             f'<span class="sr">{a["name"]}: </span>{m_lk(a)}<span class="sh">{a["short"]}</span></span></a>')
 
 GROUPS = {
-    'products': dict(title='Products', h='Apps you can use.', p='One job each. Download them or open them in your browser. Pay what you feel.', items=APPS),
+    'products': dict(title='Products', h='Apps and classes you can use.', p='One job each. Open them in your browser, download them, or join a class. Pay what you feel.', items=APPS + LEARN),
     'services': dict(title='Services', h='Made for you.', p='Tell us what you need and we make it. Pay what you feel, or nothing if you don’t like it.', items=SERVICES),
-    'learning': dict(title='Learning', h='Learn anything.', p='Online classes for school, exams and skills, under one roof.', items=LEARN),
 }
 CHEV = '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -365,10 +364,10 @@ def m_page(title, desc, body, key=None, bodycls='', accent=None):
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <a class="home" href="/v/m/" aria-label="Made by Paradox: home">{inline_logo('made-by-paradox-stacked-reverse.svg', 'mbp')}</a>
-<nav class="mnav" aria-label="Main">{dd('products')}{dd('services')}{dd('learning')}<a href="mailto:{EMAIL}">Contact</a><a class="lab" href="/v/" title="Switch variant">M · Mashup</a></nav>
+<nav class="mnav" aria-label="Main">{dd('products')}{dd('services')}<a href="mailto:{EMAIL}">Contact</a><a class="lab" href="/v/" title="Switch variant">M · Mashup</a></nav>
 <button type="button" class="menub" aria-expanded="false" aria-controls="mob"><span>Menu</span><i></i></button>
 </header>
-{m_mega('products')}{m_mega('services')}{m_mega('learning')}
+{m_mega('products')}{m_mega('services')}
 <div class="mob" id="mob" role="dialog" aria-label="Menu" aria-modal="true">{mob}<a class="mcontact" href="mailto:{EMAIL}">Say hello: {EMAIL}</a></div>
 <main id="main">
 {body}
@@ -410,7 +409,7 @@ def m_home():
 <section class="deck" id="deck" aria-label="Apps and services">
 <div class="stage">
 <div class="dtitle" aria-hidden="true"><h2>Pick a card<span class="dot">.</span></h2><p>Hover to look closer. Scroll to deal them out.</p></div>
-<div class="board">{grp('products', 0)}{grp('services', 3)}{grp('learning', 7)}</div>
+<div class="board">{grp('products', 0)}{grp('services', len(GROUPS['products']['items']))}</div>
 </div>
 </section>
 <section class="sec why" id="why"><div class="wrap"><p class="over">Why</p><h2>{WHY_H}</h2><p class="scrub">{why}</p></div></section>'''
@@ -449,7 +448,7 @@ def m_sections(a):
     return f'<section class="sec"><div class="wrap"><p class="over">What’s inside</p><div class="feats">{feats}</div></div></section>'
 
 def m_detail(a):
-    n = nxtm(a); g = 'learning' if a.get('learn') else 'services' if a['svc'] else 'products'
+    n = nxtm(a); g = 'services' if a['svc'] else 'products'
     if a.get('learn'):
         acts = f'<a class="btn" href="{a["site"][1]}">{a["site"][0]} <span class="arr">→</span></a>{extra_buttons(a)}<span class="plat">{a["platform"]}</span>'
     else:

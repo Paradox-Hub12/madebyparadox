@@ -171,21 +171,23 @@ body.vm{background:var(--paper)}
 .spread .board:has(.pc:hover) .pc:not(:hover) .face{opacity:.55}
 .pc:hover .go .arr{transform:translateX(4px)}
 .pc:active .face{transform:scale(.97)!important;transition-duration:var(--t-press)}
-.pc:focus-visible{outline:3px solid var(--c)}
+.pc:focus-visible{outline:none}
+.deck .pc:focus-visible .face,.dealt .pc:focus-visible .face{box-shadow:0 0 0 2.5px var(--c),0 30px 60px -26px color-mix(in srgb,var(--c) 75%,transparent)}
+/* focus put back on the card you came from stays invisible until you use the keyboard (the ring pulse marks it once) */
+.pc.quiet:focus-visible:not(:hover):not(.lift) .face{box-shadow:0 0 0 1px var(--line),0 24px 50px -30px #000;transform:none}
 .pc.was-open .face{animation:ring 1.6s var(--ease-out)}
 @keyframes ring{40%{box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 35%,transparent)}}
 
-/* wide screens: playing-card sized cards; Products and Services side by side, Learning below */
+/* wide screens: playing-card sized cards; Products and Services side by side, wrapping to two rows if they don't fit */
 @media (min-width:1100px){
-  .board{--cw:clamp(128px,calc((min(100vw,1260px) - 80px - 6 * 14px - 28px) / 7),168px);flex-direction:row;flex-wrap:wrap;align-items:flex-end;column-gap:28px;row-gap:22px}
-  .board .cards{grid-template-columns:repeat(var(--n),var(--cw))}
-  .board .r1{--n:1}.board .r3{--n:3}.board .r4{--n:4}
-  .board .pc{--ar-card:5/7.6;--icw:58px}
-  .board .pc .face{padding:14px 14px 34px;gap:9px}
-  .board .pc .sh{font-size:13px;line-height:1.4}
-  .board .pc .lk{font-size:min(24px,14cqi)}
+  .board{--cw:clamp(130px,calc((min(100vw,1400px) - 80px - 6 * 12px - 24px) / 8),168px);max-width:none;width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-end;column-gap:24px;row-gap:22px}
+  .board .cards{gap:12px;grid-template-columns:repeat(var(--n),var(--cw))}
+  .board .r3{--n:3}.board .r4{--n:4}
+  .board .pc{--ar-card:5/8.2;--icw:46px}
+  .board .pc .face{padding:13px 13px 30px;gap:8px}
+  .board .pc .sh{font-size:12.5px;line-height:1.4}
+  .board .pc .lk{font-size:min(22px,14cqi)}
   .board .gt{font-size:clamp(40px,3.8vw,56px)}
-  #learning{flex-basis:100%}
 }
 /* flat mode: reduced motion or a screen too short to pin the deck */
 .rm .deck,.deck.flat{height:auto}

@@ -102,7 +102,7 @@ STEPS = [('Tell us', 'What you need, who it is for, and when.'),
          ('Hand over', 'You get it, with help after launch. Then you pay what you feel it\u2019s worth.')]
 
 # Learning: the learning company, Made by Paradox. Its sites live on their own domains (site=).
-LEARN = [
+LEARN = [   # shown under Products on the home page for now (Justine, 2 Dec)
   dict(k='know', name='JustKnow', col='#5E8F0C', colD='#5E8F0C', tile='#5E8F0C',
        line='Whatever you need to know.',
        short='Online classes for school, exams and skills.',
@@ -215,7 +215,7 @@ def page(title, desc, body, path, accent=None, sign=('made-by-paradox-inline.svg
     sfx = f'-{key}' if key else ''
     canon = f'https://{DOMAIN}{path}'
     style = f' style="--c:{accent}"' if accent else ''
-    nav = '<a href="/#products">Products</a><a href="/#services">Services</a><a href="/#learning">Learning</a><a href="mailto:'+EMAIL+'">Contact</a>'
+    nav = '<a href="/#products">Products</a><a href="/#services">Services</a><a href="mailto:'+EMAIL+'">Contact</a>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -265,16 +265,12 @@ def home():
 <p class="lead">Small apps that each do one job properly, and made-to-order websites, apps, documents and analysis. All made with passion. Simple on the surface, obsessive underneath.</p>
 </section>
 <section id="products">
-<div class="secthead"><div><p class="over">Products</p><h2 style="margin-top:8px">Apps you can use.</h2></div><p>One job each. Download them or open them in your browser.</p></div>
-<div class="grid">{cardgrid(APPS)}</div>
+<div class="secthead"><div><p class="over">Products</p><h2 style="margin-top:8px">Apps and classes you can use.</h2></div><p>One job each. Open them in your browser, download them, or join a class.</p></div>
+<div class="grid" style="--cols:4">{cardgrid(APPS + LEARN)}</div>
 </section>
 <section id="services" style="border-top:1px solid var(--line)">
 <div class="secthead"><div><p class="over">Services</p><h2 style="margin-top:8px">Made for you.</h2></div><p>Tell us what you need. We make it, from the first idea to the finished thing. Then you pay what you feel it\u2019s worth, or nothing if you don\u2019t like it.</p></div>
 <div class="grid" style="--cols:4">{cardgrid(SERVICES)}</div>
-</section>
-<section id="learning" style="border-top:1px solid var(--line)">
-<div class="secthead"><div><p class="over">Learning</p><h2 style="margin-top:8px">Learn anything.</h2></div><p>Online classes for school, exams and skills, under one roof.</p></div>
-<div class="grid">{cardgrid(LEARN)}</div>
 </section>
 <section id="why" style="border-top:1px solid var(--line)">
 <p class="over">Why</p>

@@ -72,6 +72,15 @@
     setTimeout(() => ro.disconnect(), 2500);
   }
 
+  // The card you came back to gets focus (so Tab carries on from it), but quietly: no border until a key is pressed.
+  addEventListener('pageshow', () => requestAnimationFrame(() => {
+    const el = document.activeElement;
+    if (!el || !el.classList || !el.classList.contains('pc')) return;
+    el.classList.add('quiet');
+    const off = () => { el.classList.remove('quiet'); removeEventListener('keydown', off, true); };
+    addEventListener('keydown', off, true); el.addEventListener('blur', off, { once: true });
+  }));
+
   /* ================= back links: real history when we came from there ================= */
   const back = document.querySelector('[data-mback]');
   if (back) {
