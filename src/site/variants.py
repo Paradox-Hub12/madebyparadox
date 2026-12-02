@@ -337,6 +337,11 @@ def m_mega(g):
             f'<a class="mall" href="/v/m/{g}/">All {G["title"].lower()} <span class="arr">→</span></a></div>'
             f'<div class="mcards">{cards}</div></div>')
 
+import hashlib
+def ver(name):
+    """Short content hash, so browsers fetch a changed style or script at once instead of a cached copy."""
+    return hashlib.sha1((ROOT / 'v' / name).read_bytes()).hexdigest()[:8]
+
 def m_page(title, desc, body, key=None, bodycls='', accent=None):
     sfx = f'-{key}' if key else ''
     style = f' style="--c:{accent};--accent:{accent};--g1:{accent};--g2:{accent}"' if accent else ''
@@ -354,10 +359,10 @@ def m_page(title, desc, body, key=None, bodycls='', accent=None):
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/img/paradox-mark{sfx}.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/ChakraPetch-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/v/base.css">
-<link rel="stylesheet" href="/v/m.css">
-<script src="/v/motion.js" defer></script>
-<script src="/v/m.js" defer></script>
+<link rel="stylesheet" href="/v/base.css?v={ver('base.css')}">
+<link rel="stylesheet" href="/v/m.css?v={ver('m.css')}">
+<script src="/v/motion.js?v={ver('motion.js')}" defer></script>
+<script src="/v/m.js?v={ver('m.js')}" defer></script>
 </head>
 <body class="vm {bodycls}"{style}>
 <div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
