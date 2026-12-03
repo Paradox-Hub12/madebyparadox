@@ -40,7 +40,7 @@ Add as many folders as you like, from any drive. Manage them later in `Library`.
 > **Tip:** Keep JustFlix open the first time until the bar under the menu shows **Pending 0**. After that, it opens instantly, even offline.
 
 ## Find your way around
-![The Home page](img/home.webp "Home: the newest title up top, then rows")
+![The Home page](img/home.webp "Home: the newest title up top, then Continue Watching, New episodes out and more")
 
 - **Home** shows the newest title in a big banner (it changes every few seconds), then rows: *Continue Watching*, *New episodes out*, *Movies*, *Series*, *Top Rated on IMDb*, *Collections*, *Browse by language* and more.
 - **Movies**, **Series**, **My Videos** and **Watchlist** at the top show everything in a grid.
@@ -72,7 +72,7 @@ Click a card to see everything about it.
 ### Series and episodes
 A series shows its seasons and episodes. Each one has its own `Play` button, and you can mark a whole season watched. JustFlix also tells you when a new episode has come out that isn't in your library yet, and which episodes are missing.
 
-![A series with its episodes](img/series.webp "Episodes, new ones out, and files")
+![A series with its episodes](img/series.webp "Ratings, new episodes out, a missing episode, and where you stopped")
 
 ## Fix a wrong match
 JustFlix matches titles by their file names. Messy names sometimes match the wrong film.
@@ -108,7 +108,7 @@ JustFlix remembers where you stopped. In a series, it offers the next episode wh
 - **Subtitles:** pick them in the subtitle menu at the top. Subtitle files next to the video, and subtitles inside the file, are listed on their own.
 - **More subtitles:** click `CC ＋`. `Search online subtitles` finds them for this exact title and episode, `Choose .srt or .vtt file…` adds one you already have, and `Timing` moves them earlier or later if they're out of sync.
 
-![The subtitle panel](img/subtitles.webp "Subtitles from the file, from your PC, or online")
+![The subtitle panel](img/subtitles.webp "Subtitles from inside the file, from your PC, or online, plus timing")
 
 ### Mini player
 Press [[Esc]] (or click `Mini`) and the video shrinks into a small window while it keeps playing. Browse your library, read about something else, add to your watchlist.
