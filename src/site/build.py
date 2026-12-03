@@ -30,14 +30,18 @@ APPS = [
   dict(k='grade', name='JustGrade', col='#0F9A4B', colD='#0F9A4B', tile='#0F9A4B',
        line='Grades, sorted.',
        short='Mark a stack of answer sheets in one go.',
-       about='Scan a pile of bubble answer sheets, give it the answer key, and get every score back, with the doubtful answers flagged for you to check.',
+       about='Scan a pile of bubble answer sheets, give it the answer key, and get every score back, with the doubtful answers flagged for you to check. It reads DLI Form 6748a answer sheets (ALCPT and Book Quiz), and everything stays on your own PC.',
        feats=[('Batch grading', 'A whole class of scanned sheets at once.'),
-              ('Answer keys', 'Grade against one key or several versions.'),
+              ('Key check', 'See how the answer key was read; blank or doubled key answers are flagged.'),
               ('Checks itself', 'Faint, blank and double marks are flagged, not guessed.'),
               ('Forgiving scans', 'Upside-down and slightly tilted pages still read.'),
               ('Review table', 'Right, wrong, blank and multiple answers in colour.'),
               ('Export', 'Scores out to a spreadsheet.')],
-       platform='Windows'),
+       platform='Windows · free',
+       # main button for a downloadable app: (label, link). Big files live in GitHub Releases, not the site.
+       dl=('Download JustGrade', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justgrade-v1.2.0/JustGRADE.zip'),
+       more=[('How to install', '/grade/guide/#install-on-windows', '')],
+       hint='Version 1.2 for Windows, a 0.7 MB zip. It needs Python, installed once: <b>How to install</b> walks you through it. Answer sheets, rosters and scores never leave your PC.'),
   dict(k='flix', name='JustFlix', col='#B07D00', colD='#FFC21A', tile='#FFC21A',
        line='Your films and shows, one shelf.',
        short='A home for the films and series on your PC.',
@@ -411,7 +415,7 @@ def guide(a):
     nav = ''.join(f'<li><a href="#{h}">{t}</a></li>' for h, t in toc)
     up = f'<p class="updated">Last updated {e(meta["updated"])}</p>' if meta.get('updated') else ''
     intro = f'<p class="lead">{_inline(meta["intro"])}</p>' if meta.get('intro') else ''
-    open_btn = f'<div class="acts"><a class="btn" href="{a["open"]}">Open {a["name"]} <span class="arr">→</span></a></div>' if a.get('open') else ''
+    open_btn = f'<div class="acts">{main_button(a)}</div>' if a.get('open') or a.get('dl') else ''
     body = f'''<section class="doc wrap gdoc">
 <a class="backlink" href="/{a['k']}/"><span>←</span> {a['name']}</a>
 <p class="over" style="margin-top:22px">User guide</p>
@@ -425,6 +429,11 @@ def guide(a):
 </section>'''
     return page(f"{a['name']} user guide · Made by Paradox", meta.get('intro', f"How to use {a['name']}."), body, f"/{a['k']}/guide/", a['k'], 'is-detail is-guide', a['colD'])
 
+def main_button(a):
+    """Open the web app, or (for apps you download, via `dl`) download it."""
+    if a.get('dl'): return f'<a class="btn" href="{a["dl"][1]}">{a["dl"][0]} <span class="arr">→</span></a>'
+    return f'<a class="btn" href="{a["open"]}">Open {a["name"]} <span class="arr">→</span></a>'
+
 def guide_button(a):
     return f'<a class="btn ghost" href="/{a["k"]}/guide/">User guide</a>' if guide_src(a) else ''
 
@@ -434,9 +443,9 @@ def actions(a):
                 f'<a class="btn ghost" href="/services/">Other services</a><span class="plat">{a["platform"]}</span>')
     if a['learn']:
         return f'<a class="btn" href="{a["site"][1]}">{a["site"][0]} <span class="arr">→</span></a>{extra_buttons(a)}{guide_button(a)}<span class="plat">{a["platform"]}</span>'
-    if a.get('open'):
+    if a.get('open') or a.get('dl'):
         hint = f'<p class="hint" style="flex:0 0 100%;font-size:14px;color:var(--muted);margin:2px 0 0"><span style="display:block;max-width:52ch">{hint_html(a)}</span></p>' if a.get('hint') else ''
-        return f'<a class="btn" href="{a["open"]}">Open {a["name"]} <span class="arr">→</span></a>{extra_buttons(a)}{guide_button(a)}<span class="plat">{a["platform"]}</span>{hint}'
+        return f'{main_button(a)}{extra_buttons(a)}{guide_button(a)}<span class="plat">{a["platform"]}</span>{hint}'
     return (f'<a class="btn" aria-disabled="true" role="link">Download · coming soon</a>'
             f'<a class="btn ghost" href="mailto:{EMAIL}?subject={a["name"]}">Tell me when it’s out</a>{guide_button(a)}<span class="plat">{a["platform"]}</span>')
 
