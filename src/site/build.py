@@ -45,14 +45,18 @@ APPS = [
   dict(k='flix', name='JustFlix', col='#B07D00', colD='#FFC21A', tile='#FFC21A',
        line='Your films and shows, one shelf.',
        short='A home for the films and series on your PC.',
-       about='Point it at your movie folder and get a proper library: posters, series and episodes, and a player that plays everything.',
+       about='Point it at your movie folder and get a proper library: posters, ratings, series and episodes, your own home videos, and a player that plays just about anything.',
        feats=[('One library', 'Films and series together, sorted out for you.'),
               ('Built-in player', 'Plays just about any video file.'),
               ('Your colour', 'Pick any theme colour. Yellow is just the default.'),
               ('Trailers', 'Watch the trailer before you commit.'),
-              ('No install', 'One portable file. Download and open.'),
+              ('Install or carry it', 'A one-click installer, or one portable file.'),
               ('Private', 'Your library stays on your PC.')],
-       platform='Windows · portable'),
+       platform='Windows · free',
+       dl=('Download JustFlix', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.4/JustFlix-Setup.exe'),
+       more=[('Portable version', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.4/JustFlix.exe', ''),
+             ('Browser version', '/flix/download/JustFlix.html', 'JustFlix.html')],
+       hint='Version 1.2.4 for Windows 10 and 11. <b>Download</b> installs it in one click (141 MB). The <b>portable version</b> is one file you can run from anywhere (137 MB). The <b>browser version</b> opens in Edge or Chrome. If Windows warns you, click More info → Run anyway. Your library never leaves your PC.'),
 ]
 
 SERVICES = [
