@@ -371,7 +371,7 @@ SERVICE_FAQ = [('How much does it cost?', 'There’s no price list: you pay what
                ('Can you change it later?', 'Yes. Changes and fixes after hand-over are part of the service, whenever you need them.')]
 JUSTON = {'flix': '#7A5600'}   # JUST on a coloured curtain: paper, except on yellow
 LEAD = 'Small apps that each do one job properly, made-to-order websites, apps, documents and analysis, and online classes. All made with passion. Simple on the surface, obsessive underneath.'
-WHY_H = 'Made for the love of it.'
+WHY_H = 'Driven by passion.'
 WHY_P = 'Every app and every service here comes from the same place: passion for making things properly. Someone needs something, and making it well is the fun part. That’s why the apps do one job without the clutter, and why the services have no price list.'
 FOOTER_LINKS = [('About', '/about/'), ('Contact', '/contact/'), ('Privacy Policy', '/privacy/'), ('Terms of Use', '/terms/'),
                 ('Disclaimer & Copyright', '/disclaimer/'), ('Site map', '/site-map/')]
@@ -567,9 +567,9 @@ def home():
     return page(SEO_HOME[0], SEO_HOME[1], body, '/', bodycls='is-home', ld=(org, site))
 
 # ---------- Products / Services pages ----------
-PRICE_PRODUCT = ('<section class="sec price"><div class="wrap"><p class="over">Price</p><h2 data-reveal>Pay what you feel.</h2><p class="lead" style="margin-top:14px">Made for the love of it, not for the money. Use it, and if it helps, pay what it’s worth to you.</p>'
+PRICE_PRODUCT = ('<section class="sec price"><div class="wrap"><p class="over">Price</p><h2 data-reveal>Pay what you feel.</h2><p class="lead" style="margin-top:14px">Made with passion, not for the money. Use it, and if it helps, pay what it’s worth to you.</p>'
                  '<div class="promise" data-reveal><h3>Don’t like it? Pay nothing. Keep it anyway.</h3><p>No trial that runs out, no features locked away.</p></div></div></section>')
-PRICE_SERVICE = ('<section class="sec price"><div class="wrap"><p class="over">Price</p><h2 data-reveal>Pay what you feel.</h2><p class="lead" style="margin-top:14px">We do this because we love making things, not for the money. So there’s no price list. It’s up to you: pay what the work is worth to you, even if that’s the bare minimum. Almost free is fine. We do the job properly either way.</p>'
+PRICE_SERVICE = ('<section class="sec price"><div class="wrap"><p class="over">Price</p><h2 data-reveal>Pay what you feel.</h2><p class="lead" style="margin-top:14px">We do this out of passion for making things, not for the money. So there’s no price list. It’s up to you: pay what the work is worth to you, even if that’s the bare minimum. Almost free is fine. We do the job properly either way.</p>'
                  '<div class="promise" data-reveal><h3>Don’t like it? Pay nothing. Keep it anyway.</h3><p>If what we make isn’t for you, you owe us nothing for the work, and it’s still yours to keep.</p></div>'
                  '<p class="small">The only exception: things we buy in your name, like a domain or paid hosting, are paid at cost, because they belong to you. We always ask before buying anything.</p></div></section>')
 def steps_sec():
@@ -905,7 +905,7 @@ def about():
 <p>Pay what you feel. There’s no price list: you pay what something is worth to you, even if that’s the bare minimum. Don’t like it? Pay nothing and keep it anyway. For services, the only exception is anything we buy in your name, like a domain or paid hosting, which is paid at cost and agreed before we buy it.</p>
 <h2>Say hello</h2>
 <p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a> or use the <a href="/contact/">contact page</a>.</p>''',
-        'About Made by Paradox: small apps, made-to-order work and online classes, made for the love of it.')
+        'About Made by Paradox: small apps, made-to-order work and online classes, made with passion.')
 
 def contact():
     body = f'''<p class="lead">Email us or send a WhatsApp message, whichever suits you. We read everything.</p>
