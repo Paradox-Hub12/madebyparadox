@@ -439,3 +439,21 @@ body.vm{background:var(--paper)}
 @media (max-width:760px){.plaingrid{grid-template-columns:1fr}.plain{font-size:17px}.shots{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.shot{transition:none}.shot:hover{transform:none}.shotbox[open]{animation:none}}
 @media print{.shotbox{display:none!important}}
+
+/* JustKnow: one row per part (My Rough Page, LMS, games), text beside screenshots. */
+.part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 52px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
+.part:first-of-type{border-top:0;padding-top:22px}
+.part.flip .ptext{order:2}
+.part h2{font-size:clamp(28px,3.4vw,40px);margin-top:8px}
+.part .plain{font-size:17px;margin-top:12px}
+.pts{list-style:none;padding:0;margin:14px 0 0}
+.pts li{color:var(--muted);padding:6px 0 6px 22px;position:relative}
+.pts li b{color:var(--ink);font-weight:600}
+.pts li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border-radius:2px;background:var(--c)}
+.part .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pshots{display:grid;gap:14px}
+.pshots.n3{grid-template-columns:1fr 1fr}.pshots.n3 figure:first-child{grid-column:1/-1}
+.pshots figure{margin:0}
+.pshots figcaption{color:var(--muted);font-size:13px;margin-top:8px}
+.pshots .shot img{aspect-ratio:16/10;object-fit:cover;object-position:top}
+@media (max-width:860px){.part{grid-template-columns:1fr}.part.flip .ptext{order:0}}

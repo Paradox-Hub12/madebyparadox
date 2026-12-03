@@ -157,12 +157,41 @@ STEPS = [('Tell us', 'What you need, who it is for, and when.'),
 LEARN = [   # shown under Products on the home page for now (Justine, 2 Dec)
   dict(k='know', name='JustKnow', col='#5E8F0C', colD='#5E8F0C', tile='#5E8F0C',
        line='Whatever you need to know.',
-       short='Online classes for school, exams and skills.',
-       about='JustKnow is the learning side of Made by Paradox. Its front door is My Rough Page: online classes, with a section of its own for each subject and exam.',
-       feats=[('My Rough Page', 'The front door. Online classes, with everything below one click away.'),
-              ('CBSE', 'School subjects for CBSE students.'),
-              ('SAT', 'Help getting ready for the SAT.'),
-              ('More to come', 'Other exams and skills, added one at a time.')],
+       short='Online classes, learning platforms and learning games.',
+       about='JustKnow is the learning side of Made by Paradox: free online classes on My Rough Page, learning platforms set up or built for schools, colleges and training centres, and games that turn practice into play.',
+       feats=[('My Rough Page', 'Free online classes for exams: lessons, worked answers and practice. No sign-up, no ads.'),
+              ('Moodle, set up for you', 'A ready-to-use Moodle site for your school, college or training centre.'),
+              ('Courses made for you', 'Custom Moodle courses: lessons, quizzes, assignments and progress tracking.'),
+              ('LMS from scratch', 'When Moodle isn’t the right fit, a learning platform made just for you.'),
+              ('Learning games', 'Games for every age, and great for kids: practice that feels like play.'),
+              ('More to come', 'New exams, subjects and skills, added one at a time.')],
+       # the three parts of JustKnow, each with screenshots (files in /know/img/)
+       parts=[dict(t='My Rough Page', kind='Free online classes',
+                   p='The front door to JustKnow’s classes. Every idea is explained simply, every question is worked through step by step, and there’s plenty to practise. It’s free, with no sign-up and no ads, and each exam gets its own site, made for the students who take it.',
+                   pts=['<b>CBSE Class 10:</b> Science, Maths and Social Science, with lessons, NCERT solutions, board questions, practice and chapter tests.',
+                        '<b>SAT:</b> Reading and Writing and Math lessons, practice with feedback, and full-length practice tests with a score report.',
+                        '<b>Coming next:</b> NAPLAN (Australia), then more exams such as the ACT, AP, 11+, GCSE and IELTS.'],
+                   shots=[('myroughpage.jpg', 'My Rough Page: pick your course.'),
+                          ('cbse.jpg', 'CBSE: lessons, NCERT solutions and practice for Class 10.'),
+                          ('sat.jpg', 'SAT: lessons, practice and full-length tests with your progress.')],
+                   links=[('Open My Rough Page', 'https://myroughpage.com'), ('CBSE', 'https://cbse.myroughpage.com'), ('SAT', 'https://sat.myroughpage.com')]),
+              dict(t='Learning platforms (LMS)', kind='For schools, colleges and training centres',
+                   p='A learning management system (LMS) is the online home for a school’s courses: lessons, quizzes, assignments, marks and progress, all in one place. We set one up on Moodle, the free, open-source platform used by schools and universities around the world, or build one from scratch when you need something of your own.',
+                   pts=['<b>Moodle set-up:</b> installed, hosted and ready to use, with your logo and colours.',
+                        '<b>Custom Moodle courses:</b> your material turned into lessons, quizzes and assignments, with progress tracking.',
+                        '<b>Accounts and reports:</b> teachers and students set up, enrolments, and reports on how classes are doing.',
+                        '<b>LMS from scratch:</b> a learning platform built just for you, when Moodle isn’t the right fit.',
+                        '<b>Example:</b> an English Language Training Portal on Moodle, with study hubs and a learning game linked from its front page.'],
+                   shots=[('lms.jpg', 'An English Language Training Portal, built on Moodle.')],
+                   links=[('See an example', 'https://eltsupplement.xyz'), ('Ask about an LMS', 'mailto:hello@madebyparadox.com?subject=JustKnow%20LMS')]),
+              dict(t='Learning games', kind='For every age, great for kids',
+                   p='Games that turn practice into a mission. Players move through levels, earn points and medals, and come back for more, learning as they go. They work for every age group and are especially good for children.',
+                   pts=['<b>Example: Operation Iron Fleet.</b> 30 “books” across five acts on a fleet chart, from The Academy to The Iron Sea.',
+                        'Earn XP and medals, watch your accuracy, and take on daily orders.',
+                        'Labels in English and Arabic.',
+                        'Need a game for your class or subject? We make them to order.'],
+                   shots=[('game.jpg', 'Operation Iron Fleet: the fleet chart, with five acts and 30 books.')],
+                   links=[('Play Operation Iron Fleet', 'https://game.eltsupplement.xyz'), ('Ask about a game', 'mailto:hello@madebyparadox.com?subject=JustKnow%20learning%20game')])],
        platform='Web',
        site=('Open My Rough Page', 'https://myroughpage.com'),
        more=[('CBSE', 'https://cbse.myroughpage.com', ''),
@@ -203,7 +232,7 @@ UPDATED = '2 December 2026'       # shown on the Privacy, Terms and Disclaimer p
 for a in APPS: a['svc'], a['learn'] = False, False
 for a in SERVICES: a['svc'], a['learn'] = True, False
 for a in LEARN: a['svc'], a['learn'] = False, True
-KIND = {'staple': 'PDF tool', 'grade': 'OMR sheet grading', 'flix': 'Movie & TV library', 'know': 'Online classes',
+KIND = {'staple': 'PDF tool', 'grade': 'OMR sheet grading', 'flix': 'Movie & TV library', 'know': 'Learning',
         'forge': 'Websites', 'craft': 'Apps & software', 'draft': 'Documents & design', 'figure': 'Data & analysis', 'seen': 'Branding'}
 for a in APPS + SERVICES + LEARN:
     a['kind'] = ('Service' if a['svc'] else 'Product') + ' · ' + KIND.get(a['k'], a['name'][4:])
@@ -532,6 +561,21 @@ def plain_sec(a):
                 f'<dialog class="shotbox"><button class="sb-close" type="button" aria-label="Close">×</button><img alt=""><p></p></dialog></div></section>')
     return out
 
+def parts_sec(a):
+    """JustKnow: one row per part (My Rough Page, LMS, games) with screenshots; tap a picture to enlarge."""
+    if not a.get('parts'): return ''
+    rows = ''
+    for i, pt in enumerate(a['parts']):
+        figs = ''.join(f'<figure><button class="shot" type="button" aria-label="Show larger: {c}"><img src="/{a["k"]}/img/{f}" alt="{c}" loading="lazy" decoding="async"></button><figcaption>{c}</figcaption></figure>'
+                       for f, c in pt['shots'])
+        lis = ''.join(f'<li>{x}</li>' for x in pt['pts'])
+        btns = ''.join(f'<a class="btn{"" if j == 0 else " ghost"}" href="{h}"{new_tab(h)}>{l}{" <span class=arr>→</span>" if j == 0 else ""}</a>' for j, (l, h) in enumerate(pt['links']))
+        rows += (f'<article class="part{" flip" if i % 2 else ""}" data-reveal><div class="ptext"><p class="over">{pt["kind"]}</p><h2>{pt["t"]}</h2>'
+                 f'<p class="plain">{pt["p"]}</p><ul class="pts">{lis}</ul><div class="acts">{btns}</div></div>'
+                 f'<div class="pshots n{len(pt["shots"])}">{figs}</div></article>')
+    return (f'<section class="sec partsec"><div class="wrap"><p class="over">What we make</p>{rows}'
+            f'<dialog class="shotbox"><button class="sb-close" type="button" aria-label="Close">×</button><img alt=""><p></p></dialog></div></section>')
+
 def sections(a):
     feats = ''.join(f'<div data-reveal style="--i:{i}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(a['feats']))
     what = 'What’s inside' if a['learn'] else 'What’s included' if a['svc'] else 'What it does'
@@ -569,6 +613,7 @@ def app(a):
 </div></section>
 {plain_sec(a)}
 {sections(a)}
+{parts_sec(a)}
 {all_cards(a)}'''
     return page(f"{a['name']} · {a['line']}", f"{a['name']}: {a['short']} Made by Paradox.", body, f"/{a['k']}/", a['k'], 'is-detail', a['colD'])
 
