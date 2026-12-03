@@ -494,7 +494,7 @@ body.vm{background:var(--paper)}
 @media (prefers-reduced-motion:reduce){.wt-pic,.siteframe{transition:none}}
 
 /* Contact: WhatsApp card with a QR code for people on a computer. */
-.ctcard .qr{width:150px;height:150px;border-radius:12px;margin-top:6px;box-shadow:0 0 0 1px var(--line)}
+.ctcard .qr{width:170px;height:auto;margin-top:6px;border-radius:11px}
 .ctcard.wa:hover{box-shadow:0 0 0 1.5px #25D366}
 .ctcard.wa .go{color:#25D366}
 .mob .mcontact+.mcontact{margin-top:6px}
