@@ -112,15 +112,15 @@ LEARN = [   # shown under Products on the home page for now (Justine, 2 Dec)
   dict(k='know', name='JustKnow', col='#5E8F0C', colD='#5E8F0C', tile='#5E8F0C',
        line='Whatever you need to know.',
        short='Online classes for school, exams and skills.',
-       about='JustKnow is the learning side of Made by Paradox. Its front door is My Rough Pages: online classes, with a section of its own for each subject and exam.',
-       feats=[('My Rough Pages', 'The front door. Online classes, with everything below one click away.'),
+       about='JustKnow is the learning side of Made by Paradox. Its front door is My Rough Page: online classes, with a section of its own for each subject and exam.',
+       feats=[('My Rough Page', 'The front door. Online classes, with everything below one click away.'),
               ('CBSE', 'School subjects for CBSE students.'),
               ('SAT', 'Help getting ready for the SAT.'),
               ('More to come', 'Other exams and skills, added one at a time.')],
        platform='Web',
-       site=('Open My Rough Pages', 'https://myroughpages.com'),
-       more=[('CBSE', 'https://cbse.myroughpages.com', ''),
-             ('SAT', 'https://sat.myroughpages.com', '')]),
+       site=('Open My Rough Page', 'https://myroughpage.com'),
+       more=[('CBSE', 'https://cbse.myroughpage.com', ''),
+             ('SAT', 'https://sat.myroughpage.com', '')]),
 ]
 
 def extra_buttons(a):
@@ -546,7 +546,7 @@ def privacy():
 <h2>When you email us</h2>
 <p>If you write to us, we receive your email address and whatever you choose to send. We use it only to reply and, for a project, to do the work you asked for. We don’t sell it, share it for marketing, or add you to a mailing list. Our email is hosted by Zoho Mail. Ask us any time to delete your emails and we will, unless we must keep something for a legal reason.</p>
 <h2>Our apps</h2>
-<p>Each app explains its own privacy. JustStaple runs entirely in your browser: your files never leave your computer (<a href="/staple/app/privacy.html">JustStaple privacy</a>). JustKnow’s classes live on My Rough Pages, a separate site with its own policy.</p>
+<p>Each app explains its own privacy. JustStaple runs entirely in your browser: your files never leave your computer (<a href="/staple/app/privacy.html">JustStaple privacy</a>). JustKnow’s classes live on My Rough Page, a separate site with its own policy.</p>
 <h2>Links to other sites</h2>
 <p>Some links take you to other websites. Their own privacy policies apply there.</p>
 <h2>Children</h2>
@@ -567,7 +567,7 @@ def terms():
 <h2>Services</h2>
 <p>When you ask us to make something, we agree the details with you in writing (usually by email) before we start: what we’ll make, by when, and anything we need to buy in your name. You pay what you feel when it’s done, or nothing if you don’t like it. Things bought in your name, like a domain or paid hosting, are paid at cost and agreed before we buy them. Once you have paid for or chosen to keep the work, it’s yours to use.</p>
 <h2>Classes</h2>
-<p>JustKnow’s classes are on My Rough Pages, which has its own terms.</p>
+<p>JustKnow’s classes are on My Rough Page, which has its own terms.</p>
 <h2>What belongs to whom</h2>
 <p>The website’s text, design, logos and app names belong to Made by Paradox. See <a href="/disclaimer/">Disclaimer &amp; Copyright</a>. What you make with our apps belongs to you.</p>
 <h2>Other websites</h2>
