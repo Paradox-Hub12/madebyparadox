@@ -538,3 +538,17 @@
   }, { passive: true });
   box.addEventListener('close', () => { if (opener) opener.focus({ preventScroll: true }); });
 })();
+
+/* Every card on a page the same height (Products and Services rows included), except in the laptop hand, where cards are sized by shape. */
+(() => {
+  const faces = () => [...document.querySelectorAll('.cards .pc .face')].filter(f => !(f.closest('.board') && matchMedia('(min-width:1100px)').matches));
+  const even = () => {
+    const fs = faces(); fs.forEach(f => f.style.minHeight = '');
+    if (fs.length < 2) return;
+    const h = Math.max(...fs.map(f => f.offsetHeight));
+    fs.forEach(f => f.style.minHeight = h + 'px');
+  };
+  let t; const later = () => { clearTimeout(t); t = setTimeout(even, 120); };
+  even(); document.fonts && document.fonts.ready.then(even);
+  let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; later(); } });
+})();

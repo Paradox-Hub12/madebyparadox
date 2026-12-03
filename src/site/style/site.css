@@ -153,7 +153,12 @@ body.vm{background:var(--paper)}
 .ghead:hover .arr{transform:translateX(5px)}
 .cards{display:grid;gap:14px}
 /* any number of cards: build.py sets --n on each grid */
-.cards{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.cards{grid-template-columns:repeat(var(--m,var(--n,3)),minmax(0,1fr))}
+/* Products and Services shown one above the other: both rows use the same column width (--mx = the bigger group),
+   so every card is the same size; site.js also gives every card on the page the same height */
+.cards[style*="--mx"]{--m:var(--mx)}
+@media (max-width:999px){.cards[style*="--mx"]{--m:min(var(--mx),4)}}
+.cards .pc .face{height:100%}
 
 .pc{position:relative;display:block;text-decoration:none;color:inherit;border-radius:20px;will-change:transform;outline-offset:4px}
 .pc .face{position:relative;display:flex;flex-direction:column;gap:12px;min-height:0;aspect-ratio:var(--ar-card,auto);padding:16px 16px 40px;border-radius:20px;container-type:inline-size;

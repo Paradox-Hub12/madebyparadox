@@ -535,7 +535,7 @@ def home():
         G = GROUPS[g]
         cards = ''.join(card(a, i + off) for i, a in enumerate(G['items']))
         return (f'<div class="grp" id="{g}"><a class="ghead" href="/{g}/"><span class="gt">{G["title"]}<span class="dot">.</span></span>'
-                f'<span class="gs">{G["h"]} <span class="all">See all <span class="arr">→</span></span></span></a><div class="cards r{len(G["items"])}" style="--n:{len(G["items"])}">{cards}</div></div>')
+                f'<span class="gs">{G["h"]} <span class="all">See all <span class="arr">→</span></span></span></a><div class="cards r{len(G["items"])}" style="--n:{len(G["items"])};--mx:{max(len(x['items']) for x in GROUPS.values())}">{cards}</div></div>')
     why = ' '.join(f'<span class="ww">{w}</span>' for w in WHY_P.split(' '))
     a0 = ALLM[0]
     body = f'''<section class="mhero wrap">
@@ -856,7 +856,7 @@ def all_cards(cur):
                 c = c.replace('class="pc"', 'class="pc here" aria-current="page"', 1).replace('Open <span class="arr">→</span>', 'You’re here')
             cs += c
         out += (f'<div class="grp"><a class="ghead" href="/{g}/"><span class="gt">{G["title"]}<span class="dot">.</span></span>'
-                f'<span class="gs">{G["h"]} <span class="all">See all <span class="arr">→</span></span></span></a><div class="cards dealt r{len(G["items"])}" style="--n:{len(G["items"])}">{cs}</div></div>')
+                f'<span class="gs">{G["h"]} <span class="all">See all <span class="arr">→</span></span></span></a><div class="cards dealt r{len(G["items"])}" style="--n:{len(G["items"])};--mx:{max(len(x['items']) for x in GROUPS.values())}">{cs}</div></div>')
     return f'<section class="sec allsec"><div class="wrap"><p class="over">Everything made by Paradox</p><div style="margin-top:18px">{out}</div></div></section>'
 
 def app(a):
