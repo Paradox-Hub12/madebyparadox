@@ -506,3 +506,14 @@
   }, { rootMargin: '0px 0px -60% 0px', threshold: [0, 1] });
   heads.forEach(h => io.observe(h));
 })();
+
+/* Product pages: tap a screenshot to see it larger. */
+(() => {
+  const box = document.querySelector('dialog.shotbox'); if (!box) return;
+  const img = box.querySelector('img'), cap = box.querySelector('p');
+  document.querySelectorAll('.shot').forEach(b => b.addEventListener('click', () => {
+    const s = b.querySelector('img'); img.src = s.src; img.alt = s.alt; cap.textContent = s.alt; box.showModal();
+  }));
+  box.querySelector('.sb-close').addEventListener('click', () => box.close());
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
+})();

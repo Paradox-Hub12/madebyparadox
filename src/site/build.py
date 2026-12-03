@@ -22,6 +22,17 @@ APPS = [
               ('Shrink', 'Make big PDFs small enough to email.'),
               ('Fill in forms', 'Type into fillable forms and add a signature picture.'),
               ('Offline', 'Runs in your browser on your own computer.')],
+       # plain-English section and screenshots (pictures come from the user guide's img/ folder)
+       plain='JustStaple is a PDF helper that runs in your web browser. Drop in your files and every page is laid out in front of you like cards on a table: drag them into order, turn them the right way up, and take out the ones you don’t need. You can also type into a form, add your signature, highlight a line or black out private details, then save it all as one new PDF. Nothing is uploaded: it all happens on your own computer, even with no internet.',
+       good=['You need to send several documents as one PDF.',
+             'A scanned page came out sideways or in the wrong order.',
+             'A form needs filling in and signing, and there’s no printer nearby.',
+             'You want to hide a phone number or ID before you share a file.',
+             'A file is too big to email.'],
+       shots=[('start.png', 'Drop PDFs or pictures on the start screen.'),
+              ('board.png', 'Every page as a card: drag, turn, delete or split.'),
+              ('form.png', 'Fill in a form and sign it.'),
+              ('redact.png', 'Black out private details before you share.')],
        platform='Free · works offline', open='/staple/app/', privacy='/staple/app/privacy.html',
        # extra buttons after "Open": (label, link, download file name or '')
        more=[('Install the app', '/staple/app/?install', ''),
@@ -38,6 +49,15 @@ APPS = [
               ('Review table', 'Right, wrong, blank and multiple answers in colour.'),
               ('Export', 'Scores out to a spreadsheet.'),
               ('Your own OMR sheet', 'Using a different answer sheet? <a href="mailto:hello@madebyparadox.com?subject=Custom%20OMR%20sheet%20for%20JustGrade">Send us a blank one</a> and we’ll build JustGrade to read it, then hand it over.')],
+       plain='JustGrade marks multiple-choice tests for you. Scan the students’ bubble sheets into a PDF, give JustGrade the answer key, and it reads every sheet and works out each score in a few minutes. When a mark is faint, missing or filled in twice, it doesn’t guess: it flags that answer so you can look at the sheet and decide. When you’re happy, send the scores to Excel. It runs on your own Windows PC, so names and scores never go online.',
+       good=['You have a pile of answer sheets to mark by hand.',
+             'You give ALCPT or Book Quiz tests on DLI Form 6748a sheets.',
+             'You want to see which questions most students got wrong.',
+             'You need the scores in a spreadsheet.'],
+       shots=[('upload.webp', 'Add the answer key and the scanned sheets, then grade.'),
+              ('results-cards.webp', 'The class at a glance, ready to export.'),
+              ('students-table.webp', 'Every student, with anything to check flagged.'),
+              ('view-window.webp', 'Open any sheet to see exactly what was read.')],
        platform='Windows · free',
        # main button for a downloadable app: (label, link). Big files live in GitHub Releases, not the site.
        dl=('Download JustGrade', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justgrade-v1.2.1/JustGRADE.zip'),
@@ -54,6 +74,16 @@ APPS = [
               ('Trailers', 'Watch the trailer before you commit.'),
               ('Install or carry it', 'A one-click installer, or one portable file.'),
               ('Private', 'Your library stays on your PC.')],
+       plain='JustFlix turns a folder full of video files into something that looks like a streaming service. Point it at the folders where you keep films and series, and it finds the poster, rating, story and cast for each one and puts the episodes in order. Click a title to watch it in the built-in player, with subtitles, or add it to your watchlist for later. Your own home videos get a tidy place too. Nothing is uploaded: your library stays on your PC.',
+       good=['Your films are spread across folders with messy file names.',
+             'You want to know when a series you follow has new episodes.',
+             'You want subtitles without hunting for them.',
+             'You’d like your home videos in the same place as everything else.'],
+       shotbg='#0B0B0E',   # the app is dark, so wide screenshots sit on dark
+       shots=[('home.webp', 'Home: what’s new in your library, then rows to browse.'),
+              ('movies.webp', 'Filter by language and genre, or sort.'),
+              ('title.webp', 'Ratings, story, cast and your files for every title.'),
+              ('player.webp', 'The built-in player, with subtitles and sound options.')],
        platform='Windows · free',
        dl=('Download JustFlix', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.4/JustFlix-Setup.exe'),
        more=[('Portable version', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.4/JustFlix.exe', ''),
@@ -487,6 +517,21 @@ def actions(a):
     return (f'<a class="btn" aria-disabled="true" role="link">Download · coming soon</a>'
             f'<a class="btn ghost" href="mailto:{EMAIL}?subject={a["name"]}">Tell me when it’s out</a>{guide_button(a)}<span class="plat">{a["platform"]}</span>')
 
+def plain_sec(a):
+    """'In plain English' (what it is, and when it's handy) plus screenshots taken from the user guide."""
+    out = ''
+    if a.get('plain'):
+        good = ''.join(f'<li>{g}</li>' for g in a.get('good', []))
+        good = f'<div class="good" data-reveal><h3>Handy when</h3><ul>{good}</ul></div>' if good else ''
+        out += f'<section class="sec plainsec"><div class="wrap"><p class="over">In plain English</p><div class="plaingrid"><p class="plain" data-reveal>{a["plain"]}</p>{good}</div></div></section>'
+    if a.get('shots'):
+        figs = ''.join(f'<figure data-reveal style="--i:{i}"><button class="shot" type="button" aria-label="Show larger: {c}">'
+                       f'<img src="/{a["k"]}/guide/img/{f}" alt="{c}" loading="lazy" decoding="async"></button><figcaption>{c}</figcaption></figure>'
+                       for i, (f, c) in enumerate(a['shots']))
+        out += (f'<section class="sec shotsec"><div class="wrap"><p class="over">See it</p><div class="shots" style="--sbg:{a.get('shotbg', '#FFFFFF')}">{figs}</div>'
+                f'<dialog class="shotbox"><button class="sb-close" type="button" aria-label="Close">×</button><img alt=""><p></p></dialog></div></section>')
+    return out
+
 def sections(a):
     feats = ''.join(f'<div data-reveal style="--i:{i}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(a['feats']))
     what = 'What’s inside' if a['learn'] else 'What’s included' if a['svc'] else 'What it does'
@@ -522,6 +567,7 @@ def app(a):
 </div>
 <div class="bigcard" aria-hidden="true" style="--c:{a['colD']}"><span class="face">{corner(a, 'tl')}{corner(a)}<img class="ic" src="/assets/img/just{a['k']}-icon.svg" alt="">{lockup(a)}<span class="glare"></span></span></div>
 </div></section>
+{plain_sec(a)}
 {sections(a)}
 {all_cards(a)}'''
     return page(f"{a['name']} · {a['line']}", f"{a['name']}: {a['short']} Made by Paradox.", body, f"/{a['k']}/", a['k'], 'is-detail', a['colD'])
