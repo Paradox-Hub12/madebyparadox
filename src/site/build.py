@@ -102,6 +102,40 @@ SERVICES = [
               ('Domain and email', 'We help you get your name and your address.'),
               ('Hosting', 'Your site online, secure, with HTTPS.'),
               ('Care', 'Changes and fixes after launch, when you need them.')],
+       plain='JustForge makes websites. You tell us what the site is for and who it’s for; we design it, build it, put it on your own web address and keep it running. You don’t need to know anything technical: you get a site that looks right on a phone and a laptop, loads fast, and is easy to change later. The three sites below are our work.',
+       good=['You need a website and don’t know where to start.',
+             'Your current site looks dated or breaks on phones.',
+             'You want people to find you, book you or read about you online.',
+             'You’d like your own web address, with email to match.'],
+       # 'Sites we've made': screenshots live in /forge/img/
+       parts_over='Sites we’ve made',
+       parts=[dict(t='Track Almanac', kind='Website · Formula 1 stats',
+                   p='A Formula 1 fan site that puts the whole season on one screen: the next race with a countdown and the circuit map, and the standings after every round. Behind it sit every season since 1950, all-time records, a dictionary of F1 words and a race-prediction game.',
+                   pts=['<b>Live season:</b> calendar, results and standings for drivers and teams.',
+                        '<b>History:</b> every season since 1950, plus the all-time records.',
+                        '<b>Predictor:</b> pick the top five and pole, then climb the leaderboard.',
+                        '<b>Your way:</b> 12- or 24-hour times, km or miles, dark or light.'],
+                   links=[('Visit trackalmanac.com', 'https://trackalmanac.com')],
+                   shots=[('trackalmanac.jpg', 'Home: the season at a glance, the next race and the standings.'),
+                          ('trackalmanac-standings.jpg', 'Standings, updated after every round.'),
+                          ('trackalmanac-calendar.jpg', 'The calendar, with times in your own time zone.')]),
+              dict(t='My Rough Page', kind='Website · Free online courses',
+                   p='The home of free courses that explain each idea simply and give plenty of practice. Each course, like CBSE board exams or the digital SAT, has its own site and its own look; the home page brings them together, with no sign-up and no ads.',
+                   pts=['<b>Courses:</b> CBSE and SAT open now, more exams on the way.',
+                        '<b>Made for learning:</b> lessons, worked questions and practice tests.',
+                        '<b>Free and open:</b> no sign-up, no ads.',
+                        '<b>One family:</b> every course has its own look, under one name.'],
+                   links=[('Visit myroughpage.com', 'https://myroughpage.com')],
+                   shots=[('myroughpage-home.jpg', 'The home page: pick a course to begin.'),
+                          ('myroughpage-courses.jpg', 'Open courses, and the exams coming next.')]),
+              dict(t='ALC Book HUB', kind='Website · Study companion',
+                   p='A self-study companion for the American Language Course, Books 1 to 30, in English and Arabic. Learners open any book and lesson for its grammar, words, dialogues and practice, look up any grammar point, and drill with flashcards.',
+                   pts=['<b>Every lesson:</b> grammar with examples, vocabulary, dialogues and self-checks.',
+                        '<b>Two languages:</b> Arabic on or off with one tap.',
+                        '<b>Practice:</b> flashcards from one book or all 30, plus a dictionary.',
+                        '<b>Comfortable:</b> read-aloud voice, dark mode, and it works offline.'],
+                   links=[('Visit ALC Book HUB', 'https://alcbookhub.eltsupplement.xyz/')],
+                   shots=[])],
        platform='Service · websites'),
   dict(k='craft', name='JustCraft', col='#9B5CF6', colD='#9B5CF6',
        line='The app you need, made to fit.',
@@ -113,6 +147,11 @@ SERVICES = [
               ('Forms and trackers', 'Collect, check and total things without the mess.'),
               ('Your brand', 'Your name, colours and logo on it.'),
               ('Support', 'Updates and fixes as your needs change.')],
+       plain='JustCraft makes small apps and tools that do one job well. If something at work takes hours of copying, counting or chasing, we build a tool that does it for you: in a web browser, as a Windows app, or on your phone. JustStaple, JustGrade and JustFlix were made this way, so you can try our work for free first.',
+       good=['You do the same task by hand every week.',
+             'A spreadsheet has grown into something nobody trusts.',
+             'Your team needs a form or tracker they can use without training.',
+             'Ready-made apps do too much, or not quite the right thing.'],
        platform='Service · apps and software'),
   dict(k='draft', name='JustDraft', col='#0A968F', colD='#0A968F',
        line='Documents that do the job.',
@@ -124,6 +163,11 @@ SERVICES = [
               ('Forms and templates', 'Fillable forms and reusable templates.'),
               ('Brand kits', 'Logos, colours and type, written down.'),
               ('Editing', 'Tidy up, restructure and proofread what you have.')],
+       plain='JustDraft turns rough notes into finished documents. Send what you have (bullet points, an old version, the numbers, the deadline) and get back a report, deck, manual or form that reads clearly, looks consistent, and is ready to send or print. The user guides for our own apps on this site were made the same way.',
+       good=['You have the content but no time to shape it.',
+             'A manual or SOP is out of date and nobody follows it.',
+             'You need a presentation people can actually follow.',
+             'Your forms are paper-only or hard to fill in.'],
        platform='Service · documents and design'),
   dict(k='figure', name='JustFigure', col='#E0368F', colD='#E0368F',
        line='Your numbers, figured out.',
@@ -135,6 +179,11 @@ SERVICES = [
               ('Analysis', 'What changed, why, and what to do about it.'),
               ('Reports', 'Findings written up in plain language.'),
               ('Regular updates', 'Monthly or weekly reports, kept up to date.')],
+       plain='JustFigure makes sense of your numbers. Send the spreadsheet as it is, however messy. We tidy it up, build the formulas and charts, and tell you in plain words what it shows. If you need the same report every week or month, we set it up so updating it takes minutes, not hours.',
+       good=['Your data lives in several sheets that don’t agree.',
+             'You spend hours each month making the same report.',
+             'Your manager or team needs a one-page dashboard.',
+             'You think the numbers are telling you something but can’t see what.'],
        platform='Service · data and analysis'),
   dict(k='seen', name='JustSeen', col='#E2563F', colD='#E2563F',
        line='Get seen.',
@@ -146,6 +195,11 @@ SERVICES = [
               ('Brand guide', 'One document that shows how to use it all.'),
               ('Ready-made files', 'Social profile images, QR codes, letterheads and more.'),
               ('Refresh', 'Already have a brand? We sharpen it without starting over.')],
+       plain='JustSeen gives you a look people remember. We design your logo, choose your colours and fonts, and write it all down in a short guide, then hand over ready-made files for your social profiles, documents and signs. Made by Paradox and every Just app were branded this way.',
+       good=['You’re starting something and want it to look the part.',
+             'Your logo is blurry, old, or different everywhere.',
+             'You need files for social media, print and the web.',
+             'Different people make your materials and nothing matches.'],
        platform='Service · branding'),
 ]
 STEPS = [('Tell us', 'What you need, who it is for, and when.'),
@@ -411,10 +465,23 @@ def steps_sec():
     st = ''.join(f'<div data-reveal style="--i:{i}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(STEPS))
     return f'<section class="sec"><div class="wrap"><p class="over">How it works</p><div class="steps">{st}</div></div></section>'
 
+def work_strip():
+    """Services page: the websites JustForge has made, each linking to its write-up on /forge/."""
+    f = next(a for a in SERVICES if a['k'] == 'forge')
+    tiles = ''
+    for i, pt in enumerate(f.get('parts', [])):
+        pic = (f'<img src="/forge/img/{pt["shots"][0][0]}" alt="" loading="lazy" decoding="async">' if pt['shots']
+               else f'<span class="wt-name">{pt["t"]}</span>')
+        tiles += (f'<a class="wtile" href="/forge/#work" data-reveal style="--i:{i};--c:{f["colD"]}"><span class="wt-pic">{pic}</span>'
+                  f'<span class="wt-t">{pt["t"]}</span><span class="wt-k">{pt["kind"].split(" · ")[-1]}</span></a>')
+    if not tiles: return ''
+    return (f'<section class="sec"><div class="wrap"><p class="over">Our work</p><h2 class="wh">Sites we’ve made<span class="dot">.</span></h2>'
+            f'<div class="wtiles">{tiles}</div><p style="margin-top:18px"><a class="btn ghost" href="/forge/#work">See them on JustForge <span class="arr">→</span></a></p></div></section>')
+
 def group(g):
     G = GROUPS[g]; other = 'services' if g == 'products' else 'products'; O = GROUPS[other]
     cards = ''.join(card(a, i) for i, a in enumerate(G['items']))
-    extra = steps_sec() + PRICE_SERVICE if g == 'services' else PRICE_PRODUCT
+    extra = work_strip() + steps_sec() + PRICE_SERVICE if g == 'services' else PRICE_PRODUCT
     body = f'''<section class="ghero wrap">
 <a class="backlink" href="/#deck" data-mback><span>←</span> Home</a>
 <p class="over">{G["title"]} · {len(G["items"])}</p>
@@ -579,8 +646,10 @@ def parts_sec(a):
         btns = ''.join(f'<a class="btn{"" if j == 0 else " ghost"}" href="{h}"{new_tab(h)}>{l}{" <span class=arr>→</span>" if j == 0 else ""}</a>' for j, (l, h) in enumerate(pt['links']))
         rows += (f'<article class="part{" flip" if i % 2 else ""}" data-reveal><div class="ptext"><p class="over">{pt["kind"]}</p><h2>{pt["t"]}</h2>'
                  f'<p class="plain">{pt["p"]}</p><ul class="pts">{lis}</ul><div class="acts">{btns}</div></div>'
-                 f'<div class="pshots n{len(pt["shots"])}">{figs}</div></article>')
-    return (f'<section class="sec partsec"><div class="wrap"><p class="over">What we make</p>{rows}'
+                 + (f'<div class="pshots n{len(pt["shots"])}">{figs}</div></article>' if figs else
+                    f'<a class="siteframe" href="{pt["links"][0][1]}"{new_tab(pt["links"][0][1])} aria-label="Visit {pt["t"]}"><span class="sf-bar"><i></i><i></i><i></i><span>{pt["links"][0][1].split("//")[-1].rstrip("/")}</span></span>'
+                    f'<span class="sf-body"><span class="over">{pt["kind"]}</span><span class="sf-name">{pt["t"]}</span><span class="sf-go">Visit the site <span class="arr">→</span></span></span></a></article>'))
+    return (f'<section class="sec partsec" id="work"><div class="wrap"><p class="over">{a.get("parts_over", "What we make")}</p>{rows}'
             + SHOTBOX + '</div></section>')
 
 def sections(a):
