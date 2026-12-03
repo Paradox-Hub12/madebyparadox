@@ -484,3 +484,31 @@ body.vm{background:var(--paper)}
 .gbody pre code{padding:0;background:none}
 .gbody kbd{font:600 .85em "JetBrains Mono",monospace;padding:2px 7px;border-radius:6px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 2px 0 var(--line)}
 @media (max-width:860px){.guide{grid-template-columns:1fr;gap:20px}.toc{position:static}.toc details:not([open]) ol{display:none}}
+
+/* ---------- print (and the guide PDFs made by src/site/guide_pdf.py): light paper, no motion or menus ---------- */
+@media print{
+  html.dark,body.vm{--paper:#FFFFFF;--ink:#16141A;--muted:#5F5A66;--line:#E2DDD3;--card:#F6F3EC;--card2:#F6F3EC;background:#fff;color:#16141A;color-scheme:light}
+  .glow,.mega,.mob,.curtain,.menub,.mnav,.skip,.backlink,.cookie,.flinks,.gdoc .acts,.toc summary{display:none!important}
+  .top{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;padding:0 0 6mm}
+  .top .mbp{height:30px}
+  .mbp [fill="#F6F3EC"],.mbi [fill="#F6F3EC"]{fill:#16141A}   /* the logo's paper letters turn ink on white paper */
+  [data-reveal],.words .w>span,.breathe .ch{opacity:1!important;transform:none!important}
+  .doc,.gdoc{padding:0}
+  .gdoc h1{font-size:34pt;margin-top:4mm}
+  .gdoc .lead{font-size:12.5pt;color:#16141A}
+  .guide{display:block;margin-top:8mm}
+  .toc{position:static;border:1px solid var(--line);border-radius:10px;padding:5mm 6mm;margin-bottom:8mm;break-inside:avoid}
+  .toc details>ol{display:block!important;columns:2;border:0;margin:0}
+  .toc a{border:0;padding:1.2mm 0;color:#16141A;font-size:10.5pt}
+  .gbody{max-width:none}
+  .gbody p,.gbody li{font-size:11pt;line-height:1.55;color:#2A2731}
+  .gbody h2{font-size:18pt;margin-top:9mm;break-after:avoid;color:#16141A}
+  .gbody h3{font-size:13pt;break-after:avoid}
+  .gbody h2:not(:first-child){break-before:auto}
+  .gbody figure,.gbody .tip,.gbody pre,.gbody .steps-list li{break-inside:avoid}
+  .gbody figure img{box-shadow:0 0 0 1px #DDD8CE}
+  .gbody .tip{background:#F6F3EC}
+  .gbody a{color:#16141A}
+  footer.foot{border:0;margin-top:10mm}
+  footer.foot .row,.frow2{padding:0}
+}

@@ -416,7 +416,8 @@ def guide(a):
     nav = ''.join(f'<li><a href="#{h}">{t}</a></li>' for h, t in toc)
     up = f'<p class="updated">Last updated {e(meta["updated"])}</p>' if meta.get('updated') else ''
     intro = f'<p class="lead">{_inline(meta["intro"])}</p>' if meta.get('intro') else ''
-    open_btn = f'<div class="acts">{main_button(a)}</div>' if a.get('open') or a.get('dl') else ''
+    pdf = f'<a class="btn ghost" href="/{a["k"]}/guide/{guide_pdf_name(a)}" download>Download PDF</a>'   # made by src/site/guide_pdf.py
+    open_btn = f'<div class="acts">{main_button(a) if a.get("open") or a.get("dl") else ""}{pdf}</div>'
     body = f'''<section class="doc wrap gdoc">
 <a class="backlink" href="/{a['k']}/"><span>←</span> {a['name']}</a>
 <p class="over" style="margin-top:22px">User guide</p>
@@ -434,6 +435,10 @@ def main_button(a):
     """Open the web app, or (for apps you download, via `dl`) download it."""
     if a.get('dl'): return f'<a class="btn" href="{a["dl"][1]}">{a["dl"][0]} <span class="arr">→</span></a>'
     return f'<a class="btn" href="{a["open"]}">Open {a["name"]} <span class="arr">→</span></a>'
+
+def guide_pdf_name(a):
+    """Every guide also comes as a PDF: /<key>/guide/<Name>-User-Guide.pdf (see src/site/guide_pdf.py)."""
+    return f'{a["name"]}-User-Guide.pdf'
 
 def guide_button(a):
     return f'<a class="btn ghost" href="/{a["k"]}/guide/">User guide</a>' if guide_src(a) else ''
@@ -593,7 +598,9 @@ def site_map():
     cols = [('Made by Paradox', [('Home', '/'), ('Products', '/products/'), ('Services', '/services/'), ('About', '/about/'), ('Contact', '/contact/')]),
             ('Products', [(a['name'], f'/{a["k"]}/') for a in APPS + LEARN] + [('Open JustStaple', '/staple/app/')]),
             ('Services', [(a['name'], f'/{a["k"]}/') for a in SERVICES]),
-            *([('User guides', [(f'{a["name"]} guide', f'/{a["k"]}/guide/') for a in ALLM if guide_src(a)])] if any(guide_src(a) for a in ALLM) else []),
+            *([('User guides', [(f'{a["name"]} guide', f'/{a["k"]}/guide/') for a in ALLM if guide_src(a) or (ROOT / a['k'] / 'guide' / 'index.html').exists()]
+                               + [(f'{a["name"]} guide (PDF)', f'/{a["k"]}/guide/{guide_pdf_name(a)}') for a in ALLM if guide_src(a) or (ROOT / a['k'] / 'guide' / 'index.html').exists()])]
+               if any(guide_src(a) or (ROOT / a['k'] / 'guide' / 'index.html').exists() for a in ALLM) else []),
             ('The small print', [(t, u) for t, u in FOOTER_LINKS if u not in ('/about/', '/contact/', '/site-map/')])]
     inner = '</div><div class="smap">' + ''.join(f'<div><h2>{h}</h2><ul>{li(it)}</ul></div>' for h, it in cols) + '</div><div>'
     return doc('/site-map/', 'Site map', 'Site map', inner, 'Every page on madebyparadox.com.')

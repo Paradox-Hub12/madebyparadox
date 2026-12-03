@@ -4,13 +4,15 @@ Each product's user guide is one Markdown file here, written by **that app's cha
 
 | File | Becomes | Also adds |
 |---|---|---|
-| `src/guides/<key>.md` (e.g. `staple.md`) | `https://madebyparadox.com/<key>/guide/` | a **User guide** button on the product page, an entry in the site map and `sitemap.xml` |
+| `src/guides/<key>.md` (e.g. `staple.md`) | `https://madebyparadox.com/<key>/guide/` **and** `/<key>/guide/<Name>-User-Guide.pdf` | a **User guide** button on the product page, a **Download PDF** button on the guide, entries in the site map and `sitemap.xml` |
 
 Keys: `staple`, `grade`, `flix`, `know` (products), `forge`, `craft`, `draft`, `figure` (services). No file means no guide page and no button. Files starting with `_` (like `_template.md`) are ignored.
 
 **Screenshots** go in `/<key>/guide/img/` (e.g. `/staple/guide/img/merge.png`) and are written in the guide as `img/merge.png`. PNG or WebP, roughly 1600 px wide or less, under 500 KB each. That folder belongs to the app's chat too.
 
-**To publish:** add or edit the `.md` (and images) → `python3 src/site/build.py` → `python3 src/site/check.py` (must say `RESULT: PASS`) → commit → fetch and rebase onto `origin/main` → run build and check again → push. Or open a pull request and the website chat merges it. Don't edit the generated `/<key>/guide/index.html`.
+**Every guide comes with a PDF** (Justine's rule). `src/site/guide_pdf.py` prints the guide page to an A4 PDF with the site's print styles (light paper, MADE BY PARADOX logo, contents, page numbers). The check fails if a guide has no PDF, or if its text or screenshots changed since the PDF was made.
+
+**To publish:** add or edit the `.md` (and images) → `python3 src/site/build.py` → `python3 src/site/guide_pdf.py <key>` → `python3 src/site/check.py` (must say `RESULT: PASS`) → commit → fetch and rebase onto `origin/main` → run build and check again → push. Or open a pull request and the website chat merges it. Don't edit the generated `/<key>/guide/index.html` or the PDF by hand. (`guide_pdf.py` needs Playwright: `pip install playwright`, plus Chromium via `python3 -m playwright install chromium` unless Google Chrome is installed.)
 
 **In the app**, link to the guide at `/<key>/guide/` (e.g. a "Help" or "?" button).
 

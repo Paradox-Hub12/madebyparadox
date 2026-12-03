@@ -4,7 +4,7 @@ Run before every push:   python3 src/site/check.py
 GitHub runs it on every push and pull request (.github/workflows/site-check.yml).
 Exit code 1 = something is broken. Each problem says what to do.
 """
-import os, re, sys, subprocess, tempfile, filecmp
+import sys, os, re, subprocess, tempfile, filecmp
 from pathlib import Path
 from html.parser import HTMLParser
 
@@ -110,6 +110,20 @@ if gdir.exists():
         if not (ROOT / k / 'guide' / 'index.html').exists(): err(f'/{k}/guide/ is missing: run python3 src/site/build.py')
         pg = ROOT / k / 'index.html'
         if pg.exists() and f'href="/{k}/guide/"' not in pg.read_text(): err(f'/{k}/ has no "User guide" button: run python3 src/site/build.py')
+
+# every user guide comes with a PDF (Justine, 3 Dec 2026), and a Markdown guide's PDF must be up to date
+sys.path.insert(0, str(ROOT / 'src/site'))
+from guide_pdf import fingerprint
+for a in ALL:
+    k = a['k']; gpage = ROOT / k / 'guide' / 'index.html'
+    if not gpage.exists(): continue
+    pdf = ROOT / k / 'guide' / f'{a["name"]}-User-Guide.pdf'
+    if not pdf.exists():
+        err(f'/{k}/guide/ has no PDF: every user guide needs /{k}/guide/{pdf.name} (python3 src/site/guide_pdf.py {k})'); continue
+    if (gdir / f'{k}.md').exists():
+        src_file = pdf.parent / 'pdf-source.txt'
+        if not src_file.exists() or src_file.read_text().strip() != fingerprint(k):
+            err(f'/{k}/guide/{pdf.name} is out of date with src/guides/{k}.md or its screenshots: run python3 src/site/guide_pdf.py {k}')
 
 # style sources must be well-formed: a stray line or unclosed comment silently drops the rules after it
 import re as _re
