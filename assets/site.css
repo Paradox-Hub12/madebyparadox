@@ -255,9 +255,8 @@ body.vm{background:var(--paper)}
 .ghead:hover .gt{letter-spacing:.02em}
 .ghead:hover .arr{transform:translateX(5px)}
 .cards{display:grid;gap:14px}
-.r1{grid-template-columns:minmax(0,1fr)}
-.r3{grid-template-columns:repeat(3,1fr)}
-.r4{grid-template-columns:repeat(4,1fr)}
+/* any number of cards: build.py sets --n on each grid */
+.cards{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
 
 .pc{position:relative;display:block;text-decoration:none;color:inherit;border-radius:20px;will-change:transform;outline-offset:4px}
 .pc .face{position:relative;display:flex;flex-direction:column;gap:12px;min-height:0;aspect-ratio:var(--ar-card,auto);padding:16px 16px 40px;border-radius:20px;container-type:inline-size;
@@ -284,7 +283,6 @@ body.vm{background:var(--paper)}
 @media (min-width:1100px){
   .board{--cw:clamp(130px,calc((min(100vw,1400px) - 80px - 6 * 12px - 24px) / 8),168px);max-width:none;width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-end;column-gap:24px;row-gap:22px}
   .board .cards{gap:12px;grid-template-columns:repeat(var(--n),var(--cw))}
-  .board .r3{--n:3}.board .r4{--n:4}
   .board .pc{--ar-card:5/8.2;--icw:46px}
   .board .pc .face{padding:13px 13px 30px;gap:8px}
   .board .pc .sh{font-size:12.5px;line-height:1.4}
@@ -390,7 +388,7 @@ body.vm{background:var(--paper)}
 @media (max-width:760px){
   .mbp{height:30px}
   .vm .top .home img{height:18px}
-  .r1,.r3,.r4{grid-template-columns:1fr 1fr;gap:10px}
+  .cards{grid-template-columns:1fr 1fr;gap:10px}
   .pc .face{min-height:0;padding:40px 12px 14px;gap:8px}
   .pc .idx.br{display:none}
   .pc .face{padding-top:14px}

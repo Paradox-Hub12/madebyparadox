@@ -125,6 +125,17 @@ for a in ALL:
         if not src_file.exists() or src_file.read_text().strip() != fingerprint(k):
             err(f'/{k}/guide/{pdf.name} is out of date with src/guides/{k}.md or its screenshots: run python3 src/site/guide_pdf.py {k}')
 
+# app downloads live in GitHub Releases: warn when a linked file isn't there yet (needs internet; skipped offline)
+import urllib.request, urllib.error
+dl_links = sorted({m for f in ROOT.glob('*/index.html') for m in re.findall(r'href="(https://github\.com/[^"]+/releases/download/[^"]+)"', f.read_text())})
+for u in dl_links:
+    try:
+        urllib.request.urlopen(urllib.request.Request(u, method='HEAD'), timeout=8)
+    except urllib.error.HTTPError as x:
+        if x.code == 404: warn(f'download link not found (upload it to a GitHub Release): {u}')
+    except Exception:
+        break   # no internet here: skip the download check
+
 # style sources must be well-formed: a stray line or unclosed comment silently drops the rules after it
 import re as _re
 for f in sorted((ROOT / 'src/site/style').glob('*.css')):
