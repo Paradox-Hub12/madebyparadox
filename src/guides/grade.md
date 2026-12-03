@@ -5,7 +5,7 @@ updated: 3 December 2026
 ---
 
 ## Install on Windows
-About 15–20 minutes, once per PC. You need a Windows 10 or 11 PC, an internet connection for the setup (grading itself works offline), and [JustGRADE.zip](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justgrade-v1.2.0/JustGRADE.zip).
+About 15–20 minutes, once per PC. You need a Windows 10 or 11 PC, an internet connection for the setup (grading itself works offline), and [JustGRADE.zip](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justgrade-v1.2.1/JustGRADE.zip).
 
 ### 1. Install Python
 JustGrade runs on Python, a free programming language.
@@ -25,10 +25,10 @@ JustGrade runs on Python, a free programming language.
 
 ### 3. Install the parts it needs
 1. In the JustGRADE folder, click the address bar at the top of the window, type `cmd` and press [[Enter]]. A Command Prompt opens in that folder.
-2. Type `pip install -r requirements.txt` and press [[Enter]].
+2. Type `py -m pip install -r requirements.txt` and press [[Enter]]. Starting with `py` installs everything into the same Python that opens JustGrade.
 3. Wait a few minutes. When it ends with *Successfully installed…*, you're done.
 
-> **'pip' is not recognized?** Use `python -m pip install -r requirements.txt` instead.
+> **'py' is not recognized?** Use `python -m pip install -r requirements.txt` instead.
 
 ### 4. Open JustGrade
 1. Double-click **JustGrade.pyw**. The JustGrade window opens. It's its own window, not a web page.
@@ -47,7 +47,7 @@ To run JustGrade on other PCs without installing Python there:
 1. Export any results you still need. JustGrade keeps its last session inside its own folder, so it goes when the folder goes.
 2. Close JustGrade.
 3. Delete the old JustGRADE folder. Don't unzip the new one on top of it.
-4. Unzip the new version in its place, then run `pip install -r requirements.txt` in the new folder. It only installs what's new.
+4. Unzip the new version in its place, then run `py -m pip install -r requirements.txt` in the new folder. It only installs what's new.
 5. Open JustGrade. If you use the desktop shortcut, run **Create Desktop Shortcut.bat** again.
 
 The version number is at the bottom of the JustGrade window.
@@ -193,7 +193,9 @@ The JustGRADE folder includes `sample_roster_format.xlsx` as a working example.
 
 ## Something went wrong?
 - **'python' is not recognized.** Python isn't installed, or **Add python.exe to PATH** wasn't ticked. Run the Python installer again and tick it.
-- **'pip' is not recognized.** Use `python -m pip install -r requirements.txt`.
+- **'py' is not recognized.** Use `python -m pip install -r requirements.txt`.
+- **"Some add-ons JustGrade needs aren't installed".** Choose `Yes`. A window installs them; when it says Done, open JustGrade again. This happens when a PC has two copies of Python.
+- **"Reading the roster needs the add-ons…" or Excel export fails.** The same missing add-ons. Close JustGrade, open it again and choose `Yes`, or run `py -m pip install pandas openpyxl`. Export CSV works in the meantime.
 - **JustGrade.pyw does nothing.** Double-click **JustGrade (debug console).bat** instead. It opens the same app with a window behind it that shows any error. Send us a screenshot of it.
 - **A fix or new version isn't showing.** An old copy is still open or in use. Close JustGrade, delete the old folder, unzip the new one and open it again.
 - **"registration mark mismatch" or "page alignment does not fit".** That page is cropped, folded, sideways, tilted more than about 5°, or very dark. Rescan it flat and straight, then grade again.

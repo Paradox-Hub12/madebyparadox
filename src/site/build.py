@@ -40,9 +40,9 @@ APPS = [
               ('Your own OMR sheet', 'Using a different answer sheet? <a href="mailto:hello@madebyparadox.com?subject=Custom%20OMR%20sheet%20for%20JustGrade">Send us a blank one</a> and we’ll build JustGrade to read it, then hand it over.')],
        platform='Windows · free',
        # main button for a downloadable app: (label, link). Big files live in GitHub Releases, not the site.
-       dl=('Download JustGrade', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justgrade-v1.2.0/JustGRADE.zip'),
+       dl=('Download JustGrade', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justgrade-v1.2.1/JustGRADE.zip'),
        more=[('How to install', '/grade/guide/#install-on-windows', '')],
-       hint='Version 1.2 for Windows, a 0.7 MB zip. It needs Python, installed once: <b>How to install</b> walks you through it. Answer sheets, rosters and scores never leave your PC. Need it for your own OMR sheet? <a href="mailto:hello@madebyparadox.com?subject=Custom%20OMR%20sheet%20for%20JustGrade">Ask us</a> and we’ll build it.'),
+       hint='Version 1.2.1 for Windows, a 0.7 MB zip. It needs Python, installed once: <b>How to install</b> walks you through it. Answer sheets, rosters and scores never leave your PC. Need it for your own OMR sheet? <a href="mailto:hello@madebyparadox.com?subject=Custom%20OMR%20sheet%20for%20JustGrade">Ask us</a> and we’ll build it.'),
   dict(k='flix', name='JustFlix', col='#B07D00', colD='#FFC21A', tile='#FFC21A',
        line='Your films and shows, one shelf.',
        short='A home for the films and series on your PC.',
