@@ -755,7 +755,7 @@ def contact():
 </div>
 <div class="ctcards">
 <a class="ctcard" href="mailto:{EMAIL}"><p class="over">Email</p><h2>{EMAIL.replace("@", "@<wbr>")}</h2><p>Questions, feedback on an app, or just hello.</p><span class="go">Write to us →</span></a>
-<a class="ctcard wa" href="{WHATSAPP}" target="_blank" rel="noopener"><p class="over">WhatsApp</p><h2>Chat with us</h2><p>Quick questions, or send a photo or file of what you need. On a computer? Scan the code with your phone.</p><img class="qr" src="/assets/img/whatsapp-qr.svg" alt="QR code that opens a WhatsApp chat with Made by Paradox" width="132" height="132"><span class="go">Open WhatsApp →</span></a>
+<a class="ctcard wa" href="{WHATSAPP}" target="_blank" rel="noopener"><p class="over">WhatsApp</p><h2>Chat with us</h2><p>Quick questions, or send a photo or file of what you need. On a computer? Scan the code with your phone.</p><img class="qr" src="/assets/img/whatsapp-qr.svg" alt="QR code that opens a WhatsApp chat with Made by Paradox" width="150" height="150"><span class="go">Open WhatsApp →</span></a>
 <a class="ctcard" href="mailto:{EMAIL}?subject=New%20project"><p class="over">Start a project</p><h2>Tell us what you need</h2><p>A website, an app or tool, a document or deck, or help with your numbers.</p><span class="go">Start a project →</span></a>
 </div>
 <div class="prose">
