@@ -8,6 +8,7 @@ This repo **is** the live website (GitHub Pages → https://madebyparadox.com). 
 | `index.html`, `404.html`, `/<product or service>/index.html`, `/products/`, `/services/`, `/about/`, `/contact/`, `/privacy/`, `/terms/`, `/disclaimer/`, `/site-map/`, `assets/site.css`, `assets/site.js`, `sitemap.xml`, `robots.txt`, `assets/img/paradox-wordmark-*`, `by-paradox-*`, `paradox-mark-*` (per-page colours; `made-by-paradox-*` come from `src/brand/madeby.py`) | **Website chat** | Edit `src/site/build.py`, then run it. **Never hand-edit these files**: the next rebuild overwrites them and the check fails. |
 | `src/site/style/` (base.css, site.css, motion.js, site.js) | Website chat | The site's look and motion. `build.py` bundles them into `assets/site.css` and `assets/site.js`. |
 | `/<app>/app/` (e.g. `/staple/app/`) | **That app's chat** | Anything inside its own folder. Nothing outside it. |
+| `src/guides/<key>.md` + `/<key>/guide/img/` (user guide text + screenshots) | **That app's chat** | Write the guide in Markdown; `build.py` makes `/<key>/guide/` and the **User guide** button. See `src/guides/README.md`. Never edit the generated `/<key>/guide/index.html`. |
 | `assets/img/*` base logos, `assets/fonts/` | Brand | Generate with `src/brand/` scripts; follow the brand guide. |
 | `CNAME`, `.nojekyll`, `.github/` | Website chat | Don't touch. `CNAME` must stay `madebyparadox.com`. |
 
@@ -18,6 +19,13 @@ This repo **is** the live website (GitHub Pages → https://madebyparadox.com). 
 4. **Run the check before every push, after rebasing:** `python3 src/site/check.py` (needs Python 3.12+, plus `pip install shapely`). It must say `RESULT: PASS`; gate the push on that text (a `| tail` pipe hides failures). GitHub runs it again on every push and pull request and flags failures with a red ✗.
 5. **Big files** (installers, .exe, .zip) go in GitHub Releases, not the site. Nothing over 50 MB.
 6. **Brand:** always write the brand as **Made by Paradox** (never just "Paradox" or "by Paradox"). Follow the brand guide (colours, boxy logos, "JUST" in mono, MADE BY PARADOX logo (stacked in headers, inline in footers; generate with `src/brand/madeby.py`), "Just what you need." under each tagline, pay-what-you-feel pricing). App colours: Staple #F23B3B, Grade #0F9A4B, Flix #FFC21A (text #B07D00), Forge #2F7BF5, Craft #9B5CF6, Draft #0A968F, Figure #E0368F, Know #5E8F0C (Learning group).
+
+## User guides (written by each app's chat)
+- One Markdown file per product: `src/guides/<key>.md` (`staple`, `grade`, `flix`, `know`, …). Screenshots in `/<key>/guide/img/`, written as `img/name.png`.
+- `python3 src/site/build.py` turns it into `https://madebyparadox.com/<key>/guide/` and adds a **User guide** button to the product page, plus entries in the site map and `sitemap.xml`. No file means no page and no button.
+- The format, the sections to include, and a copy-ready start (`src/guides/_template.md`) are in `src/guides/README.md`.
+- In the app itself, link to `/<key>/guide/` for help.
+- Then check, commit, rebase and push as usual, or open a pull request.
 
 ## Adding a new product or service
 1. Add an entry to `APPS` or `SERVICES` in `src/site/build.py` (key, name, colours, line, short, about, feats, platform).
@@ -33,6 +41,7 @@ index.html, 404.html, <key>/index.html   generated live pages (plus products/, s
 assets/                                  site.css + site.js (generated), fonts, img
 src/site/build.py                        live-site generator: all page content on top, page templates below
 src/site/style/                          the site's CSS and JS sources (dark design, motion)
+src/guides/                              user guides in Markdown (one per product, by its app chat)
 src/site/check.py                        whole-site integrity check
 src/brand/                               logo generators (boxy letters, Twist X) + fonts
 .github/workflows/site-check.yml         runs the check on GitHub

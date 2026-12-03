@@ -208,7 +208,7 @@ body.vm{background:var(--paper)}
 .rm .ww{opacity:1}
 
 /* ---------- Products / Services pages ---------- */
-.ghero{padding:28px 0 clamp(36px,5vw,56px)}
+.ghero{padding-top:28px;padding-bottom:clamp(36px,5vw,56px)}
 .ghero .over{margin-top:22px}
 .ghero h1{font-size:clamp(60px,9.5vw,140px);line-height:.92;margin-top:10px;letter-spacing:0}
 .gsub{font:700 clamp(24px,2.6vw,36px)/1.1 "Chakra Petch",Inter,sans-serif;letter-spacing:-.005em;margin-top:14px}
@@ -319,7 +319,7 @@ body.vm{background:var(--paper)}
 .cookie.cleared .done{display:block}
 
 /* ---------- plain pages: about, contact, privacy, terms, disclaimer, site map ---------- */
-.doc{padding:28px 0 clamp(56px,8vw,96px)}
+.doc{padding-top:28px;padding-bottom:clamp(56px,8vw,96px)}
 .doc h1{font-size:clamp(48px,7vw,96px);line-height:.95;margin-top:10px}
 .doc .updated{font:600 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:14px}
 .prose{max-width:720px;margin-top:34px}
@@ -352,3 +352,32 @@ body.vm{background:var(--paper)}
 .allsec .pc.here .face{box-shadow:0 0 0 2px var(--c),0 24px 50px -30px #000}
 .allsec .pc.here .go{color:var(--ink)}
 .allsec .dealt{padding-bottom:0}
+
+/* ---------- user guides (/<key>/guide/): contents on the side, numbered steps, tips, screenshots ---------- */
+.gdoc .dname{margin:14px 0 10px}
+.gdoc .dname .lk{font-size:clamp(30px,3.6vw,44px)}
+.gdoc .acts{margin-top:22px}
+.guide{display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px;margin-top:44px;align-items:start}
+.toc{position:sticky;top:96px}
+.toc summary{font:600 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;padding:0;margin-top:12px;border-left:1px solid var(--line)}
+.toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;font-size:14px;line-height:1.35;transition:color var(--t-quick),border-color var(--t-quick)}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-left-color:var(--c)}
+.gbody{margin-top:0;max-width:760px}
+.gbody h2{scroll-margin-top:90px}
+.gbody h3{font-size:20px;margin-top:28px;scroll-margin-top:90px}
+.gbody .steps-list{list-style:none;padding:0;counter-reset:st;margin-top:14px}
+.gbody .steps-list li{counter-increment:st;position:relative;padding-left:44px;margin-top:14px}
+.gbody .steps-list li::before{content:counter(st);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 13px "JetBrains Mono",monospace;color:#16141A;background:var(--c)}
+.gbody figure{margin:22px 0}
+.gbody figure img{display:block;max-width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 24px 50px -30px #000}
+.gbody figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+.gbody .tip{margin:20px 0;padding:14px 18px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,var(--card));box-shadow:inset 3px 0 0 var(--c)}
+.gbody .tip p{margin:0;color:var(--ink)}
+.gbody code{font:500 .9em "JetBrains Mono",monospace;background:var(--card);padding:2px 6px;border-radius:6px}
+.gbody pre{background:var(--card);padding:16px;border-radius:12px;overflow:auto;margin-top:14px}
+.gbody pre code{padding:0;background:none}
+.gbody kbd{font:600 .85em "JetBrains Mono",monospace;padding:2px 7px;border-radius:6px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 2px 0 var(--line)}
+@media (max-width:860px){.guide{grid-template-columns:1fr;gap:20px}.toc{position:static}.toc details:not([open]) ol{display:none}}

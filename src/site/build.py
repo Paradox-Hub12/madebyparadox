@@ -341,17 +341,104 @@ def group(g):
     return page(f'{G["title"]} · Made by Paradox', G['p'], body, f'/{g}/', bodycls=f'is-group is-{g}')
 
 # ---------- one page per app / service ----------
+
+# ---------- user guides: src/guides/<key>.md → /<key>/guide/ (written by each app's chat) ----------
+import re
+GUIDES = ROOT / 'src/guides'
+def guide_src(a):
+    f = GUIDES / f'{a["k"]}.md'
+    return f if f.exists() else None
+
+def _slug(t): return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
+
+def _inline(t):
+    t = e(t, quote=False)
+    t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
+    t = re.sub(r'\[\[([^\]]+)\]\]', r'<kbd>\1</kbd>', t)                       # [[Ctrl]] → a key
+    t = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\)', r'<img src="\2" alt="\1" loading="lazy">', t)
+    t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', r'<a href="\2">\1</a>', t)
+    t = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', t)
+    t = re.sub(r'(?<![*\w])\*([^*]+)\*(?!\w)', r'<em>\1</em>', t)
+    return t
+
+def guide_md(text):
+    """A small Markdown subset (see src/guides/README.md). Returns (front matter, html, contents [(id, title)])."""
+    meta, lines = {}, text.replace('\r\n', '\n').split('\n')
+    if lines and lines[0].strip() == '---':
+        end = lines.index('---', 1)
+        for l in lines[1:end]:
+            if ':' in l: k, v = l.split(':', 1); meta[k.strip()] = v.strip()
+        lines = lines[end + 1:]
+    out, toc, i, para = [], [], 0, []
+    def flush():
+        if para: out.append(f'<p>{_inline(" ".join(para))}</p>'); para.clear()
+    while i < len(lines):
+        l = lines[i]; st = l.strip()
+        if not st: flush(); i += 1; continue
+        if st.startswith('```'):
+            flush(); j = i + 1; code = []
+            while j < len(lines) and not lines[j].strip().startswith('```'): code.append(lines[j]); j += 1
+            out.append(f'<pre><code>{e(chr(10).join(code), quote=False)}</code></pre>'); i = j + 1; continue
+        m = re.match(r'(#{1,3})\s+(.*)', st)
+        if m:
+            flush(); lvl, t = len(m.group(1)), m.group(2)
+            if lvl == 1: meta.setdefault('title', t); i += 1; continue           # the page builds its own title
+            hid = _slug(t)
+            if lvl == 2: toc.append((hid, t))
+            out.append(f'<h{lvl} id="{hid}">{_inline(t)}</h{lvl}>'); i += 1; continue
+        m = re.match(r'!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$', st)
+        if m:
+            flush(); cap = f'<figcaption>{_inline(m.group(3))}</figcaption>' if m.group(3) else ''
+            out.append(f'<figure><img src="{m.group(2)}" alt="{e(m.group(1))}" loading="lazy">{cap}</figure>'); i += 1; continue
+        if st.startswith('>'):
+            flush(); q = []
+            while i < len(lines) and lines[i].strip().startswith('>'): q.append(lines[i].strip()[1:].strip()); i += 1
+            out.append(f'<aside class="tip"><p>{_inline(" ".join(q))}</p></aside>'); continue
+        if re.match(r'(\d+\.|[-*])\s+', st):
+            flush(); ordered = st[0].isdigit(); items = []
+            while i < len(lines) and re.match(r'\s*(\d+\.|[-*])\s+', lines[i]):
+                items.append(re.sub(r'^\s*(\d+\.|[-*])\s+', '', lines[i])); i += 1
+                while i < len(lines) and lines[i].startswith('   ') and lines[i].strip():   # wrapped lines
+                    items[-1] += ' ' + lines[i].strip(); i += 1
+            tag = 'ol class="steps-list"' if ordered else 'ul'
+            out.append(f'<{tag}>' + ''.join(f'<li>{_inline(x)}</li>' for x in items) + f'</{tag.split()[0]}>'); continue
+        para.append(st); i += 1
+    flush()
+    return meta, '\n'.join(out), toc
+
+def guide(a):
+    meta, body_html, toc = guide_md(guide_src(a).read_text())
+    nav = ''.join(f'<li><a href="#{h}">{t}</a></li>' for h, t in toc)
+    up = f'<p class="updated">Last updated {e(meta["updated"])}</p>' if meta.get('updated') else ''
+    intro = f'<p class="lead">{_inline(meta["intro"])}</p>' if meta.get('intro') else ''
+    open_btn = f'<div class="acts"><a class="btn" href="{a["open"]}">Open {a["name"]} <span class="arr">→</span></a></div>' if a.get('open') else ''
+    body = f'''<section class="doc wrap gdoc">
+<a class="backlink" href="/{a['k']}/"><span>←</span> {a['name']}</a>
+<p class="over" style="margin-top:22px">User guide</p>
+<div class="dname">{lockup(a)}<span class="sr">{a['name']}</span></div>
+<h1 class="words">{words(meta.get('title', 'How to use ' + a['name']))}</h1>{up}
+{intro}{open_btn}
+<div class="guide">
+<nav class="toc" aria-label="In this guide"><details open><summary>In this guide</summary><ol>{nav}</ol></details></nav>
+<article class="prose gbody">{body_html}</article>
+</div>
+</section>'''
+    return page(f"{a['name']} user guide · Made by Paradox", meta.get('intro', f"How to use {a['name']}."), body, f"/{a['k']}/guide/", a['k'], 'is-detail is-guide', a['colD'])
+
+def guide_button(a):
+    return f'<a class="btn ghost" href="/{a["k"]}/guide/">User guide</a>' if guide_src(a) else ''
+
 def actions(a):
     if a['svc']:
         return (f'<a class="btn" href="mailto:{EMAIL}?subject={a["name"]}%20project">Start a project <span class="arr">→</span></a>'
                 f'<a class="btn ghost" href="/services/">Other services</a><span class="plat">{a["platform"]}</span>')
     if a['learn']:
-        return f'<a class="btn" href="{a["site"][1]}">{a["site"][0]} <span class="arr">→</span></a>{extra_buttons(a)}<span class="plat">{a["platform"]}</span>'
+        return f'<a class="btn" href="{a["site"][1]}">{a["site"][0]} <span class="arr">→</span></a>{extra_buttons(a)}{guide_button(a)}<span class="plat">{a["platform"]}</span>'
     if a.get('open'):
         hint = f'<p class="hint" style="flex:0 0 100%;font-size:14px;color:var(--muted);margin:2px 0 0"><span style="display:block;max-width:52ch">{hint_html(a)}</span></p>' if a.get('hint') else ''
-        return f'<a class="btn" href="{a["open"]}">Open {a["name"]} <span class="arr">→</span></a>{extra_buttons(a)}<span class="plat">{a["platform"]}</span>{hint}'
+        return f'<a class="btn" href="{a["open"]}">Open {a["name"]} <span class="arr">→</span></a>{extra_buttons(a)}{guide_button(a)}<span class="plat">{a["platform"]}</span>{hint}'
     return (f'<a class="btn" aria-disabled="true" role="link">Download · coming soon</a>'
-            f'<a class="btn ghost" href="mailto:{EMAIL}?subject={a["name"]}">Tell me when it’s out</a><span class="plat">{a["platform"]}</span>')
+            f'<a class="btn ghost" href="mailto:{EMAIL}?subject={a["name"]}">Tell me when it’s out</a>{guide_button(a)}<span class="plat">{a["platform"]}</span>')
 
 def sections(a):
     feats = ''.join(f'<div data-reveal style="--i:{i}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(a['feats']))
@@ -496,6 +583,7 @@ def site_map():
     cols = [('Made by Paradox', [('Home', '/'), ('Products', '/products/'), ('Services', '/services/'), ('About', '/about/'), ('Contact', '/contact/')]),
             ('Products', [(a['name'], f'/{a["k"]}/') for a in APPS + LEARN] + [('Open JustStaple', '/staple/app/')]),
             ('Services', [(a['name'], f'/{a["k"]}/') for a in SERVICES]),
+            *([('User guides', [(f'{a["name"]} guide', f'/{a["k"]}/guide/') for a in ALLM if guide_src(a)])] if any(guide_src(a) for a in ALLM) else []),
             ('The small print', [(t, u) for t, u in FOOTER_LINKS if u not in ('/about/', '/contact/', '/site-map/')])]
     inner = '</div><div class="smap">' + ''.join(f'<div><h2>{h}</h2><ul>{li(it)}</ul></div>' for h, it in cols) + '</div><div>'
     return doc('/site-map/', 'Site map', 'Site map', inner, 'Every page on madebyparadox.com.')
@@ -529,6 +617,8 @@ PAGES = {'index.html': home(), '404.html': notfound(), 'about/index.html': about
          'site-map/index.html': site_map()}
 for g in GROUPS: PAGES[f'{g}/index.html'] = group(g)
 for a in ALLM: PAGES[f'{a["k"]}/index.html'] = app(a)
+for a in ALLM:
+    if guide_src(a): PAGES[f'{a["k"]}/guide/index.html'] = guide(a)
 for rel, s in PAGES.items(): write(rel, s)
 write('assets/site.css', SITE_CSS)
 write('assets/site.js', SITE_JS)

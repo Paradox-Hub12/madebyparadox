@@ -449,3 +449,16 @@
   dlg.querySelector('.ck-clear').addEventListener('click', () => { try { sessionStorage.clear(); } catch (_) {} dlg.classList.add('cleared'); });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });   // click outside closes
 })();
+
+/* User guides: highlight the section you're reading in the contents list. */
+(() => {
+  const links = [...document.querySelectorAll('.toc a')]; if (!links.length) return;
+  const heads = links.map(a => document.getElementById(a.hash.slice(1))).filter(Boolean);
+  if (matchMedia('(max-width:860px)').matches) { const d = document.querySelector('.toc details'); if (d) d.open = false; }
+  const io = new IntersectionObserver(() => {
+    let cur = heads[0];
+    heads.forEach(h => { if (h.getBoundingClientRect().top < innerHeight * .3) cur = h; });
+    links.forEach(a => a.classList.toggle('on', a.hash === '#' + cur.id));
+  }, { rootMargin: '0px 0px -60% 0px', threshold: [0, 1] });
+  heads.forEach(h => io.observe(h));
+})();

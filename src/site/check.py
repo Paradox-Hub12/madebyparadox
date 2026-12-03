@@ -99,6 +99,18 @@ for p in [home, ROOT / '404.html'] + [ROOT / a['k'] / 'index.html' for a in ALL]
 for p in (ROOT / 'v').rglob('*.html') if (ROOT / 'v').exists() else []:
     if 'noindex' not in parsed[p].meta.get('robots', ''): err(f'{p.relative_to(ROOT)}: motion-lab page must have <meta name="robots" content="noindex">')
 
+# user guides: src/guides/<key>.md -> /<key>/guide/, linked from the product page
+gdir = ROOT / 'src/guides'
+if gdir.exists():
+    keys = {a['k'] for a in ALL}
+    for f in sorted(gdir.glob('*.md')):
+        if f.name == 'README.md' or f.name.startswith('_'): continue
+        k = f.stem
+        if k not in keys: err(f'src/guides/{f.name}: no product or service has the key "{k}" (use one of: {", ".join(sorted(keys))})'); continue
+        if not (ROOT / k / 'guide' / 'index.html').exists(): err(f'/{k}/guide/ is missing: run python3 src/site/build.py')
+        pg = ROOT / k / 'index.html'
+        if pg.exists() and f'href="/{k}/guide/"' not in pg.read_text(): err(f'/{k}/ has no "User guide" button: run python3 src/site/build.py')
+
 # style sources must be well-formed: a stray line or unclosed comment silently drops the rules after it
 import re as _re
 for f in sorted((ROOT / 'src/site/style').glob('*.css')):
