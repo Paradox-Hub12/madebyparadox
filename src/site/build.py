@@ -25,8 +25,7 @@ APPS = [
        platform='Free · works offline', open='/staple/app/', privacy='/staple/app/privacy.html',
        # extra buttons after "Open": (label, link, download file name or '')
        more=[('Install the app', '/staple/app/?install', ''),
-             ('Download (2.4 MB)', '/staple/download/JustStaple.html', 'JustStaple.html'),
-             ('User guide', '/staple/guide/', '')],
+             ('Download (2.4 MB)', '/staple/download/JustStaple.html', 'JustStaple.html')],   # User guide button comes from src/guides/staple.md
        hint='<b>Install</b> keeps it on your computer with its own icon (Chrome or Edge), and it updates itself. <b>Download</b> is one file you can open in any browser or pass on, no internet needed. Your files never leave your computer. New to it? The <a href="/staple/guide/">user guide</a> walks through everything, with pictures (also as a <a href="/staple/guide/JustStaple-User-Guide.pdf" download>PDF</a>).'),
   dict(k='grade', name='JustGrade', col='#0F9A4B', colD='#0F9A4B', tile='#0F9A4B',
        line='Grades, sorted.',
@@ -395,6 +394,15 @@ def guide_md(text):
         if m:
             flush(); cap = f'<figcaption>{_inline(m.group(3))}</figcaption>' if m.group(3) else ''
             out.append(f'<figure><img src="{m.group(2)}" alt="{e(m.group(1))}" loading="lazy">{cap}</figure>'); i += 1; continue
+        if st.startswith('|'):                                                    # | a | b | table, first row = headings
+            flush(); rows = []
+            while i < len(lines) and lines[i].strip().startswith('|'):
+                cells = [c.strip() for c in lines[i].strip().strip('|').split('|')]
+                if not all(re.fullmatch(r':?-{2,}:?', c) for c in cells): rows.append(cells)
+                i += 1
+            head = ''.join(f'<th>{_inline(c)}</th>' for c in rows[0])
+            body_rows = ''.join('<tr>' + ''.join(f'<td>{_inline(c)}</td>' for c in r) + '</tr>' for r in rows[1:])
+            out.append(f'<div class="tablewrap"><table><thead><tr>{head}</tr></thead><tbody>{body_rows}</tbody></table></div>'); continue
         if st.startswith('>'):
             flush(); q = []
             while i < len(lines) and lines[i].strip().startswith('>'): q.append(lines[i].strip()[1:].strip()); i += 1

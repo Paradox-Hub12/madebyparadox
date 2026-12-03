@@ -37,6 +37,10 @@ Plain paragraphs. **bold**, *italic*, `a button label`, [a link](https://…), k
 
 > **Tip:** A line starting with > becomes a highlighted tip.
 
+| Keys | What happens |
+|---|---|
+| [[Ctrl]] + [[S]] | Save |       ← a table: first row is the headings
+
 ### A smaller heading inside a section
 ```
 
