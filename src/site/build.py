@@ -743,10 +743,24 @@ SHOTBOX = ('<dialog class="shotbox" aria-label="Screenshots"><button class="sb-c
 GUIDE_DIR = [ROOT]
 def img_dims(f):
     """width/height attributes for a picture in the repo, so the browser keeps its space before it loads."""
-    try:
-        from PIL import Image
-        with Image.open(f) as im: return f' width="{im.width}" height="{im.height}"'
-    except Exception: return ''
+    import struct
+    try: b = Path(f).read_bytes()[:65536]
+    except OSError: return ''
+    w = h = None
+    if b[:8] == b'\x89PNG\r\n\x1a\n': w, h = struct.unpack('>II', b[16:24])
+    elif b[:4] == b'RIFF' and b[8:12] == b'WEBP':
+        c = b[12:16]
+        if c == b'VP8X': w, h = 1 + int.from_bytes(b[24:27], 'little'), 1 + int.from_bytes(b[27:30], 'little')
+        elif c == b'VP8 ': w, h = struct.unpack('<HH', b[26:30]); w, h = w & 0x3fff, h & 0x3fff
+        elif c == b'VP8L': v = int.from_bytes(b[21:25], 'little'); w, h = (v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1
+    elif b[:2] == b'\xff\xd8':
+        i = 2
+        while i < len(b) - 9:
+            if b[i] != 0xFF: break
+            m, ln = b[i + 1], struct.unpack('>H', b[i + 2:i + 4])[0]
+            if m in (0xC0, 0xC1, 0xC2): h, w = struct.unpack('>HH', b[i + 5:i + 9]); break
+            i += 2 + ln
+    return f' width="{w}" height="{h}"' if w and h else ''
 
 def thing_ld(a):
     """What the page is about: an app (SoftwareApplication) or a service (Service). No ratings: we have none to show."""
