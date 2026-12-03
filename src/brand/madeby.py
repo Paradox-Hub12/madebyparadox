@@ -65,7 +65,8 @@ def page_colours():
     """(key, light colour, dark colour) for every product and service, read from the site generator."""
     src = (ROOT / 'src/site/build.py').read_text()
     ns = {'__file__': str(ROOT / 'src/site/build.py')}
-    exec(src[:src.index("CSS = r'''")], ns)
+    end = min(i for i in (src.find("CSS = r'''"), src.find('\nimport sys, hashlib')) if i > 0)
+    exec(src[:end], ns)
     return [(a['k'], a['col'], a['colD']) for a in ns['APPS'] + ns['SERVICES'] + ns.get('LEARN', [])]
 
 if __name__ == '__main__':

@@ -105,6 +105,17 @@ SERVICES = [
               ('Reports', 'Findings written up in plain language.'),
               ('Regular updates', 'Monthly or weekly reports, kept up to date.')],
        platform='Service · data and analysis'),
+  dict(k='seen', name='JustSeen', col='#E2563F', colD='#E2563F',
+       line='Get seen.',
+       short='Logos, colours and a full brand, so people notice you.',
+       about='A brand is how people find you and remember you. We make yours from scratch or tidy up the one you have: the logo, the colours, the fonts, and a simple guide so everything you put out looks like you.',
+       feats=[('Logo', 'A main logo plus the smaller versions you need: icon, stacked, one colour.'),
+              ('Colours', 'A palette that works on screens and in print, light and dark.'),
+              ('Fonts', 'Type that suits you, and the rules for using it.'),
+              ('Brand guide', 'One document that shows how to use it all.'),
+              ('Ready-made files', 'Social profile images, QR codes, letterheads and more.'),
+              ('Refresh', 'Already have a brand? We sharpen it without starting over.')],
+       platform='Service · branding'),
 ]
 STEPS = [('Tell us', 'What you need, who it is for, and when.'),
          ('Plan', 'We send back a short plan of what we\u2019ll make.'),
@@ -162,7 +173,7 @@ for a in APPS: a['svc'], a['learn'] = False, False
 for a in SERVICES: a['svc'], a['learn'] = True, False
 for a in LEARN: a['svc'], a['learn'] = False, True
 KIND = {'staple': 'PDF tool', 'grade': 'OMR sheet grading', 'flix': 'Movie & TV library', 'know': 'Online classes',
-        'forge': 'Websites', 'craft': 'Apps & software', 'draft': 'Documents & design', 'figure': 'Data & analysis'}
+        'forge': 'Websites', 'craft': 'Apps & software', 'draft': 'Documents & design', 'figure': 'Data & analysis', 'seen': 'Branding'}
 for a in APPS + SERVICES + LEARN:
     a['kind'] = ('Service' if a['svc'] else 'Product') + ' · ' + KIND.get(a['k'], a['name'][4:])
 ALLM = APPS + LEARN + SERVICES                     # JustKnow sits under Products for now

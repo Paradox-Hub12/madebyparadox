@@ -40,6 +40,7 @@ SERVICES = {
     'craft':  ('Craft',  '#9B5CF6'),
     'draft':  ('Draft',  '#0A968F'),
     'figure': ('Figure', '#E0368F'),
+    'seen':   ('Seen',   '#E2563F'),
     # Learning
     'know':   ('Know',   '#5E8F0C'),
 }
