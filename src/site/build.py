@@ -10,6 +10,7 @@ OUT = os.environ.get('SITE_OUT', str(ROOT))        # where pages are written (th
 IMG_SRC = str(ROOT / 'assets/img') + '/'           # base logo SVGs are always read from the repo
 DOMAIN = 'madebyparadox.com'
 EMAIL = 'hello@madebyparadox.com'
+WHATSAPP = 'https://wa.me/message/EUSMYCICRRTSM1'   # WhatsApp Business chat link (QR: assets/img/whatsapp-qr.svg)
 
 APPS = [
   dict(k='staple', name='JustStaple', col='#F23B3B', colD='#F23B3B', tile='#F23B3B',
@@ -311,7 +312,7 @@ sys.path.insert(0, str(ROOT / 'src/brand'))
 from boxy import boxword          # needs shapely: pip install shapely
 e = html.escape
 STYLE = ROOT / 'src/site/style'
-UPDATED = '2 December 2026'       # shown on the Privacy, Terms and Disclaimer pages
+UPDATED = '3 December 2026'       # shown on the Privacy, Terms and Disclaimer pages
 
 for a in APPS: a['svc'], a['learn'] = False, False
 for a in SERVICES: a['svc'], a['learn'] = True, False
@@ -429,7 +430,7 @@ def page(title, desc, body, path, key=None, bodycls='', accent=None):
 <button type="button" class="menub" aria-expanded="false" aria-controls="mob"><span>Menu</span><i></i></button>
 </header>
 {mega('products')}{mega('services')}
-<div class="mob" id="mob" role="dialog" aria-label="Menu" aria-modal="true">{mob}<a class="mcontact" href="/contact/">Contact · {EMAIL}</a></div>
+<div class="mob" id="mob" role="dialog" aria-label="Menu" aria-modal="true">{mob}<a class="mcontact" href="/contact/">Contact · {EMAIL}</a><a class="mcontact" href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp us</a></div>
 <main id="main">
 {body}
 </main>
@@ -437,7 +438,7 @@ def page(title, desc, body, path, key=None, bodycls='', accent=None):
 <div class="sign">{inline_logo('made-by-paradox-inline-reverse.svg', 'mbi')}</div>
 <nav class="flinks" aria-label="About this site">{links}<button type="button" class="cookieb" aria-haspopup="dialog">Cookie settings</button></nav>
 </div>
-<div class="frow2"><small>Apps, services and learning. Made by Paradox. Say hello: <a href="mailto:{EMAIL}">{EMAIL}</a> · © 2026 Made by Paradox</small></div>
+<div class="frow2"><small>Apps, services and learning. Made by Paradox. Say hello: <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a> · © 2026 Made by Paradox</small></div>
 </footer>
 <dialog class="cookie" aria-labelledby="ck-h"><h2 id="ck-h">No cookies here<span class="dot">.</span></h2>
 <p>This site doesn’t use cookies, analytics, ads or trackers, so there’s nothing to switch on or off.</p>
@@ -634,7 +635,7 @@ def guide_button(a):
 def actions(a):
     if a['svc']:
         return (f'<a class="btn" href="mailto:{EMAIL}?subject={a["name"]}%20project">Start a project <span class="arr">→</span></a>'
-                f'<a class="btn ghost" href="/services/">Other services</a><span class="plat">{a["platform"]}</span>')
+                f'<a class="btn ghost" href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp us</a><a class="btn ghost" href="/services/">Other services</a><span class="plat">{a["platform"]}</span>')
     if a['learn']:
         return f'<a class="btn" href="{a["site"][1]}"{new_tab(a["site"][1])}>{a["site"][0]} <span class="arr">→</span></a>{extra_buttons(a)}{guide_button(a)}<span class="plat">{a["platform"]}</span>'
     if a.get('open') or a.get('dl'):
@@ -750,15 +751,16 @@ def about():
         'About Made by Paradox: small apps, made-to-order work and online classes, made for the love of it.')
 
 def contact():
-    body = f'''<p class="lead">The quickest way to reach us is email. We read everything.</p>
+    body = f'''<p class="lead">Email us or send a WhatsApp message, whichever suits you. We read everything.</p>
 </div>
 <div class="ctcards">
-<a class="ctcard" href="mailto:{EMAIL}"><p class="over">Email</p><h2>{EMAIL}</h2><p>Questions, feedback on an app, or just hello.</p><span class="go">Write to us →</span></a>
+<a class="ctcard" href="mailto:{EMAIL}"><p class="over">Email</p><h2>{EMAIL.replace("@", "@<wbr>")}</h2><p>Questions, feedback on an app, or just hello.</p><span class="go">Write to us →</span></a>
+<a class="ctcard wa" href="{WHATSAPP}" target="_blank" rel="noopener"><p class="over">WhatsApp</p><h2>Chat with us</h2><p>Quick questions, or send a photo or file of what you need. On a computer? Scan the code with your phone.</p><img class="qr" src="/assets/img/whatsapp-qr.svg" alt="QR code that opens a WhatsApp chat with Made by Paradox" width="132" height="132"><span class="go">Open WhatsApp →</span></a>
 <a class="ctcard" href="mailto:{EMAIL}?subject=New%20project"><p class="over">Start a project</p><h2>Tell us what you need</h2><p>A website, an app or tool, a document or deck, or help with your numbers.</p><span class="go">Start a project →</span></a>
 </div>
 <div class="prose">
 <h2>What helps in a project email</h2>
-<ul><li>What you need, in a sentence or two.</li><li>When you need it by.</li><li>Anything you already have: examples you like, files, a domain name.</li></ul>
+<ul><li>What you need, in a sentence or two. (The same goes for a WhatsApp message.)</li><li>When you need it by.</li><li>Anything you already have: examples you like, files, a domain name.</li></ul>
 <p>Then we send back a short plan. You pay what you feel when it’s done, or nothing if you don’t like it. <a href="/services/">How services work</a>.</p>'''
     return doc('/contact/', 'Contact', 'Contact', body, f'Contact Made by Paradox: {EMAIL}.')
 
@@ -770,6 +772,8 @@ def privacy():
 <h2>What this website collects</h2>
 <p>Nothing that identifies you. There are no sign-ups, forms, cookies, analytics or advertising on this site, and no fonts or scripts are loaded from other companies.</p>
 <p>While a tab is open, the site keeps two small notes in your browser’s session storage: the last card you opened and your scroll position, so Back returns you to the same place. They never leave your device, and your browser deletes them when you close the tab. You can also clear them under <strong>Cookie settings</strong> at the bottom of any page.</p>
+<h2>When you message us on WhatsApp</h2>
+<p>The WhatsApp links and QR code on this site open a chat with our WhatsApp Business account. Nothing is sent until you send a message. If you do, we receive your phone number, your WhatsApp name and whatever you send, and use them only to reply and, for a project, to do the work you asked for. WhatsApp is run by Meta, so its own terms and <a href="https://www.whatsapp.com/legal/privacy-policy">privacy policy</a> apply to the chat. Ask us any time to delete the conversation on our side and we will.</p>
 <h2>Hosting</h2>
 <p>The website is hosted by GitHub Pages. Like most web hosts, GitHub may record technical information such as your IP address when your browser asks for a page, to keep the service running and secure. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
 <h2>When you email us</h2>
