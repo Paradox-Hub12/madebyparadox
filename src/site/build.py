@@ -34,6 +34,15 @@ APPS = [
               ('board.png', 'Every page as a card: drag, turn, delete or split.'),
               ('form.png', 'Fill in a form and sign it.'),
               ('redact.png', 'Black out private details before you share.')],
+       seo=('JustStaple: Free PDF Tool to Combine, Reorder, Split and Sign PDFs',
+            'Combine PDFs, put pages in order, split, shrink, fill in forms and sign, right in your browser. Free, works offline, and your files are never uploaded.'),
+       facts=[('Price', 'Free. Pay what you feel, or nothing.'), ('Runs in', 'Your web browser. Install it from Chrome or Edge, or download one 2.4 MB file.'),
+              ('Works offline', 'Yes, once installed or downloaded.'), ('Uploads', 'None. Files never leave your computer.'),
+              ('Account', 'None needed.'), ('Does', 'Combine, reorder, rotate, delete, split, shrink, fill in, sign, highlight, black out.')],
+       faq=[('Is JustStaple free?', 'Yes. There’s no price: pay what you feel, or nothing at all.'),
+            ('Are my PDFs uploaded anywhere?', 'No. JustStaple opens, edits and saves everything inside your browser on your own computer. Nothing is uploaded.'),
+            ('Does it work without internet?', 'Yes. Install it, or download the single 2.4 MB file, and it works offline.'),
+            ('Can I fill in and sign a PDF form?', 'Yes. Type into fillable forms, add a signature picture, highlight text, or black out private details before you share.')],
        platform='Free · works offline', open='/staple/app/', privacy='/staple/app/privacy.html',
        # extra buttons after "Open": (label, link, download file name or '')
        more=[('Install the app', '/staple/app/?install', ''),
@@ -59,12 +68,22 @@ APPS = [
               ('results-cards.webp', 'The class at a glance, ready to export.'),
               ('students-table.webp', 'Every student, with anything to check flagged.'),
               ('view-window.webp', 'Open any sheet to see exactly what was read.')],
+       seo=('JustGrade: OMR Answer Sheet Grader for Windows (ALCPT, Book Quiz)',
+            'Grade a stack of scanned OMR bubble sheets in minutes. Reads DLI Form 6748a (ALCPT and Book Quiz), flags doubtful marks, exports scores to Excel. Free for Windows.'),
+       facts=[('Price', 'Free. Pay what you feel, or nothing.'), ('Runs on', 'Windows.'), ('Version', '1.2.1'),
+              ('Download', 'A 0.7 MB zip (needs Python, installed once) or a 116 MB portable .exe (no Python needed).'),
+              ('Reads', 'DLI Form 6748a OMR sheets: ALCPT (100 questions) and Book Quiz (50 questions). Other sheets on request.'),
+              ('Exports', 'Excel and CSV, plus a printable colour PDF.'), ('Privacy', 'Sheets, rosters and scores never leave your PC.')],
+       faq=[('Which answer sheets does JustGrade read?', 'DLI Form 6748a OMR sheets, for ALCPT (100 questions) and Book Quiz (50 questions). Using a different sheet? Send us a blank one and we’ll build JustGrade to read it.'),
+            ('What happens when a mark is faint or doubled?', 'JustGrade doesn’t guess. It flags the answer so you can open the sheet, see what was read, and decide.'),
+            ('Do I need to install Python?', 'Only for the zip version, once; the user guide walks you through it. The portable JustGrade.exe runs without Python.'),
+            ('Can I get the scores into Excel?', 'Yes. Export to Excel or CSV, or print a colour PDF report.')],
        platform='Windows · free',
        # main button for a downloadable app: (label, link). Big files live in GitHub Releases, not the site.
        dl=('Download JustGrade', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justgrade-v1.2.1/JustGRADE.zip'),
        more=[('Portable version', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justgrade-v1.2.1/JustGrade.exe', ''),
              ('How to install', '/grade/guide/#install-on-windows', '')],
-       hint='Version 1.2.1 for Windows. <b>Download</b> is a 0.7 MB zip that needs Python, installed once: <b>How to install</b> walks you through it. The <b>portable version</b> is one file you can run from anywhere (116 MB). If Windows warns you, click More info → Run anyway. Answer sheets, rosters and scores never leave your PC. Need it for your own OMR sheet? <a href="mailto:hello@madebyparadox.com?subject=Custom%20OMR%20sheet%20for%20JustGrade">Ask us</a> and we’ll build it.'),
+       hint='Version 1.2.1 for Windows. <b>Download</b> is a 0.7 MB zip that needs Python, installed once: <b>How to install</b> walks you through it. The <b>portable version</b> is one file you can run from anywhere, with no Python needed (116 MB). If Windows warns you, click More info → Run anyway. Answer sheets, rosters and scores never leave your PC. Need it for your own OMR sheet? <a href="mailto:hello@madebyparadox.com?subject=Custom%20OMR%20sheet%20for%20JustGrade">Ask us</a> and we’ll build it.'),
   dict(k='flix', name='JustFlix', col='#B07D00', colD='#FFC21A', tile='#FFC21A',
        line='Your films and shows, one shelf.',
        short='A home for the films and series on your PC.',
@@ -85,6 +104,16 @@ APPS = [
               ('series.webp', 'Ratings, new episodes out, and any episode you’re missing.'),
               ('subtitles.webp', 'Subtitles from the file, from your PC, or found online.'),
               ('movies.webp', 'Filter by language and genre, or sort.')],
+       seo=('JustFlix: Movie and TV Library App for the Videos on Your PC',
+            'Turn the films and series on your Windows PC into a library with posters, ratings, episodes, subtitles and a built-in player. Free, with no account.'),
+       facts=[('Price', 'Free. Pay what you feel, or nothing.'), ('Runs on', 'Windows 10 and 11.'), ('Version', '1.2.4'),
+              ('Download', 'A 141 MB installer, a 137 MB portable .exe, or a 0.3 MB browser version.'),
+              ('Plays', 'Just about any video file, or opens it in another player.'),
+              ('Subtitles', 'From inside the file, from your PC, or found online.'), ('Privacy', 'Your videos never leave your PC. No account, no tracking.')],
+       faq=[('Is JustFlix free?', 'Yes. Pay what you feel, or nothing.'),
+            ('Where do the posters and ratings come from?', 'JustFlix looks titles up by name on free public catalogues: Cinemeta for posters and details, and Wikidata for Rotten Tomatoes scores and languages. What it downloads is saved on your PC.'),
+            ('Are my videos uploaded?', 'No. Your videos never leave your PC, and there’s no account or tracking.'),
+            ('Can it find subtitles?', 'Yes. It lists subtitles inside the file and next to it, lets you add a .srt or .vtt file, and can search OpenSubtitles for you.')],
        platform='Windows · free',
        dl=('Download JustFlix', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.4/JustFlix-Setup.exe'),
        more=[('Portable version', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.4/JustFlix.exe', ''),
@@ -94,6 +123,7 @@ APPS = [
 
 SERVICES = [
   dict(k='forge', name='JustForge', col='#2F7BF5', colD='#2F7BF5',
+       seo=('JustForge: Website Design, Build and Hosting', 'We design, build and host your website on your own domain: business sites, portfolios, menus and bookings. See three sites we’ve made. Pay what you feel.'),
        line='Your website, forged.',
        short='Websites designed, built and hosted for you.',
        about='Tell us what you need online. We design it, build it, put it on your own domain, and keep it running.',
@@ -139,6 +169,7 @@ SERVICES = [
                    shots=[])],
        platform='Service · websites'),
   dict(k='craft', name='JustCraft', col='#9B5CF6', colD='#9B5CF6',
+       seo=('JustCraft: Custom Apps and Office Automation for Your Daily Work', 'Apps built around your day-to-day work that automate repetitive office tasks: marking, merging files, re-typing data, building the same report. Pay what you feel.'),
        line='The app you need, made to fit.',
        short='Custom apps and tools for the job you do.',
        about='We make apps built for your own day-to-day work. Tell us the task that eats your time, the copying, checking, sorting and re-typing you do every week, and we make a tool that does it for you, on the web, your desktop or your phone.',
@@ -182,6 +213,7 @@ SERVICES = [
                           ('/flix/guide/img/subtitles.webp', 'Subtitles found for you.')])],
        platform='Service · apps and software'),
   dict(k='draft', name='JustDraft', col='#0A968F', colD='#0A968F',
+       seo=('JustDraft: Reports, Presentations, Manuals and SOPs Written for You', 'Send your notes and the deadline; get back a clear report, deck, manual, SOP or fillable form, ready to send or print. Pay what you feel.'),
        line='Documents that do the job.',
        short='Reports, decks, manuals and forms, done properly.',
        about='Send us the notes, the numbers and the deadline. You get back a document that is clear, consistent and ready to send.',
@@ -198,6 +230,7 @@ SERVICES = [
              'Your forms are paper-only or hard to fill in.'],
        platform='Service · documents and design'),
   dict(k='figure', name='JustFigure', col='#E0368F', colD='#E0368F',
+       seo=('JustFigure: Power BI Dashboards, Excel Models and Data Analysis', 'We clean messy spreadsheets, build Excel models and Power BI dashboards, set up refreshes, and explain what your numbers say in plain words. Pay what you feel.'),
        line='Your numbers, figured out.',
        short='Spreadsheets, Power BI dashboards and analysis from your data.',
        about='Send us the spreadsheet nobody wants to open. We clean it, work out what it says, and give it back as answers you can use: in Excel, or as a Power BI dashboard your whole team can open.',
@@ -217,6 +250,7 @@ SERVICES = [
              'You think the numbers are telling you something but can’t see what.'],
        platform='Service · data and analysis'),
   dict(k='seen', name='JustSeen', col='#E2563F', colD='#E2563F',
+       seo=('JustSeen: Logo Design and Brand Identity with a Brand Guide', 'A logo, colours, fonts and a simple brand guide, plus ready-made files for social media and print. New brands or a refresh. Pay what you feel.'),
        line='Get seen.',
        short='Logos, colours and a full brand, so people notice you.',
        about='A brand is how people find you and remember you. We make yours from scratch or tidy up the one you have: the logo, the colours, the fonts, and a simple guide so everything you put out looks like you.',
@@ -241,6 +275,7 @@ STEPS = [('Tell us', 'What you need, who it is for, and when.'),
 # Learning: the learning company, Made by Paradox. Its sites live on their own domains (site=).
 LEARN = [   # shown under Products on the home page for now (Justine, 2 Dec)
   dict(k='know', name='JustKnow', col='#5E8F0C', colD='#5E8F0C', tile='#5E8F0C',
+       seo=('JustKnow: Free Online Classes, Moodle LMS Set-up and Learning Games', 'Free online classes for CBSE and the digital SAT on My Rough Page, Moodle learning platforms set up or built for schools, and learning games for every age.'),
        line='Whatever you need to know.',
        short='Online classes, learning platforms and learning games.',
        about='JustKnow is the learning side of Made by Paradox: free online classes on My Rough Page, learning platforms set up or built for schools, colleges and training centres, and games that turn practice into play.',
@@ -326,6 +361,14 @@ GROUPS = {
     'products': dict(title='Products', h='Apps and classes you can use.', p='One job each. Open them in your browser, download them, or join a class. Pay what you feel.', items=APPS + LEARN),
     'services': dict(title='Services', h='Made for you.', p='Tell us what you need and we make it. Pay what you feel, or nothing if you don’t like it.', items=SERVICES),
 }
+SEO_HOME = ('Made by Paradox: Free Small Apps, Websites and Custom Software',
+            'Free apps that each do one job (a PDF tool, an OMR grader, a film library), plus websites, custom apps, documents, Power BI dashboards and branding made for you. Pay what you feel.')
+SEO_GROUP = {'products': ('Products: Free Apps for PDFs, OMR Grading, Films and Learning', 'JustStaple (PDF tool), JustGrade (OMR answer sheet grader), JustFlix (film and TV library) and JustKnow (free online classes). Free; pay what you feel.'),
+             'services': ('Services: Websites, Custom Apps, Documents, Power BI and Branding', 'Websites, custom apps and office automation, documents and SOPs, Excel and Power BI dashboards, and branding, made for you. Pay what you feel.')}
+SERVICE_FAQ = [('How much does it cost?', 'There’s no price list: you pay what you feel when it’s done, or nothing if you don’t like it. The only exception is anything bought in your name, like a domain or paid hosting, which is paid at cost and agreed first.'),
+               ('How do I start?', 'Email hello@madebyparadox.com or send a WhatsApp message with what you need, when you need it by, and anything you already have. We reply with a short plan.'),
+               ('Do you work with people outside my country?', 'Yes. Everything is done online, by email, WhatsApp and shared files.'),
+               ('Can you change it later?', 'Yes. Changes and fixes after hand-over are part of the service, whenever you need them.')]
 JUSTON = {'flix': '#7A5600'}   # JUST on a coloured curtain: paper, except on yellow
 LEAD = 'Small apps that each do one job properly, made-to-order websites, apps, documents and analysis, and online classes. All made with passion. Simple on the surface, obsessive underneath.'
 WHY_H = 'Made for the love of it.'
@@ -396,7 +439,24 @@ SITE_CSS, SITE_JS = bundle(['base.css', 'site.css']), bundle(['motion.js', 'site
 VER = hashlib.sha1((SITE_CSS + SITE_JS).encode()).hexdigest()[:8]   # browsers fetch changed files at once
 
 # ---------- the shell every page shares ----------
-def page(title, desc, body, path, key=None, bodycls='', accent=None):
+import json, datetime
+SITE = 'Made by Paradox'
+ORG_ID = f'https://{DOMAIN}/#org'
+BODY_HASH = {}            # path -> hash of the page content (for sitemap <lastmod>)
+def og_slug(path):
+    p = path.strip('/').replace('/', '-').replace('.html', '')
+    return 'home' if p in ('', '404') else p
+def jsonld(*items):
+    items = [i for i in items if i]
+    if not items: return ''
+    data = items[0] if len(items) == 1 else {'@context': 'https://schema.org', '@graph': [{k: v for k, v in i.items() if k != '@context'} for i in items]}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n'
+def crumbs(*pairs):
+    """BreadcrumbList: ('Home', '/'), ('Products', '/products/'), ..."""
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList',
+            'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': f'https://{DOMAIN}{u}'} for i, (n, u) in enumerate(pairs)]}
+
+def page(title, desc, body, path, key=None, bodycls='', accent=None, ld=()):
     sfx = f'-{key}' if key else ''
     style = f' style="--c:{accent};--accent:{accent};--g1:{accent};--g2:{accent}"' if accent else ''
     names = ''.join(f'<span data-k="{x["k"]}" data-c="{x["colD"]}" data-j="{JUSTON.get(x["k"], "#F6F3EC")}">{name_svg(x["k"], "nm", "currentColor")}</span>' for x in ALLM)
@@ -404,6 +464,7 @@ def page(title, desc, body, path, key=None, bodycls='', accent=None):
     dd = lambda g: (f'<div class="dd" data-dd="{g}"><a class="ddl" href="/{g}/">{GROUPS[g]["title"]}</a>'
                     f'<button type="button" class="ddb" aria-expanded="false" aria-controls="mega-{g}" aria-label="Show {g}">{CHEV}</button></div>')
     links = ''.join(f'<a href="{u}">{t}</a>' for t, u in FOOTER_LINKS)
+    BODY_HASH[path] = hashlib.sha1((title + desc + body).encode()).hexdigest()[:12]
     return f'''<!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -411,12 +472,24 @@ def page(title, desc, body, path, key=None, bodycls='', accent=None):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<meta name="robots" content="{'noindex' if path == '/404.html' else 'index,follow,max-image-preview:large,max-snippet:-1'}">
 <link rel="canonical" href="https://{DOMAIN}{path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{SITE}">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="https://{DOMAIN}{path}">
+<meta property="og:image" content="https://{DOMAIN}/assets/og/{og_slug(path)}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(title)}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E0D11">
 <link rel="icon" href="/assets/img/paradox-mark{sfx}.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+{jsonld(*ld)}
 <link rel="preload" href="/assets/fonts/ChakraPetch-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={VER}">
 <script src="/assets/site.js?v={VER}" defer></script>
@@ -484,7 +557,14 @@ def home():
 </div>
 </section>
 <section class="sec why" id="why"><div class="wrap"><p class="over">Why</p><h2>{WHY_H}</h2><p class="scrub">{why}</p></div></section>'''
-    return page('Made by Paradox · Just what you need.', 'Small apps that each do one job, websites, apps, documents and analysis made for you, and online classes. Made by Paradox.', body, '/', bodycls='is-home')
+    org = {'@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, 'name': SITE, 'url': f'https://{DOMAIN}/',
+           'logo': {'@type': 'ImageObject', 'url': f'https://{DOMAIN}/assets/img/made-by-paradox-logo.png', 'width': 512, 'height': 512},
+           'email': EMAIL, 'description': LEAD,
+           'contactPoint': [{'@type': 'ContactPoint', 'contactType': 'customer support', 'email': EMAIL, 'url': WHATSAPP, 'availableLanguage': ['English']}],
+           'makesOffer': [{'@type': 'Offer', 'itemOffered': {'@id': f'https://{DOMAIN}/{a["k"]}/#{"service" if a in SERVICES else "app"}'}} for a in APPS + SERVICES]}
+    site = {'@context': 'https://schema.org', '@type': 'WebSite', '@id': f'https://{DOMAIN}/#website', 'name': SITE,
+            'alternateName': ['madebyparadox.com', 'MADE BY PARADOX'], 'url': f'https://{DOMAIN}/', 'publisher': {'@id': ORG_ID}, 'inLanguage': 'en'}
+    return page(SEO_HOME[0], SEO_HOME[1], body, '/', bodycls='is-home', ld=(org, site))
 
 # ---------- Products / Services pages ----------
 PRICE_PRODUCT = ('<section class="sec price"><div class="wrap"><p class="over">Price</p><h2 data-reveal>Pay what you feel.</h2><p class="lead" style="margin-top:14px">Made for the love of it, not for the money. Use it, and if it helps, pay what it’s worth to you.</p>'
@@ -512,7 +592,7 @@ def work_strip():
 def group(g):
     G = GROUPS[g]; other = 'services' if g == 'products' else 'products'; O = GROUPS[other]
     cards = ''.join(card(a, i) for i, a in enumerate(G['items']))
-    extra = work_strip() + steps_sec() + PRICE_SERVICE if g == 'services' else PRICE_PRODUCT
+    extra = work_strip() + steps_sec() + PRICE_SERVICE + faq_sec(SERVICE_FAQ, 'Questions about services') if g == 'services' else PRICE_PRODUCT
     body = f'''<section class="ghero wrap">
 <a class="backlink" href="/#deck" data-mback><span>←</span> Home</a>
 <p class="over">{G["title"]} · {len(G["items"])}</p>
@@ -523,7 +603,10 @@ def group(g):
 <section class="wrap"><div class="cards dealt r{len(G['items'])}" style="--n:{len(G['items'])}">{cards}</div></section>
 {extra}
 <section class="sec"><div class="wrap"><a class="cross" href="/{other}/"><span class="over">Also made by Paradox</span><span class="ct">{O["title"]}<span class="dot">.</span></span><span class="cs">{O["h"]} <span class="arr">→</span></span></a></div></section>'''
-    return page(f'{G["title"]} · Made by Paradox', G['p'], body, f'/{g}/', bodycls=f'is-group is-{g}')
+    lst = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': G['title'],
+           'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'https://{DOMAIN}/{a["k"]}/', 'name': a['name']} for i, a in enumerate(G['items'])]}
+    return page(SEO_GROUP[g][0], SEO_GROUP[g][1], body, f'/{g}/', bodycls=f'is-group is-{g}',
+                ld=(crumbs(('Home', '/'), (G['title'], f'/{g}/')), lst))
 
 # ---------- one page per app / service ----------
 
@@ -574,7 +657,7 @@ def guide_md(text):
         m = re.match(r'!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$', st)
         if m:
             flush(); cap = f'<figcaption>{_inline(m.group(3))}</figcaption>' if m.group(3) else ''
-            out.append(f'<figure><img src="{m.group(2)}" alt="{e(m.group(1))}" loading="lazy">{cap}</figure>'); i += 1; continue
+            out.append(f'<figure><img src="{m.group(2)}" alt="{e(m.group(1))}"{img_dims(GUIDE_DIR[0] / m.group(2))} loading="lazy" decoding="async">{cap}</figure>'); i += 1; continue
         if st.startswith('|'):                                                    # | a | b | table, first row = headings
             flush(); rows = []
             while i < len(lines) and lines[i].strip().startswith('|'):
@@ -601,6 +684,7 @@ def guide_md(text):
     return meta, '\n'.join(out), toc
 
 def guide(a):
+    GUIDE_DIR[0] = ROOT / a['k'] / 'guide'
     meta, body_html, toc = guide_md(guide_src(a).read_text())
     nav = ''.join(f'<li><a href="#{h}">{t}</a></li>' for h, t in toc)
     up = f'<p class="updated">Last updated {e(meta["updated"])}</p>' if meta.get('updated') else ''
@@ -618,7 +702,12 @@ def guide(a):
 <article class="prose gbody">{body_html}</article>
 </div>
 </section>'''
-    return page(f"{a['name']} user guide · Made by Paradox", meta.get('intro', f"How to use {a['name']}."), body, f"/{a['k']}/guide/", a['k'], 'is-detail is-guide', a['colD'])
+    art = {'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': meta.get('title', 'How to use ' + a['name']),
+           'description': meta.get('intro', ''), 'url': f"https://{DOMAIN}/{a['k']}/guide/", 'inLanguage': 'en',
+           'image': f"https://{DOMAIN}/assets/og/{a['k']}-guide.jpg", 'author': {'@id': ORG_ID}, 'publisher': {'@id': ORG_ID},
+           'about': {'@id': f"https://{DOMAIN}/{a['k']}/#app"}, 'isPartOf': {'@id': f'https://{DOMAIN}/#website'}}
+    return page(f"How to Use {a['name']}: User Guide (Web and PDF)", meta.get('intro', f"How to use {a['name']}."), body, f"/{a['k']}/guide/", a['k'], 'is-detail is-guide', a['colD'],
+                ld=(crumbs(('Home', '/'), ('Products', '/products/'), (a['name'], f"/{a['k']}/"), ('User guide', f"/{a['k']}/guide/")), art))
 
 def main_button(a):
     """Open the web app, or (for apps you download, via `dl`) download it."""
@@ -650,6 +739,56 @@ SHOTBOX = ('<dialog class="shotbox" aria-label="Screenshots"><button class="sb-c
            '<button class="sb-nav sb-prev" type="button" aria-label="Previous screenshot"><span aria-hidden="true">←</span></button>'
            '<button class="sb-nav sb-next" type="button" aria-label="Next screenshot"><span aria-hidden="true">→</span></button></div>'
            '<p><span class="sb-cap"></span><span class="sb-count"></span></p></dialog>')
+
+GUIDE_DIR = [ROOT]
+def img_dims(f):
+    """width/height attributes for a picture in the repo, so the browser keeps its space before it loads."""
+    try:
+        from PIL import Image
+        with Image.open(f) as im: return f' width="{im.width}" height="{im.height}"'
+    except Exception: return ''
+
+def thing_ld(a):
+    """What the page is about: an app (SoftwareApplication) or a service (Service). No ratings: we have none to show."""
+    url = f"https://{DOMAIN}/{a['k']}/"
+    if a['svc']:
+        return {'@context': 'https://schema.org', '@type': 'Service', '@id': url + '#service', 'name': a['name'], 'url': url,
+                'serviceType': KIND.get(a['k'], ''), 'description': a.get('plain') or a['about'], 'provider': {'@id': ORG_ID},
+                'areaServed': 'Worldwide', 'image': f"https://{DOMAIN}/assets/og/{a['k']}.jpg"}
+    if a['learn']:
+        return {'@context': 'https://schema.org', '@type': 'EducationalOrganization', '@id': url + '#app', 'name': a['name'], 'url': url,
+                'description': a['about'], 'parentOrganization': {'@id': ORG_ID}, 'sameAs': [a['site'][1]]}
+    web = bool(a.get('open'))
+    t = {'@context': 'https://schema.org', '@type': 'WebApplication' if web else 'SoftwareApplication', '@id': url + '#app',
+         'name': a['name'], 'url': url, 'description': a.get('plain') or a['about'],
+         'applicationCategory': {'staple': 'BusinessApplication', 'grade': 'EducationalApplication', 'flix': 'MultimediaApplication'}.get(a['k'], 'UtilitiesApplication'),
+         'operatingSystem': 'Any (web browser)' if web else 'Windows',
+         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'description': 'Free. Pay what you feel.'},
+         'publisher': {'@id': ORG_ID}, 'image': f"https://{DOMAIN}/assets/og/{a['k']}.jpg",
+         'screenshot': [f"https://{DOMAIN}/{a['k']}/guide/img/{f}" for f, _ in a.get('shots', [])]}
+    if a.get('dl'): t['downloadUrl'] = a['dl'][1]
+    if a.get('facts'):
+        v = dict(a['facts']).get('Version')
+        if v: t['softwareVersion'] = v
+    t['featureList'] = [f'{x}: {re.sub(r"<[^>]+>", "", y)}' for x, y in a['feats']]
+    return t
+
+def faq_ld(qs):
+    if not qs: return None
+    strip = lambda x: re.sub(r'<[^>]+>', '', x)
+    return {'@context': 'https://schema.org', '@type': 'FAQPage',
+            'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip(ans)}} for q, ans in qs]}
+
+def facts_sec(a):
+    """'At a glance': plain facts (price, platform, version, size, privacy) that people and search engines can quote."""
+    if not a.get('facts'): return ''
+    rows = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in a['facts'])
+    return f'<section class="sec factsec"><div class="wrap"><p class="over">At a glance</p><dl class="facts" data-reveal>{rows}</dl></div></section>'
+
+def faq_sec(qs, over='Questions'):
+    if not qs: return ''
+    items = ''.join(f'<details class="qa"><summary><span>{q}</span><i aria-hidden="true"></i></summary><p>{ans}</p></details>' for q, ans in qs)
+    return f'<section class="sec faqsec"><div class="wrap"><p class="over">{over}</p><div class="qas" data-reveal>{items}</div></div></section>'
 
 def plain_sec(a):
     """'In plain English' (what it is, and when it's handy) plus screenshots taken from the user guide."""
@@ -721,8 +860,12 @@ def app(a):
 {plain_sec(a)}
 {sections(a)}
 {parts_sec(a)}
+{facts_sec(a)}{faq_sec(a.get('faq') or (SERVICE_FAQ if a['svc'] else []), 'Questions')}
 {all_cards(a)}'''
-    return page(f"{a['name']} · {a['line']}", f"{a['name']}: {a['short']} Made by Paradox.", body, f"/{a['k']}/", a['k'], 'is-detail', a['colD'])
+    g = 'services' if a['svc'] else 'products'
+    title, desc = a.get('seo', (f"{a['name']} · {a['line']}", f"{a['name']}: {a['short']} Made by Paradox."))
+    return page(title, desc, body, f"/{a['k']}/", a['k'], 'is-detail', a['colD'],
+                ld=(crumbs(('Home', '/'), (GROUPS[g]['title'], f'/{g}/'), (a['name'], f"/{a['k']}/")), thing_ld(a), faq_ld(a.get('faq') or (SERVICE_FAQ if a['svc'] else None))))
 
 # ---------- plain pages (footer links) ----------
 def doc(path, over, title, inner, desc, updated=False):
@@ -733,7 +876,7 @@ def doc(path, over, title, inner, desc, updated=False):
 <h1 class="words">{words(title)}<span class="dot">.</span></h1>{up}
 <div class="prose">{inner}</div>
 </section>'''
-    return page(f'{title} · Made by Paradox', desc, body, path, bodycls='is-page')
+    return page(f'{title} · Made by Paradox', desc, body, path, bodycls='is-page', ld=(crumbs(('Home', '/'), (title, path)),))
 
 def about():
     prods = ', '.join(a['name'] for a in APPS + LEARN); svcs = ', '.join(a['name'] for a in SERVICES)
@@ -762,7 +905,7 @@ def contact():
 <h2>What helps in a project email</h2>
 <ul><li>What you need, in a sentence or two. (The same goes for a WhatsApp message.)</li><li>When you need it by.</li><li>Anything you already have: examples you like, files, a domain name.</li></ul>
 <p>Then we send back a short plan. You pay what you feel when it’s done, or nothing if you don’t like it. <a href="/services/">How services work</a>.</p>'''
-    return doc('/contact/', 'Contact', 'Contact', body, f'Contact Made by Paradox: {EMAIL}.')
+    return doc('/contact/', 'Contact', 'Contact', body, f'Contact Made by Paradox by email at {EMAIL} or on WhatsApp: questions about our apps, or a website, app, document or dashboard you need made.')
 
 def privacy():
     return doc('/privacy/', 'Legal', 'Privacy Policy', f'''
@@ -824,7 +967,7 @@ def disclaimer():
 <p>The site uses the Chakra Petch, Inter and JetBrains Mono typefaces under the SIL Open Font License. Our apps credit the open-source libraries they use on their own credits pages, for example <a href="/staple/app/credits.html">JustStaple’s credits</a>.</p>
 <h2>Spotted something?</h2>
 <p>If you think something here is wrong, or uses your work without credit, write to <a href="mailto:{EMAIL}">{EMAIL}</a> and we’ll look at it quickly.</p>''',
-        'Disclaimer and copyright for madebyparadox.com.', updated=True)
+        'Disclaimer and copyright for madebyparadox.com: who owns the apps, logos and text, how the apps are provided, and how to report a problem.', updated=True)
 
 def site_map():
     li = lambda items: ''.join(f'<li><a href="{u}"{new_tab(u)}>{t}</a></li>' for t, u in items)
@@ -836,7 +979,7 @@ def site_map():
                if any(guide_src(a) or (ROOT / a['k'] / 'guide' / 'index.html').exists() for a in ALLM) else []),
             ('The small print', [(t, u) for t, u in FOOTER_LINKS if u not in ('/about/', '/contact/', '/site-map/')])]
     inner = '</div><div class="smap">' + ''.join(f'<div><h2>{h}</h2><ul>{li(it)}</ul></div>' for h, it in cols) + '</div><div>'
-    return doc('/site-map/', 'Site map', 'Site map', inner, 'Every page on madebyparadox.com.')
+    return doc('/site-map/', 'Site map', 'Site map', inner, 'Every page on madebyparadox.com: products, services, user guides with PDFs, and the about, contact and legal pages.')
 
 def notfound():
     body = '''<section class="doc wrap"><p class="over">404</p><h1 class="words">Nothing here<span class="dot">.</span></h1>
@@ -872,9 +1015,17 @@ for a in ALLM:
 for rel, s in PAGES.items(): write(rel, s)
 write('assets/site.css', SITE_CSS)
 write('assets/site.js', SITE_JS)
-urls = [r[:-len('index.html')] for r in PAGES if r.endswith('index.html')]
+urls = sorted('/' + r[:-len('index.html')] for r in PAGES if r.endswith('index.html'))
+LASTMOD = ROOT / 'src/site/lastmod.json'          # {path: [content hash, date it last changed]}; only a real build updates it
+lm = json.loads(LASTMOD.read_text()) if LASTMOD.exists() else {}
+if OUT == str(ROOT):
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    for u in urls:
+        if lm.get(u, [None])[0] != BODY_HASH[u]: lm[u] = [BODY_HASH[u], today]
+    lm = {u: lm[u] for u in urls}
+    LASTMOD.write_text(json.dumps(lm, indent=1, sort_keys=True) + '\n')
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-      + ''.join(f'<url><loc>https://{DOMAIN}/{u}</loc></url>\n' for u in sorted(urls)) + '</urlset>\n')
+      + ''.join(f'<url><loc>https://{DOMAIN}{u}</loc>' + (f'<lastmod>{lm[u][1]}</lastmod>' if u in lm else '') + '</url>\n' for u in urls) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n')
 write('CNAME', DOMAIN + '\n')
 write('.nojekyll', '')

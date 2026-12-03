@@ -147,6 +147,33 @@ for f in sorted((ROOT / 'src/site/style').glob('*.css')):
         l = line.strip()
         if l and not _re.search(r'[{};]$|^[}@]|^\.|^[a-z#:*\[]', l) : err(f'{rel}: line {n} looks like stray text: "{l[:60]}"')
 
+# ---------- 2b. search engines and sharing (SEO) ----------
+# Every generated page needs: a unique <title> and description, a canonical URL, a share picture
+# that exists (made by src/site/og_images.py), and structured data (JSON-LD) that parses.
+import json as _json
+seen_t, seen_d = {}, {}
+for f in sorted(ROOT.glob('**/index.html')):
+    rel = f.relative_to(ROOT).as_posix()
+    if set(f.relative_to(ROOT).parts) & SKIP_DIRS or '/app/' in rel or '/download/' in rel: continue
+    t = f.read_text(errors='replace')
+    if 'property="og:image"' not in t: continue      # not one of build.py's pages
+    ti = re.search(r'<title>(.*?)</title>', t, re.S); de = re.search(r'<meta name="description" content="(.*?)"', t)
+    if not ti or not ti.group(1).strip(): err(f'{rel}: no <title>')
+    elif ti.group(1) in seen_t: err(f'{rel}: same <title> as {seen_t[ti.group(1)]}: every page needs its own')
+    else: seen_t[ti.group(1)] = rel
+    if not de or len(de.group(1)) < 50: err(f'{rel}: the meta description is missing or too short (write one or two sentences)')
+    elif de.group(1) in seen_d: err(f'{rel}: same description as {seen_d[de.group(1)]}')
+    else: seen_d[de.group(1)] = rel
+    if 'rel="canonical"' not in t: err(f'{rel}: no canonical link')
+    og = re.search(r'property="og:image" content="https://[^/]+(/assets/og/[\w-]+\.jpg)"', t)
+    if not og or not (ROOT / og.group(1).lstrip('/')).exists():
+        err(f'{rel}: its share picture {og.group(1) if og else "(none)"} is missing: run python3 src/site/og_images.py')
+    for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S):
+        try: _json.loads(m)
+        except ValueError as x: err(f'{rel}: structured data (JSON-LD) is not valid JSON: {x}')
+for f in ['assets/img/made-by-paradox-logo.png', 'assets/img/favicon-48.png', 'assets/img/apple-touch-icon.png']:
+    if not (ROOT / f).exists(): err(f'/{f} is missing: run python3 src/site/og_images.py')
+
 # ---------- 3. generated pages match the generator (no hand edits) ----------
 def regen(script, env_key, rel_out, include):
     with tempfile.TemporaryDirectory() as tmp:

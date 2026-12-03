@@ -1,0 +1,30 @@
+name: Tell search engines about changed pages (IndexNow)
+# After each push to main, waits for GitHub Pages to publish, then sends the pages whose
+# <lastmod> in sitemap.xml is today to IndexNow (Bing, Yandex, Naver, Seznam, Yep share it).
+# The key file is /8cd9e7b38de75644d40b656c1e92197f.txt at the site root. Google doesn't use IndexNow: it reads sitemap.xml.
+on:
+  push:
+    branches: [main]
+    paths: ['sitemap.xml']
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for GitHub Pages to publish
+        run: sleep 120
+      - name: Send today's changed pages
+        run: |
+          python3 - <<'PY'
+          import datetime, json, re, urllib.request
+          key = '8cd9e7b38de75644d40b656c1e92197f'
+          today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          sm = open('sitemap.xml').read()
+          urls = [u for u, d in re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', sm) if d == today]
+          print(len(urls), 'changed today'); print('\n'.join(urls))
+          if urls:
+              body = json.dumps({'host': 'madebyparadox.com', 'key': key, 'keyLocation': f'https://madebyparadox.com/{key}.txt', 'urlList': urls}).encode()
+              req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, headers={'Content-Type': 'application/json; charset=utf-8'})
+              try: print('IndexNow answered', urllib.request.urlopen(req, timeout=30).status)
+              except Exception as e: print('IndexNow:', e)
+          PY

@@ -3,17 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>JustGrade user guide · Made by Paradox</title>
+<title>How to Use JustGrade: User Guide (Web and PDF)</title>
 <meta name="description" content="Install JustGrade on Windows, grade a batch of DLI Form 6748a answer sheets, check anything the scanner wasn&#x27;t sure about, and export clean scores. Everything runs on your own PC.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://madebyparadox.com/grade/guide/">
-<meta property="og:title" content="JustGrade user guide · Made by Paradox">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Made by Paradox">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to Use JustGrade: User Guide (Web and PDF)">
 <meta property="og:description" content="Install JustGrade on Windows, grade a batch of DLI Form 6748a answer sheets, check anything the scanner wasn&#x27;t sure about, and export clean scores. Everything runs on your own PC.">
 <meta property="og:url" content="https://madebyparadox.com/grade/guide/">
+<meta property="og:image" content="https://madebyparadox.com/assets/og/grade-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to Use JustGrade: User Guide (Web and PDF)">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E0D11">
 <link rel="icon" href="/assets/img/paradox-mark-grade.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://madebyparadox.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://madebyparadox.com/products/"},{"@type":"ListItem","position":3,"name":"JustGrade","item":"https://madebyparadox.com/grade/"},{"@type":"ListItem","position":4,"name":"User guide","item":"https://madebyparadox.com/grade/guide/"}]},{"@type":"TechArticle","headline":"How to use JustGrade","description":"Install JustGrade on Windows, grade a batch of DLI Form 6748a answer sheets, check anything the scanner wasn't sure about, and export clean scores. Everything runs on your own PC.","url":"https://madebyparadox.com/grade/guide/","inLanguage":"en","image":"https://madebyparadox.com/assets/og/grade-guide.jpg","author":{"@id":"https://madebyparadox.com/#org"},"publisher":{"@id":"https://madebyparadox.com/#org"},"about":{"@id":"https://madebyparadox.com/grade/#app"},"isPartOf":{"@id":"https://madebyparadox.com/#website"}}]}</script>
+
 <link rel="preload" href="/assets/fonts/ChakraPetch-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=9d07af39">
-<script src="/assets/site.js?v=9d07af39" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=9c28a797">
+<script src="/assets/site.js?v=9c28a797" defer></script>
 </head>
 <body class="vm is-detail is-guide" style="--c:#0F9A4B;--accent:#0F9A4B;--g1:#0F9A4B;--g2:#0F9A4B">
 <div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
@@ -64,42 +77,42 @@
 <ul><li><strong>ALCPT</strong> (default): 100 questions. Listening Q1–66, Reading Q67–100. Final score: the number correct, out of 100.</li><li><strong>Book Quiz</strong>: 50 questions. Listening Q1–25, Reading Q26–50. Final score: correct × 2, out of 100.</li></ul>
 <p>Book Quiz also splits its questions into <strong>Vocabulary</strong>, <strong>Grammar</strong>, <strong>Skill</strong> and <strong>Function</strong>. Type each one's question numbers with ranges, such as <code>1-10,15</code> or <code>11-14,16-20</code>. Leave a box empty to skip it. Category scores then show up everywhere: the summary cards, the Students tab, Question Difficulty and both exports.</p>
 <p>Only questions up to the last Reading question are scored. Anything marked after it is ignored.</p>
-<figure><img src="img/book-quiz.webp" alt="Book Quiz settings" loading="lazy"><figcaption>Book Quiz selected, with the Listening/Reading split and the four category boxes.</figcaption></figure>
+<figure><img src="img/book-quiz.webp" alt="Book Quiz settings" width="1170" height="732" loading="lazy" decoding="async"><figcaption>Book Quiz selected, with the Listening/Reading split and the four category boxes.</figcaption></figure>
 <h2 id="grading-a-batch">Grading a batch</h2>
 <p>Everything happens on one screen.</p>
 <ol class="steps-list"><li><strong>Answer key</strong>: one PDF of a correctly filled-in sheet.</li><li><strong>Blank template</strong> (optional): a blank sheet helps JustGrade find the bubble grid. Without it, the key page is used.</li><li><strong>Student sheets</strong>: one or more PDFs, as many pages as you like. Each file shows with an <strong>×</strong> to take it out; <code>Remove all</code> clears the list.</li><li><strong>Roster</strong> (optional): an .xlsx with a Student ID column and a Name column. See <a href="#roster-format">Roster format</a>.</li><li><strong>Quiz type and section split</strong>: change them only if this test differs from the default.</li><li><strong>Test name</strong> (optional), such as "Class 12". It goes on the Excel title row and into the export file names.</li><li>Click <code>Grade batch</code>.</li></ol>
-<figure><img src="img/upload.webp" alt="The Upload and grade screen" loading="lazy"><figcaption>The Upload &amp; grade screen, with the Last session banner and an × on every file.</figcaption></figure>
+<figure><img src="img/upload.webp" alt="The Upload and grade screen" width="1600" height="919" loading="lazy" decoding="async"><figcaption>The Upload &amp; grade screen, with the Last session banner and an × on every file.</figcaption></figure>
 <p><strong>Double-check methods</strong> (optional) never change a score. They only add a flag when something disagrees:</p>
 <ul><li><strong>Local search for slightly-off marks</strong> (recommended): rechecks each bubble in a small area around where it should be, which catches faint or partial marks. Grading takes about twice as long.</li><li><strong>Alignment cross-check (Q101–120)</strong>: these questions are always blank on this form, so they're a free check that each page lined up. It turns itself off, and says so, if they aren't blank in your batch.</li></ul>
 <p>If you add the same PDF twice, the copy is skipped. Two different files with the same name are both graded; the second shows as, for example, "scan (2).pdf".</p>
-<figure><img src="img/progress.webp" alt="Progress bar" loading="lazy"><figcaption>The progress bar while grading.</figcaption></figure>
+<figure><img src="img/progress.webp" alt="Progress bar" width="1096" height="230" loading="lazy" decoding="async"><figcaption>The progress bar while grading.</figcaption></figure>
 <h2 id="reading-your-results">Reading your results</h2>
 <p><strong>Check the key first.</strong> If a red banner appears above the summary cards, the key has a question with no answer or two answers. That question is left out of every score; if it's a mistake, fix the key sheet and grade again. Then click <code>View answer key reading</code> to see every key answer circled. If the key was misread, every score is wrong.</p>
-<figure><img src="img/key-warning.webp" alt="Key warning" loading="lazy"><figcaption>The key warning, shown only when the key needs attention.</figcaption></figure>
+<figure><img src="img/key-warning.webp" alt="Key warning" width="1600" height="70" loading="lazy" decoding="async"><figcaption>The key warning, shown only when the key needs attention.</figcaption></figure>
 <p>The summary cards show the sheets graded, the class average, each section and category, sheets with blanks or double marks, unmatched IDs, absentees, sheets with scan warnings, and any sheets that couldn't be read.</p>
-<figure><img src="img/results-cards.webp" alt="Summary cards" loading="lazy"><figcaption>Summary cards and the export buttons. Corrections saved, on the right, means your changes are stored.</figcaption></figure>
+<figure><img src="img/results-cards.webp" alt="Summary cards" width="1600" height="420" loading="lazy" decoding="async"><figcaption>Summary cards and the export buttons. Corrections saved, on the right, means your changes are stored.</figcaption></figure>
 <h3 id="scans-that-weren-t-perfect">Scans that weren't perfect</h3>
 <p>JustGrade reads sheets that are a little off. A sheet scanned <strong>upside down</strong> is turned round, a sheet <strong>tilted</strong> up to about 5° is straightened, and a scan that's <strong>too pale</strong> is brightened. It also warns you when a scan looks <strong>dark</strong> or <strong>blurry</strong>, because light marks can be misread there.</p>
 <p>Each of these sheets gets a <strong>check scan</strong> tag. Open it to see what happened. A page is only read when all its alignment marks line up, so a page that still can't be lined up is listed as unreadable rather than read wrong.</p>
 <h2 id="the-students-tab">The Students tab</h2>
 <p>One row per sheet: ID, name from the roster, section and category scores, final score, flags and the double-check result. Click any column header to sort.</p>
 <ul><li><strong>Search</strong> by name or ID as you type.</li><li><strong>Flagged only</strong>: sheets with a blank or double-marked question.</li><li><strong>Unmatched ID only</strong>: IDs that aren't on the roster.</li><li><strong>Double-check disagreements only</strong>: sheets where the second reading found something different.</li><li><strong>Duplicate IDs only</strong>: sheets that share an ID with another sheet.</li></ul>
-<figure><img src="img/students-table.webp" alt="The Students tab" loading="lazy"><figcaption>Tags appear right in the table. Student names and IDs are blurred in every screenshot in this guide.</figcaption></figure>
+<figure><img src="img/students-table.webp" alt="The Students tab" width="1600" height="822" loading="lazy" decoding="async"><figcaption>Tags appear right in the table. Student names and IDs are blurred in every screenshot in this guide.</figcaption></figure>
 <h3 id="what-the-tags-mean">What the tags mean</h3>
 <ul><li><strong>clean</strong>: no blank or double-marked questions. Nothing to do.</li><li><strong>a number</strong>, such as 2: that many questions were blank or had two bubbles. Open <code>View</code> and decide each one.</li><li><strong>check scan</strong>: the sheet was turned, straightened or brightened, or the scan looks dark or blurry. Open <code>View</code> and check the circled answers.</li><li><strong>agrees</strong>: the second reading matched the first.</li><li><strong>1 disagree</strong>: the second reading found a different answer. Open <code>View</code> and decide which is right.</li><li><strong>aligned (±Npx)</strong>: the page lined up correctly.</li><li><strong>duplicate ID</strong>: another sheet has the same ID. Open both and fix the misread one.</li><li><strong>unmatched</strong>: the ID isn't on the roster. Check the ID bubbles and correct it in <code>View</code>.</li><li><strong>check ID</strong>: one ID digit had two bubbles; the sheet was matched to the only student whose ID fits. Confirm it's the right student.</li><li><strong>1 edited</strong>: you changed an answer or the ID. Just a reminder.</li><li><strong>?????</strong>: the ID bubbles couldn't be read. Type the ID in <code>View</code>.</li></ul>
 <h2 id="correcting-a-sheet">Correcting a sheet</h2>
 <p>Click <code>View</code> on any row to see the scanned sheet with every mark circled: green if it matches the key, red if not.</p>
-<figure><img src="img/view-window.webp" alt="The sheet window" loading="lazy"><figcaption>The sheet window for a tilted sheet: the Check this scan note, every mark circled, and a blank question in amber.</figcaption></figure>
+<figure><img src="img/view-window.webp" alt="The sheet window" width="1600" height="2055" loading="lazy" decoding="async"><figcaption>The sheet window for a tilted sheet: the Check this scan note, every mark circled, and a blank question in amber.</figcaption></figure>
 <p><strong>Choose what to review.</strong> Untick <code>Correct</code>, <code>Incorrect</code> or <code>Flags</code> to hide that group. With only Flags ticked, you see just the questions that need a decision.</p>
 <p><strong>Colours.</strong> Correct rows are green, incorrect red, blank amber and multiple purple. Blank and multiple rows are shaded and bold.</p>
-<figure><img src="img/review-colours.webp" alt="The four row colours" loading="lazy"><figcaption>Correct, incorrect, blank and multiple.</figcaption></figure>
+<figure><img src="img/review-colours.webp" alt="The four row colours" width="1600" height="570" loading="lazy" decoding="async"><figcaption>Correct, incorrect, blank and multiple.</figcaption></figure>
 <p><strong>Override an answer.</strong> Pick the letter the student actually marked, or blank, from the dropdown. The sheet's scores, the class averages and Question Difficulty all update at once. <code>reset</code> undoes it.</p>
 <p><strong>Fix a Student ID.</strong> Type the right ID and click <code>Save</code>. The sheet is matched to the roster again. <code>reset</code> brings back the ID that was read.</p>
 <aside class="tip"><p><strong>Corrections save themselves</strong> a moment after each change. If you close JustGrade, click <code>Restore</code> on the Last session banner next time. Grading a new batch asks first, because it replaces the current results.</p></aside>
 <h2 id="other-tabs">Other tabs</h2>
 <p><strong>Absentees</strong> lists everyone on the roster with no matching sheet.</p>
 <p><strong>Question Difficulty</strong> shows each question's % correct and its correct, incorrect, blank and multiple counts. Click <code>% correct</code> to put the hardest first: a question most of the class missed may need reteaching, or the key may be wrong.</p>
-<figure><img src="img/question-difficulty.webp" alt="Question Difficulty" loading="lazy"><figcaption>Question Difficulty, hardest questions first.</figcaption></figure>
+<figure><img src="img/question-difficulty.webp" alt="Question Difficulty" width="1600" height="432" loading="lazy" decoding="async"><figcaption>Question Difficulty, hardest questions first.</figcaption></figure>
 <p><strong>ALCPT Score Manager</strong> is built in as its own tab. Click <code>Send current results to ALCPT tab</code> to load each ID, name and final score.</p>
 <h2 id="review-checklist">Review checklist</h2>
 <p>Run these in order on every batch before you export.</p>

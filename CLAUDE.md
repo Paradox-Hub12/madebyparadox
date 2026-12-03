@@ -31,8 +31,14 @@ This repo **is** the live website (GitHub Pages → https://madebyparadox.com). 
 ## Adding a new product or service
 1. Add an entry to `APPS` or `SERVICES` in `src/site/build.py` (key, name, colours, line, short, about, feats, platform).
 2. Make its logos with `src/brand/` (lockup, reverse lockup, icon) and copy them into `assets/img/`.
-3. Run `python3 src/site/build.py`, then `python3 src/site/check.py`. (Products and services also need a line in `KIND` in build.py, and the MADE BY PARADOX logos from `src/brand/madeby.py`.)
+3. Run `python3 src/site/build.py`, then `python3 src/site/og_images.py` (its share picture), then `python3 src/site/check.py`. (Products and services also need a line in `KIND` in build.py, and the MADE BY PARADOX logos from `src/brand/madeby.py`.)
 4. Commit, pull/rebase, push.
+
+## Search (SEO)
+- `build.py` gives every page its title, description, canonical link, share tags and structured data (JSON-LD). Products and services can set `seo=(title, description)`; apps also `facts` (the "At a glance" list) and `faq`. Keep them true: never add ratings or reviews we don't have.
+- Share pictures: `python3 src/site/og_images.py` makes `/assets/og/<page>.jpg` (and the PNG logo and icons). Run it after adding a page or changing a headline, tagline or colour. The check fails if a page's picture is missing, or two pages share a title or description.
+- `sitemap.xml` has `<lastmod>` dates from `src/site/lastmod.json`, which `build.py` updates when a page's content changes. Commit it with the pages.
+- After each push that changes the sitemap, the IndexNow workflow tells Bing and other IndexNow engines about pages changed that day. The key file is the 32-character `.txt` at the root: don't delete it.
 
 ## Layout
 ```
