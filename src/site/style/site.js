@@ -463,13 +463,34 @@
   heads.forEach(h => io.observe(h));
 })();
 
-/* Product pages: tap a screenshot to see it larger. */
+/* Product pages: tap a screenshot to see it larger; arrows, arrow keys or a swipe step through them all. */
 (() => {
   const box = document.querySelector('dialog.shotbox'); if (!box) return;
-  const img = box.querySelector('img'), cap = box.querySelector('p');
-  document.querySelectorAll('.shot').forEach(b => b.addEventListener('click', () => {
-    const s = b.querySelector('img'); img.src = s.src; img.alt = s.alt; cap.textContent = s.alt; box.showModal();
-  }));
+  const img = box.querySelector('img'), cap = box.querySelector('.sb-cap'), count = box.querySelector('.sb-count');
+  const shots = [...document.querySelectorAll('.shot img')]; let cur = 0, opener = null;
+  box.classList.toggle('single', shots.length < 2);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = (i, dir = 0) => {
+    cur = (i + shots.length) % shots.length;
+    const s = shots[cur], put = () => { img.src = s.currentSrc || s.src; img.alt = s.alt; cap.textContent = s.alt; count.textContent = `${cur + 1} / ${shots.length}`; };
+    if (!dir || calm || !box.open) return put();
+    img.style.setProperty('--dir', -dir); img.classList.add('swap');
+    setTimeout(() => { put(); img.style.setProperty('--dir', dir); requestAnimationFrame(() => img.classList.remove('swap')); }, 150);
+  };
+  shots.forEach((s, i) => s.closest('.shot').addEventListener('click', e => { opener = e.currentTarget; show(i); box.showModal(); }));
+  box.querySelector('.sb-prev').addEventListener('click', () => show(cur - 1, -1));
+  box.querySelector('.sb-next').addEventListener('click', () => show(cur + 1, 1));
   box.querySelector('.sb-close').addEventListener('click', () => box.close());
   box.addEventListener('click', e => { if (e.target === box) box.close(); });
+  box.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1, 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1, -1); }
+  });
+  let x0 = null, y0 = 0;   // swipe on touch screens
+  box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  }, { passive: true });
+  box.addEventListener('close', () => { if (opener) opener.focus({ preventScroll: true }); });
 })();

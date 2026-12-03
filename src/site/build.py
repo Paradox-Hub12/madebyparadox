@@ -546,6 +546,13 @@ def actions(a):
     return (f'<a class="btn" aria-disabled="true" role="link">Download · coming soon</a>'
             f'<a class="btn ghost" href="mailto:{EMAIL}?subject={a["name"]}">Tell me when it’s out</a>{guide_button(a)}<span class="plat">{a["platform"]}</span>')
 
+# the screenshot viewer: one per page; site.js steps through every screenshot on the page
+SHOTBOX = ('<dialog class="shotbox" aria-label="Screenshots"><button class="sb-close" type="button" aria-label="Close">×</button>'
+           '<div class="sb-stage"><img alt="">'
+           '<button class="sb-nav sb-prev" type="button" aria-label="Previous screenshot"><span aria-hidden="true">←</span></button>'
+           '<button class="sb-nav sb-next" type="button" aria-label="Next screenshot"><span aria-hidden="true">→</span></button></div>'
+           '<p><span class="sb-cap"></span><span class="sb-count"></span></p></dialog>')
+
 def plain_sec(a):
     """'In plain English' (what it is, and when it's handy) plus screenshots taken from the user guide."""
     out = ''
@@ -558,7 +565,7 @@ def plain_sec(a):
                        f'<img src="/{a["k"]}/guide/img/{f}" alt="{c}" loading="lazy" decoding="async"></button><figcaption>{c}</figcaption></figure>'
                        for i, (f, c) in enumerate(a['shots']))
         out += (f'<section class="sec shotsec"><div class="wrap"><p class="over">See it</p><div class="shots" style="--sbg:{a.get('shotbg', '#FFFFFF')}">{figs}</div>'
-                f'<dialog class="shotbox"><button class="sb-close" type="button" aria-label="Close">×</button><img alt=""><p></p></dialog></div></section>')
+                + SHOTBOX + '</div></section>')
     return out
 
 def parts_sec(a):
@@ -574,7 +581,7 @@ def parts_sec(a):
                  f'<p class="plain">{pt["p"]}</p><ul class="pts">{lis}</ul><div class="acts">{btns}</div></div>'
                  f'<div class="pshots n{len(pt["shots"])}">{figs}</div></article>')
     return (f'<section class="sec partsec"><div class="wrap"><p class="over">What we make</p>{rows}'
-            f'<dialog class="shotbox"><button class="sb-close" type="button" aria-label="Close">×</button><img alt=""><p></p></dialog></div></section>')
+            + SHOTBOX + '</div></section>')
 
 def sections(a):
     feats = ''.join(f'<div data-reveal style="--i:{i}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(a['feats']))

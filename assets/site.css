@@ -537,10 +537,21 @@ body.vm{background:var(--paper)}
 .shotbox::backdrop{background:rgba(8,7,10,.75);backdrop-filter:blur(4px)}
 .shotbox[open]{animation:fadeup 320ms var(--ease-out)}
 .shotbox img{display:block;max-width:100%;max-height:calc(100vh - 110px);width:auto;height:auto;margin:0 auto;border-radius:10px}
-.shotbox p{color:var(--muted);font-size:14px;margin:10px 4px 2px}
+.shotbox p{display:flex;gap:16px;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:14px;margin:10px 4px 2px}
+.sb-count{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;white-space:nowrap}
+.sb-stage{position:relative;clear:both}
+.sb-stage img{transition:opacity 180ms var(--ease-out),transform 260ms var(--ease-out)}
+.sb-stage img.swap{opacity:0;transform:translateX(calc(var(--dir,1) * 18px))}
+.sb-nav{position:absolute;top:50%;translate:0 -50%;width:46px;height:46px;border-radius:50%;border:0;background:rgba(14,13,17,.78);color:#F6F3EC;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 10px 24px -10px #000;backdrop-filter:blur(6px);transition:background var(--t-quick) var(--ease-out),transform var(--t-quick) var(--ease-out)}
+.sb-prev{left:10px}.sb-next{right:10px}
+.sb-nav:hover{background:var(--c,var(--accent));color:#111}
+.sb-prev:hover{transform:translateX(-3px)}.sb-next:hover{transform:translateX(3px)}
+.sb-nav:focus-visible{outline:2.5px solid var(--c,var(--accent));outline-offset:3px}
+.shotbox.single .sb-nav,.shotbox.single .sb-count{display:none}
+@media (max-width:600px){.sb-nav{width:40px;height:40px;font-size:18px}.sb-prev{left:6px}.sb-next{right:6px}}
 .sb-close{position:sticky;top:0;float:right;margin:-4px -4px 6px 8px;width:38px;height:38px;border-radius:50%;border:0;background:var(--raised);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;z-index:1}
 @media (max-width:760px){.plaingrid{grid-template-columns:1fr}.plain{font-size:17px}.shots{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.shot{transition:none}.shot:hover{transform:none}.shotbox[open]{animation:none}}
+@media (prefers-reduced-motion:reduce){.shot{transition:none}.shot:hover{transform:none}.shotbox[open]{animation:none}.sb-stage img,.sb-nav{transition:none}}
 @media print{.shotbox{display:none!important}}
 
 /* JustKnow: one row per part (My Rough Page, LMS, games), text beside screenshots. */
