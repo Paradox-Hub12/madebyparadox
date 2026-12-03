@@ -1,9 +1,10 @@
 """Made by Paradox WhatsApp QR code -> assets/img/whatsapp-qr.svg
-Boxy square modules in ink on paper, orange eyes, and the Twist X on a dark tile in the middle.
+Boxy square modules in ink on paper, WhatsApp-green eyes, and the Twist X on a dark tile in the middle.
 Run: python3 src/brand/whatsapp_qr.py   (needs: pip install qrcode)"""
 import qrcode, pathlib
 LINK = 'https://wa.me/message/EUSMYCICRRTSM1'
 INK, PAPER, ORANGE, CREAM = '#16141A', '#F6F3EC', '#FF5B1F', '#F6F3EC'
+GREEN = '#128C7E'   # WhatsApp's darker green: dark enough on paper for every scanner
 q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_H, border=0)
 q.add_data(LINK); q.make(fit=True)
 m = q.get_matrix(); n = len(m); B = 3                       # quiet zone in modules
@@ -17,7 +18,7 @@ eye = ''
 for er, ec in eyes:
     x, y = ec + B, er + B
     eye += (f'<path d="M{x},{y}h7v7h-7zM{x+1},{y+1}v5h5v-5z" fill="{INK}" fill-rule="evenodd"/>'
-            f'<rect x="{x+2}" y="{y+2}" width="3" height="3" fill="{ORANGE}"/>')
+            f'<rect x="{x+2}" y="{y+2}" width="3" height="3" fill="{GREEN}"/>')
 t = hole - 1; tx = c0 + B - t / 2                          # logo tile
 k = t * 0.72 / 100; ox = tx + (t - 100 * k) / 2
 x_mark = (f'<g transform="translate({ox:.3f} {ox:.3f}) scale({k:.4f})">'
