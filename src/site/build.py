@@ -361,8 +361,8 @@ GROUPS = {
     'products': dict(title='Products', h='Apps and classes you can use.', p='One job each. Open them in your browser, download them, or join a class. Pay what you feel.', items=APPS + LEARN),
     'services': dict(title='Services', h='Made for you.', p='Tell us what you need and we make it. Pay what you feel, or nothing if you don’t like it.', items=SERVICES),
 }
-SEO_HOME = ('Made by Paradox: Free Small Apps, Websites and Custom Software',
-            'Free apps that each do one job (a PDF tool, an OMR grader, a film library), plus websites, custom apps, documents, Power BI dashboards and branding made for you. Pay what you feel.')
+SEO_HOME = ('Made by Paradox: Just what you need.',
+            'Free small apps, websites and custom software, made for you.')
 SEO_GROUP = {'products': ('Products: Free Apps for PDFs, OMR Grading, Films and Learning', 'JustStaple (PDF tool), JustGrade (OMR answer sheet grader), JustFlix (film and TV library) and JustKnow (free online classes). Free; pay what you feel.'),
              'services': ('Services: Websites, Custom Apps, Documents, Power BI and Branding', 'Websites, custom apps and office automation, documents and SOPs, Excel and Power BI dashboards, and branding, made for you. Pay what you feel.')}
 SERVICE_FAQ = [('How much does it cost?', 'There’s no price list: you pay what you feel when it’s done, or nothing if you don’t like it. The only exception is anything bought in your name, like a domain or paid hosting, which is paid at cost and agreed first.'),
@@ -484,7 +484,9 @@ def page(title, desc, body, path, key=None, bodycls='', accent=None, ld=()):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(title)}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">{f'''
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">''' if path == '/' else ''}
 <meta name="theme-color" content="#0E0D11">
 <link rel="icon" href="/assets/img/paradox-mark{sfx}.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicon-48.png" sizes="48x48" type="image/png">
