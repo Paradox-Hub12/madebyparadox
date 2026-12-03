@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How to use JustStaple: open, organize, edit, fill in forms, save and print PDFs. Free, works offline, files never leave your computer.">
+<title>JustStaple User Guide</title>
+<style>@font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(/assets/fonts/ChakraPetch-SemiBold.woff2) format("woff2")}@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url(/assets/fonts/ChakraPetch-Bold.woff2) format("woff2")}@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(/assets/fonts/Inter-Variable.woff2) format("woff2")}@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url(/assets/fonts/JetBrainsMono-Variable.woff2) format("woff2")}</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%23F23B3B'/%3E%3Cpath d='M14,59 L14,61.9 L14,66.1 L18.2,66.1 L24,66.1 L24,69 L14,69 L14,73.2 L24,73.2 L24.8,73.2 L28.2,69.8 L28.2,69 L28.2,66.1 L28.2,61.9 L24,61.9 L18.2,61.9 L18.2,59 L28.2,59 L28.2,54.8 L18.2,54.8 L17.3,54.8 L14,58.2ZM35.2,54.8 L30.2,54.8 L30.2,59 L35.2,59 L35.2,73.2 L39.4,73.2 L39.4,59 L44.4,59 L44.4,54.8 L39.4,54.8ZM60.7,73.2 L60.7,58.2 L57.3,54.8 L49.8,54.8 L46.5,58.2 L46.5,73.2 L50.7,73.2 L50.7,67.8 L56.5,67.8 L56.5,73.2ZM50.7,59 L56.5,59 L56.5,64 L50.7,64ZM62.8,66.5 L62.8,73.2 L66.9,73.2 L66.9,66.5 L76.9,66.5 L76.9,58.2 L73.6,54.8 L66.9,54.8 L62.8,54.8ZM72.8,59 L72.8,62.3 L66.9,62.3 L66.9,59ZM83.2,73.2 L88.2,73.2 L91.5,69.8 L91.5,69 L83.2,69 L83.2,54.8 L79,54.8 L79,69 L79,73.2ZM93.6,66.1 L93.6,69 L93.6,73.2 L97.8,73.2 L104.4,73.2 L107.8,69.8 L107.8,69 L97.8,69 L97.8,66.1 L105.2,66.1 L105.2,61.9 L97.8,61.9 L97.8,59 L107.8,59 L107.8,58.2 L104.4,54.8 L97.8,54.8 L93.6,54.8 L93.6,59 L93.6,61.9Z' fill='%2316141A'/%3E%3Crect x='109.8' y='69' width='4.2' height='4.2' fill='%2316141A'/%3E%3C/svg%3E">
+<style>
+:root{
+  /* Paradox brand, JustStaple document: paper surface, ink type, JustStaple red as the one accent */
+  --surface:#F6F3EC; --raised:#FFFFFF; --ink:#16141A; --muted:#5F5A66; --line:#E2DDD3;
+  --red:#F23B3B; --red-text:#C81E1E; --red-soft:#FDE3DF;
+  --display:"Chakra Petch","Bahnschrift","Arial Black",system-ui,sans-serif;
+  --body:"Inter","Segoe UI",Arial,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  /* layout: ink hero, then a sticky contents rail beside one reading column */
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--surface);color:var(--ink);font:17px/1.6 var(--body);-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--ink);text-decoration-color:var(--red-text);text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-weight:700;color:var(--ink);text-wrap:balance;line-height:1.15;margin:0;letter-spacing:0}
+p{margin:0}
+
+/* hero */
+.hero{background:var(--ink);color:#F3EFE7;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:var(--red)}
+.hero-in{max-width:1120px;margin:0 auto;padding:48px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.brand{display:block;height:28px;width:auto;color:#F3EFE7}
+.over{display:block;font:600 12px/16px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#A8A2AE;margin-top:26px}
+.hero h1{color:#F3EFE7;font-size:clamp(40px,5.4vw,64px);font-weight:800;margin:8px 0 16px;letter-spacing:-.02em;line-height:1.02}
+.hero h1 span{color:var(--red)}
+.hero p.lead{font-size:19px;color:#D9D3CA;max-width:36ch}
+.facts{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.facts li{border:1.5px solid #3A3640;border-radius:999px;padding:5px 14px;font-size:14px;color:#E6E1D8}
+.hero figure{margin:0;border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5);border:1px solid #3A3640;background:#fff}
+
+/* three steps */
+.steps{max-width:1120px;margin:-34px auto 0;padding:0 24px;position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:var(--raised);border-radius:12px;padding:20px 22px;box-shadow:0 6px 20px rgba(22,20,26,.12);border-top:6px solid var(--c);display:flex;gap:14px;align-items:flex-start}
+.step b.n{flex:none;width:40px;height:40px;border-radius:12px;background:var(--c);color:var(--ink);display:grid;place-items:center;font:800 18px var(--mono)}
+.step h3{font-size:20px;margin-bottom:2px}
+.step p{color:var(--muted);font-size:16px;line-height:1.45}
+
+/* layout */
+.wrap{max-width:1120px;margin:0 auto;padding:44px 24px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
+nav.toc{position:sticky;top:20px}
+nav.toc h2{font:600 12px/16px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:t}
+nav.toc a{display:flex;gap:10px;align-items:baseline;padding:6px 10px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:16px;line-height:1.3}
+nav.toc a::before{counter-increment:t;content:counter(t,decimal-leading-zero);font:600 12px var(--mono);color:var(--red-text);min-width:22px}
+nav.toc a:hover{background:#fff}
+nav.toc a.on{background:var(--ink);color:#F3EFE7}
+nav.toc a.on::before{color:var(--red)}
+
+main{display:flex;flex-direction:column;gap:28px;min-width:0}
+section.card{background:var(--raised);border-radius:20px;padding:32px 36px;box-shadow:0 2px 10px rgba(22,20,26,.06);display:flex;flex-direction:column;gap:16px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:2px}
+.sec-head .num{flex:none;width:46px;height:46px;border-radius:12px;background:var(--red);color:var(--ink);display:grid;place-items:center;font:800 16px var(--mono)}
+.sec-head h2{font-size:30px}
+section.card h3{font-size:21px;margin-top:10px;display:flex;align-items:center;gap:10px}
+section.card h3 .tool{font:700 11.5px/18px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#F3EFE7;border-radius:6px;padding:2px 8px}
+.card p,.card li{max-width:68ch}
+.card ul,.card ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.card ul li::marker{color:var(--red)}
+b,strong{font-weight:700;color:var(--ink)}
+
+/* screenshots with numbered keys */
+figure.shot{margin:6px 0 0;display:flex;flex-direction:column;gap:14px}
+figure.shot .frame{border-radius:12px;overflow:hidden;border:1.5px solid var(--line);box-shadow:0 10px 28px rgba(22,20,26,.14)}
+figure.shot figcaption{font-size:15px;color:var(--muted);font-style:italic}
+ol.key{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 18px}
+ol.key li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.4}
+ol.key li i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:var(--ink);display:grid;place-items:center;font:800 12px var(--mono);font-style:normal;margin-top:1px}
+
+/* tables */
+.tbl{overflow-x:auto;border-radius:12px;border:1.5px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+th{background:var(--ink);color:#F3EFE7;text-align:left;font:600 12px/16px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:12px 14px}
+td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+
+/* notes */
+.note{border-radius:12px;padding:14px 18px 14px 56px;position:relative;font-size:17px}
+.note::before{position:absolute;left:16px;top:13px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 14px var(--mono)}
+.note.warn{background:var(--red-soft);border-left:6px solid var(--red)}
+.note.warn::before{content:"!";background:var(--red);color:var(--ink)}
+.note.tip{background:var(--surface);border-left:6px solid var(--ink)}
+.note.tip::before{content:"i";background:var(--ink);color:#F3EFE7}
+.note b{color:var(--ink)}
+
+kbd{font:600 13px var(--mono);background:var(--raised);border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+
+.swatches{display:flex;gap:6px;flex-wrap:wrap}
+.swatches span{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(0,0,0,.12)}
+
+/* save options as cards */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opt{border:1.5px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;border-top:5px solid var(--c)}
+.opt h4{margin:0;font:800 18px var(--display);letter-spacing:-.02em;color:var(--ink)}
+.opt p{font-size:15.5px;color:var(--ink);line-height:1.45}
+.opt .when{font-size:14px;color:var(--muted);margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+
+ul.can{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+ul.can li{display:flex;gap:10px;align-items:baseline}
+ul.can li::before{content:"";flex:none;width:14px;height:8px;border-left:3px solid var(--red-text);border-bottom:3px solid var(--red-text);transform:rotate(-45deg) translateY(-3px)}
+.cant{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cant div{background:var(--red-soft);border-radius:12px;padding:12px 14px 12px 44px;position:relative;font-size:16px;line-height:1.45}
+.cant div::before{content:"";position:absolute;left:14px;top:15px;width:20px;height:20px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6.5 6.5l7 7M13.5 6.5l-7 7' stroke='%2316141A' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.cant b{display:block;font-family:var(--display);font-weight:700;margin-bottom:2px}
+.cant span{color:var(--ink)}
+.cant em{font-style:normal;font-weight:700;color:var(--ink)}
+.grp{display:flex;flex-direction:column;gap:16px}
+.card p{text-wrap:pretty}
+.cant b,.opt h4,.know b{text-wrap:balance}
+.know{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.know div{background:var(--surface);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.45}
+.know b{display:block;font-family:var(--display);font-weight:700;margin-bottom:3px}
+
+footer{background:var(--ink);color:#F3EFE7;display:flex;justify-content:center;padding:30px 24px}
+footer svg{height:18px;width:auto;display:block}
+
+@media (max-width:900px){
+  .hero-in{grid-template-columns:minmax(0,1fr);padding-bottom:56px}
+  .steps{grid-template-columns:minmax(0,1fr);margin-top:-28px}
+  .wrap{grid-template-columns:minmax(0,1fr);gap:20px}
+  nav.toc{min-width:0}
+  nav.toc{position:static}
+  nav.toc ol{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:6px}
+  nav.toc a{white-space:nowrap;background:#fff}
+  .opts,.know,.cant,ul.can{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  section.card{padding:22px 18px}
+  .sec-head h2{font-size:23px}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  nav.toc,script{display:none}
+  .hero-in{padding:28px 24px 44px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+  .hero h1{font-size:40px}
+  .hero p.lead{font-size:17px}
+  .steps{margin-top:-26px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .step{box-shadow:none;border:1px solid var(--line);border-top-width:6px;border-top-color:var(--c)}
+  .wrap{display:block;padding:20px 0 0}
+  main{gap:0}
+  section.card{box-shadow:none;border:1px solid var(--line);padding:20px 24px;margin-bottom:14px}
+  .opts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .know,.cant,ul.can{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sec-head{break-after:avoid}
+  #print,#keys,#know,.grp{break-inside:avoid}
+  section.card{gap:11px}
+  figure.shot{gap:10px}
+  figure.shot .frame{width:84%;align-self:center}
+  ol.key li,.cant div,.know div,.opt p,td,ul.can li{font-size:13.5px}
+  .card ul,.card ol{gap:3px}
+  .sec-head h2{font-size:24px}
+  .sec-head .num{width:40px;height:40px;font-size:16px}
+  section.card h3{font-size:17px;margin-top:4px}
+  td{padding:7px 12px}
+  .note{font-size:14px;padding:10px 14px 10px 50px}
+  .note::before{top:9px}
+  .pb{break-before:page}
+  section.card.pb{margin-top:0}
+  h3{break-after:avoid}
+  h3 + p, h3 + ul{break-before:avoid}
+  .step p{font-size:14px}
+  figure.shot,.tbl,.note,.cant div,.opt,.know div,ol.key li,ul.can li,tr{break-inside:avoid}
+  h3{break-after:avoid}
+  figure.shot .frame{box-shadow:none}
+  .card p,.card li{max-width:none}
+  footer{padding:14px}
+}
+.dl{margin:14px 0 0;font:600 14px var(--mono,"JetBrains Mono",monospace)}.dl a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px;margin-right:18px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <svg class="brand" viewBox="-2 -4 677.9 96" role="img" aria-label="JustStaple"><path d="M19.5 88.8Q11.2 88.8 6.3 84.3Q1.4 79.8 1.4 72.1H12.3Q12.3 75.4 14.2 77.4Q16.2 79.4 19.5 79.4Q22.9 79.4 24.8 77.5Q26.8 75.6 26.8 72.2V45.3H14.8V35.2H37.6V72.2Q37.6 79.9 32.8 84.3Q27.9 88.8 19.5 88.8ZM66.5 88.7Q58.5 88.7 53.8 84.4Q49.2 80 49.2 72.5V35.2H60V72.4Q60 75.8 61.7 77.5Q63.4 79.3 66.5 79.3Q69.6 79.3 71.3 77.5Q73.1 75.8 73.1 72.4V35.2H83.9V72.5Q83.9 80 79.2 84.3Q74.6 88.7 66.5 88.7ZM111.4 88.7Q105.8 88.7 101.7 86.8Q97.6 85 95.3 81.6Q93.1 78.2 93.1 73.5H103.9Q103.9 76.2 106 77.8Q108.1 79.3 111.6 79.3Q115 79.3 116.9 77.8Q118.8 76.3 118.8 73.6Q118.8 71.3 117.4 69.6Q115.9 68 113.3 67.4L108 66.2Q101.3 64.6 97.5 60.3Q93.8 56 93.8 49.7Q93.8 45.1 95.9 41.7Q98.1 38.2 102 36.4Q105.9 34.5 111.2 34.5Q119.3 34.5 124.1 38.5Q128.8 42.5 128.8 49.3H118Q118 46.8 116.2 45.3Q114.4 43.9 111.1 43.9Q108 43.9 106.3 45.3Q104.7 46.7 104.7 49.3Q104.7 51.6 106 53.2Q107.3 54.9 109.8 55.5L115.4 56.8Q122.5 58.3 126.1 62.5Q129.7 66.7 129.7 73.1Q129.7 77.7 127.4 81.3Q125.1 84.8 121 86.8Q117 88.7 111.4 88.7ZM150.8 88V45.3H137.4V35.2H175V45.3H161.7V88Z" fill="#F23B3B"/><path d="M191.9,20 L191.9,34 L191.9,54 L211.9,54 L239.9,54 L239.9,68 L191.9,68 L191.9,88 L239.9,88 L243.9,88 L259.9,72 L259.9,68 L259.9,54 L259.9,34 L239.9,34 L211.9,34 L211.9,20 L259.9,20 L259.9,0 L211.9,0 L207.9,0 L191.9,16ZM293.9,0 L269.9,0 L269.9,20 L293.9,20 L293.9,88 L313.9,88 L313.9,20 L337.9,20 L337.9,0 L313.9,0ZM415.9,88 L415.9,16 L399.9,0 L363.9,0 L347.9,16 L347.9,88 L367.9,88 L367.9,62 L395.9,62 L395.9,88ZM367.9,20 L395.9,20 L395.9,44 L367.9,44ZM425.9,56 L425.9,88 L445.9,88 L445.9,56 L493.9,56 L493.9,16 L477.9,0 L445.9,0 L425.9,0ZM473.9,20 L473.9,36 L445.9,36 L445.9,20ZM523.9,88 L547.9,88 L563.9,72 L563.9,68 L523.9,68 L523.9,0 L503.9,0 L503.9,68 L503.9,88ZM573.9,54 L573.9,68 L573.9,88 L593.9,88 L625.9,88 L641.9,72 L641.9,68 L593.9,68 L593.9,54 L629.9,54 L629.9,34 L593.9,34 L593.9,20 L641.9,20 L641.9,16 L625.9,0 L593.9,0 L573.9,0 L573.9,20 L573.9,34Z" fill="currentColor"/><rect x="651.9" y="68" width="20" height="20" fill="#F23B3B"/></svg>
+      <span class="over">User guide</span>
+      <h1>Just fix the <span>PDF.</span></h1>
+      <p class="lead">Join PDFs, put pages in order, fill in forms, add a signature, and save. No account. Nothing uploaded.</p>
+      <p class="dl"><a href="/staple/">← JustStaple</a><a href="JustStaple-User-Guide.pdf" download>Download this guide (PDF)</a></p>
+      <ul class="facts">
+        <li>Use it online, install it, or download it</li>
+        <li>Works offline</li>
+        <li>Your files never leave your computer</li>
+      </ul>
+    </div>
+    <figure><img src="img/start.png" alt="The JustStaple start screen" width="1774" height="1084"></figure>
+  </div>
+</header>
+
+<div class="steps" aria-label="The three steps">
+  <div class="step" style="--c:var(--red)"><b class="n">1</b><div><h3>Open</h3><p>Each file opens in its own tab, page by page.</p></div></div>
+  <div class="step" style="--c:var(--red)"><b class="n">2</b><div><h3>Organize and edit</h3><p>Put pages in order, fill in forms, add a signature.</p></div></div>
+  <div class="step" style="--c:var(--red)"><b class="n">3</b><div><h3>Save</h3><p>As one PDF or several, split, extract or shrink.</p></div></div>
+</div>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#about">What JustStaple is</a></li>
+      <li><a href="#start">Getting started</a></li>
+      <li><a href="#open">Reading pages</a></li>
+      <li><a href="#arrange">Organizing pages</a></li>
+      <li><a href="#tools">Adding things</a></li>
+      <li><a href="#forms">Filling in forms</a></li>
+      <li><a href="#save">Saving</a></li>
+      <li><a href="#print">Printing</a></li>
+      <li><a href="#keys">Shortcuts</a></li>
+      <li><a href="#know">Good to know</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section class="card" id="about">
+      <div class="sec-head"><span class="num">01</span><h2>What JustStaple is</h2></div>
+      <p>JustStaple is a free, simple tool for the everyday PDF jobs people do most. It runs in your web browser, works without internet once you have it, and never sends your documents anywhere.</p>
+      <h3>What it does</h3>
+      <ul class="can">
+        <li>Combine several PDFs, and pictures, into one</li>
+        <li>Put pages in any order, rotate, copy or delete them</li>
+        <li>Open several files at once, each in its own tab</li>
+        <li>Split one PDF into several, or extract some pages</li>
+        <li>Add new text, a signature picture, highlights and drawings</li>
+        <li>Fill in forms, including signature boxes</li>
+        <li>Black out private information for good</li>
+        <li>Make files smaller for email</li>
+        <li>Save and print</li>
+      </ul>
+      <div class="grp pb">
+      <h3>What it does not do</h3>
+      <p>JustStaple is deliberately basic. For these jobs you need a full PDF editor, such as Adobe Acrobat.</p>
+      <div class="cant">
+        <div><b>Change words already in the PDF</b><span>You can't retype, re-font or move existing text. <em>Instead:</em> hide it with Cover and type the new words on top.</span></div>
+        <div><b>Edit pictures already in the PDF</b><span>You can't crop, move or swap an existing photo or logo. <em>Instead:</em> cover it and place a new picture.</span></div>
+        <div><b>Convert to or from Word and Excel</b><span>It can't turn a PDF into an editable Word or Excel file, or the other way round.</span></div>
+        <div><b>Read scanned pages as text</b><span>A scan stays a picture: you can't search it or copy words from it.</span></div>
+        <div><b>Run every form script</b><span>Simple totals add up as you type. Special Adobe calculations, such as an average rating, only update when the saved form is opened in Adobe.</span></div>
+        <div><b>Add or keep passwords</b><span>A saved file is never password-protected, even if the original was.</span></div>
+        <div><b>Official digital signatures</b><span>A drawn or picture signature is not a certified digital signature, and saving makes any existing one invalid.</span></div>
+        <div><b>Save your work to finish later</b><span>There is no project file. Save the PDF before you close the tab.</span></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="card pb" id="start">
+      <div class="sec-head"><span class="num">02</span><h2>Getting started</h2></div>
+      <p>Go to <b>madebyparadox.com/staple</b>. There are three ways to use JustStaple, all free. Chrome or Edge work best.</p>
+      <ul>
+        <li><b>Open JustStaple</b> uses it straight away in your browser.</li>
+        <li><b>Install the app</b> keeps it on your computer with its own icon, like any program. Click <b>Install JustStaple</b> on its start screen, or the install icon at the right end of the address bar. It then opens from the Start menu, works without internet, updates itself, and appears under <b>Open with</b> when you right-click a PDF.</li>
+        <li><b>Download</b> saves one file, <b>JustStaple.html</b>. Double-click it to open it in your browser, no internet needed. Handy for a USB stick or a computer where you can't install anything.</li>
+      </ul>
+      <p>To open files, do either of these:</p>
+      <ul>
+        <li>Drag PDFs from a folder and drop them on the window.</li>
+        <li>Click <b>Open</b> at the top, or <b>Choose files</b>, and pick them.</li>
+      </ul>
+      <p>Each file opens in its own <b>tab</b> at the top, ready to read page by page. Click a tab to switch files. Pictures (JPG, PNG) open too: each picture becomes a page.</p>
+      <div class="note tip"><b>Just trying it out?</b> Click <b>Try a sample document</b> on the start screen to practise on a test file.</div>
+      <h3>Closing a file</h3>
+      <p>Click the <b>×</b> on its tab. If you changed it since saving (a red dot shows on the tab), JustStaple asks whether to save first. Closing the browser tab closes every file at once.</p>
+      <h3>Joining files</h3>
+      <p>With two or more files open, click <b>Combine all</b> next to the tabs. A new tab opens with every page of every file, ready to put in order. To add pages to the file you are working on instead, use <b>Add files</b> in Organize.</p>
+      <p>If a PDF has a password, JustStaple asks for it before opening the file.</p>
+    </section>
+
+    <section class="card pb" id="open">
+      <div class="sec-head"><span class="num">03</span><h2>Reading pages</h2></div>
+      <p>An open file shows one page at a time. Scroll, or use the arrows, to move through it.</p>
+      <figure class="shot">
+        <div class="frame"><img src="img/view.png" alt="A file open page by page, with numbered markers on the controls" width="1774" height="1084" loading="lazy"></div>
+        <ol class="key">
+          <li><i>1</i><span><b>Tabs:</b> one per open file. Click to switch, <b>×</b> to close.</span></li>
+          <li><i>2</i><span><b>Organize:</b> see every page at once (next section).</span></li>
+          <li><i>3</i><span><b>Page list:</b> click a page to jump to it. <b>Pages</b> hides or shows it.</span></li>
+          <li><i>4</i><span><b>Up and down arrows.</b></span></li>
+          <li><i>5</i><span><b>Tools:</b> Select, Fill in, Text, Picture, Cover, Redact, Highlight, Draw.</span></li>
+          <li><i>6</i><span><b>Zoom:</b> smaller, percentage, bigger. Or hold <kbd>Ctrl</kbd> and roll the mouse wheel.</span></li>
+          <li><i>7</i><span><b>Fit width and Fit height.</b> JustStaple remembers your choice.</span></li>
+          <li><i>8</i><span><b>Print, Save as and Save</b> are always at the top.</span></li>
+        </ol>
+      </figure>
+      <h3>Two ways to view</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Button</th><th>What you see</th><th>What the arrows do</th></tr></thead>
+        <tbody>
+          <tr><td>Fit height</td><td>One whole page at a time</td><td>Jump to the previous or next page</td></tr>
+          <tr><td>Fit width</td><td>The page fills the window from side to side</td><td>Scroll up and down</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card pb" id="arrange">
+      <div class="sec-head"><span class="num">04</span><h2>Organizing pages</h2></div>
+      <p>Click <b>Organize</b> to see every page of the file at once. <b>The order here is the order in the saved PDF.</b> Click <b>Done</b> to go back to reading.</p>
+      <figure class="shot">
+        <div class="frame"><img src="img/board.png" alt="Organize view with numbered markers on its main parts" width="1774" height="664" loading="lazy"></div>
+        <ol class="key">
+          <li><i>1</i><span><b>Done:</b> back to reading the pages.</span></li>
+          <li><i>2</i><span><b>Add files:</b> add pages from other PDFs or pictures to this file.</span></li>
+          <li><i>3</i><span><b>Page buttons:</b> rotate, edit, delete. They appear when you point at a page.</span></li>
+          <li><i>4</i><span><b>Selected page:</b> red frame and tick.</span></li>
+          <li><i>5</i><span><b>Selection bar:</b> rotate, duplicate, blank page, delete.</span></li>
+          <li><i>6</i><span><b>Extract and Split.</b></span></li>
+          <li><i>7</i><span><b>Combine all:</b> join every open file into a new one.</span></li>
+          <li><i>8</i><span><b>Open:</b> open more files, each in its own tab.</span></li>
+        </ol>
+      </figure>
+      <div class="tbl"><table>
+        <thead><tr><th>To do this</th><th>Do this</th></tr></thead>
+        <tbody>
+          <tr><td>Move a page</td><td>Drag it to its new place</td></tr>
+          <tr><td>Select pages</td><td>Click each page. Click again to unselect</td></tr>
+          <tr><td>Select a row of pages</td><td>Click the first one, hold <kbd>Shift</kbd> and click the last</td></tr>
+          <tr><td>Move several together</td><td>Select them, then drag any one of them</td></tr>
+          <tr><td>Rotate or delete a page</td><td>Point at it and use its buttons</td></tr>
+          <tr><td>Add an empty page</td><td>Click <b>Blank page</b>. It goes after the selection, or at the end</td></tr>
+          <tr><td>Take some pages out as a new PDF</td><td>Select them, then click <b>Extract</b></td></tr>
+          <tr><td>Cut the file into several PDFs</td><td>Click <b>Split</b>, then choose one PDF per page, every few pages, or ranges you type</td></tr>
+          <tr><td>Open a page large</td><td>Double-click it</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note tip"><b>Made a mistake?</b> Click the <b>Undo</b> arrow at the top, as many times as you need. The arrow next to it redoes.</div>
+    </section>
+
+    <section class="card pb" id="tools">
+      <div class="sec-head"><span class="num">05</span><h2>Adding things to a page</h2></div>
+      <p>With a page open, pick a tool at the top. A short tip tells you what to do next, and the tool's options (colour, size and so on) appear beside it.</p>
+      <figure class="shot">
+        <div class="frame"><img src="img/tools.png" alt="The Highlight tool in use, with numbered markers on its options and on items added to the page" width="1774" height="1054" loading="lazy"></div>
+        <ol class="key">
+          <li><i>1</i><span><b>The tool in use</b> is shaded blue.</span></li>
+          <li><i>2</i><span><b>Ready colours.</b></span></li>
+          <li><i>3</i><span><b>Any colour,</b> or type its code.</span></li>
+          <li><i>4</i><span><b>Sliders</b> for thickness and brightness.</span></li>
+          <li><i>5</i><span><b>A highlighted line.</b></span></li>
+          <li><i>6</i><span><b>A signature</b> made with Draw.</span></li>
+          <li><i>7</i><span><b>A date</b> typed with Text.</span></li>
+        </ol>
+      </figure>
+
+      <h3><span class="tool">Text</span> Type on the page</h3>
+      <p>Click <b>Text</b>, click where the words should start, and type. Click somewhere else when you are done. Double-click the words later to change them. You can choose font, size, bold and colour.</p>
+
+      <h3><span class="tool">Picture</span> A signature, stamp or photo</h3>
+      <p>Click <b>Picture</b> and choose an image from your computer. It lands in the middle of the page. Drag it into place, and drag the blue dot at its corner to resize it.</p>
+
+      <h3><span class="tool">Highlight</span> Like a marker pen</h3>
+      <p>Drag along the words. Keep dragging down to cover several lines. On scanned pages, drag a box instead.</p>
+      <ul>
+        <li>Six ready colours <span class="swatches" aria-hidden="true" style="display:inline-flex;vertical-align:middle;margin-left:6px"><span style="background:#ffe14d"></span><span style="background:#9cf27b"></span><span style="background:#7fe3ff"></span><span style="background:#ff9ecb"></span><span style="background:#ffb347"></span><span style="background:#c9a6ff"></span></span>, any colour, or a colour code.</li>
+        <li><b>Thickness:</b> lower it to turn the highlight into an underline.</li>
+        <li><b>Brightness:</b> makes the colour lighter or stronger.</li>
+      </ul>
+
+      <h3 class="pb"><span class="tool">Draw</span> Freehand</h3>
+      <p>Draw with the mouse, or your finger on a touch screen. Pick a colour and use the <b>Thickness</b> slider.</p>
+
+      <h3><span class="tool">Cover</span> Hide and correct</h3>
+      <p>Drag a box over something to hide it, then use <b>Text</b> to write on top. This is how you correct a word or number, because existing PDF text cannot be retyped.</p>
+      <div class="note warn"><b>Cover only hides.</b> The original words are still inside the file. For private information, use Redact.</div>
+
+      <h3><span class="tool">Redact</span> Remove for good</h3>
+      <p>Drag along the words, or drag a box, to black them out. When you save, the blacked-out content is removed from the file permanently.</p>
+      <figure class="shot">
+        <div class="frame"><img src="img/redact.png" alt="An employee number and a phone number blacked out with the Redact tool" width="1774" height="904" loading="lazy"></div>
+      </figure>
+      <div class="note warn"><b>Always check.</b> Open the saved file and look at the blacked-out parts before you send it to anyone.</div>
+
+      <h3>Changing or removing what you added</h3>
+      <p>Click <b>Select</b>, then click the item. Drag it to move it, change its options, or click the red bin (or press <kbd>Delete</kbd>) to remove it.</p>
+    </section>
+
+    <section class="card pb" id="forms">
+      <div class="sec-head"><span class="num">06</span><h2>Filling in forms</h2></div>
+      <p>Some PDFs have boxes to fill in, such as leave or request forms. They open with <b>Fill in</b> already chosen. Boxes that add up, such as a total, work themselves out as you type.</p>
+      <figure class="shot">
+        <div class="frame"><img src="img/form.png" alt="A sample leave form being filled in, with numbered markers on each kind of box" width="1774" height="1354" loading="lazy"></div>
+        <ol class="key">
+          <li><i>1</i><span><b>Fill in:</b> the tool for form boxes, chosen for you when a form opens. Boxes you can fill are tinted red.</span></li>
+          <li><i>2</i><span><b>Text box:</b> click and type.</span></li>
+          <li><i>3</i><span><b>List:</b> pick an answer from the form's own list.</span></li>
+          <li><i>4</i><span><b>Date:</b> type it, or click the calendar. It's written in the form's style, such as 12/25/26.</span></li>
+          <li><i>5</i><span><b>Tick box:</b> click to tick or untick.</span></li>
+          <li><i>6</i><span><b>Signature box:</b> click to choose a picture of your signature. Point at it and click <b>×</b> to remove it.</span></li>
+        </ol>
+      </figure>
+      <h3>Passing it on</h3>
+      <p>Save the form on its own and it stays fillable. The next person, such as a supervisor or manager, opens the same file in JustStaple or Adobe Acrobat Reader and fills in their part.</p>
+      <div class="note tip"><b>Lock the final copy.</b> When the last person has signed, use <b>Save as</b> and tick <b>Lock the form</b>. The boxes become fixed text, so nothing can be changed.</div>
+      <div class="note warn"><b>Keep the form on its own.</b> If you combine it with other files, remove or move its pages, or split it, what's filled in is kept but the boxes become fixed. Fill in and save the form first, then combine.</div>
+    </section>
+
+    <section class="card pb" id="save">
+      <div class="sec-head"><span class="num">07</span><h2>Saving your work</h2></div>
+      <h3>Save</h3>
+      <p>Click <b>Save</b> to store all pages as one PDF, in the order on the board, at full quality. In Chrome or Edge, the first Save asks where to put the file, and later Saves update that same file. In other browsers, each Save puts a new copy in your Downloads folder.</p>
+      <h3>Save as</h3>
+      <p>Click <b>Save as</b> for more choices:</p>
+      <p><b>Extract</b> and <b>Split</b> in Organize open this same window, already set up for the job.</p>
+      <ul>
+        <li><b>Which pages:</b> all, or only the selected ones.</li>
+        <li><b>One PDF or several:</b> split by original file, one per page, every few pages, or ranges you type such as <kbd>1-3, 4-8, 9-</kbd>. Several PDFs come together in one ZIP folder.</li>
+        <li><b>File name:</b> type the name you want.</li>
+      </ul>
+      <figure class="shot">
+        <div class="frame"><img src="img/saveas.png" alt="The Split window, set to page ranges with Shrink pictures chosen" width="1774" height="1084" loading="lazy"></div>
+      </figure>
+      <div class="grp pb">
+      <h3>Making the file smaller</h3>
+      <div class="opts">
+        <div class="opt" style="--c:var(--line)"><h4>Keep full quality</h4><p>Changes nothing you can see.</p><p class="when">When size is not a problem</p></div>
+        <div class="opt" style="--c:#F7A39C"><h4>Shrink pictures</h4><p>Makes photos and scans lighter. Text stays sharp and searchable.</p><p class="when">When the file is too big to email</p></div>
+        <div class="opt" style="--c:var(--red)"><h4>Turn pages into pictures</h4><p>Smallest result, but text can no longer be searched or copied.</p><p class="when">For scanned documents</p></div>
+      </div>
+      <p>For the last two, <b>Strength</b> sets how hard to squeeze: Light keeps the best quality, Strong gives the smallest file.</p>
+      </div>
+    </section>
+
+    <section class="card" id="print">
+      <div class="sec-head"><span class="num">08</span><h2>Printing</h2></div>
+      <p>Click <b>Print</b>. JustStaple prepares all pages and opens your browser's usual print window, where you choose the printer and number of copies.</p>
+      <div class="note tip"><b>No Print button?</b> Some pages that show JustStaple inside another site hide it. Save the PDF and print that instead.</div>
+    </section>
+
+    <section class="card pb" id="keys">
+      <div class="sec-head"><span class="num">09</span><h2>Keyboard shortcuts</h2></div>
+      <p>You never need these, but they save time. On a Mac, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Keys</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Save</td></tr>
+          <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></td><td>Save as</td></tr>
+          <tr><td><kbd>Ctrl</kbd> + <kbd>P</kbd></td><td>Print</td></tr>
+          <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd></td><td>Undo / Redo</td></tr>
+          <tr><td><kbd>Ctrl</kbd> + <kbd>A</kbd></td><td>Select all pages on the board</td></tr>
+          <tr><td><kbd>Delete</kbd></td><td>Delete the selected pages, or the selected item on a page</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Clear the selection, or put the tool back</td></tr>
+          <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Scroll, or jump page by page in Fit height</td></tr>
+          <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous or next page</td></tr>
+          <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>First or last page</td></tr>
+          <tr><td><kbd>Ctrl</kbd> + wheel</td><td>Zoom in or out</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card" id="know">
+      <div class="sec-head"><span class="num">10</span><h2>Good to know</h2></div>
+      <div class="know">
+        <div><b>Existing text can't be retyped</b>Hide the word with Cover and write over it with Text.</div>
+        <div><b>Save before you close</b>Closing or refreshing the tab loses unsaved work.</div>
+        <div><b>Password-protected PDFs</b>Open after you type the password, but are saved as pictures and without a password.</div>
+        <div><b>Fillable forms</b>Stay fillable when saved on their own. Combined with other files, or with pages removed or moved, the boxes become fixed text.</div>
+        <div><b>Redacted pages</b>Are saved as pictures, so they look slightly softer when zoomed. The file has no bookmarks.</div>
+        <div><b>Arabic and other scripts</b>Typed text saves correctly. On a redacted page, existing Arabic shows but can't be searched.</div>
+        <div><b>Signed PDFs</b>Saving through JustStaple makes a digital signature invalid.</div>
+        <div><b>Feels slow?</b>Very large files or many scanned pages take longer. Give it a moment.</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer><svg viewBox="-4 -4 791.2 96" role="img" aria-label="Made by Paradox"><title>Made by Paradox</title><path d="M0.00,52.80 L0.00,60.80 L0.00,88.00 L8.00,88.00 L8.00,60.80 L12.80,60.80 L12.80,88.00 L20.80,88.00 L20.80,60.80 L25.60,60.80 L25.60,88.00 L33.60,88.00 L33.60,60.80 L33.60,59.20 L27.20,52.80 L25.60,52.80 L20.80,52.80 L12.80,52.80 L8.00,52.80ZM58.40,52.80 L44.00,52.80 L37.60,59.20 L37.60,88.00 L45.60,88.00 L45.60,77.60 L56.80,77.60 L56.80,88.00 L64.80,88.00 L64.80,59.20ZM56.80,70.40 L45.60,70.40 L45.60,60.80 L56.80,60.80ZM68.80,88.00 L87.20,88.00 L96.00,79.20 L96.00,61.60 L87.20,52.80 L68.80,52.80ZM88.00,60.80 L88.00,80.00 L76.80,80.00 L76.80,60.80ZM100.00,80.00 L100.00,88.00 L108.00,88.00 L120.80,88.00 L127.20,81.60 L127.20,80.00 L108.00,80.00 L108.00,74.40 L122.40,74.40 L122.40,66.40 L108.00,66.40 L108.00,60.80 L127.20,60.80 L127.20,59.20 L120.80,52.80 L108.00,52.80 L100.00,52.80 L100.00,60.80 L100.00,66.40 L100.00,74.40ZM165.60,88.00 L172.00,81.60 L172.00,59.20 L165.60,52.80 L144.80,52.80 L144.80,88.00ZM164.00,60.80 L164.00,66.40 L152.80,66.40 L152.80,60.80ZM152.80,74.40 L164.00,74.40 L164.00,80.00 L152.80,80.00ZM193.60,88.00 L193.60,72.80 L203.20,52.80 L194.40,52.80 L189.60,63.71 L184.80,52.80 L176.00,52.80 L185.60,72.80 L185.60,88.00Z" fill="#F23B3B"/><path d="M225.20,56.00 L225.20,88.00 L245.20,88.00 L245.20,56.00 L293.20,56.00 L293.20,16.00 L277.20,0.00 L245.20,0.00 L225.20,0.00ZM273.20,20.00 L273.20,36.00 L245.20,36.00 L245.20,20.00ZM371.20,88.00 L371.20,16.00 L355.20,0.00 L319.20,0.00 L303.20,16.00 L303.20,88.00 L323.20,88.00 L323.20,62.00 L351.20,62.00 L351.20,88.00ZM323.20,20.00 L351.20,20.00 L351.20,44.00 L323.20,44.00ZM401.20,88.00 L401.20,56.00 L410.84,56.00 L429.20,88.00 L453.20,88.00 L434.84,56.00 L449.20,56.00 L449.20,16.00 L433.20,0.00 L401.20,0.00 L381.20,0.00 L381.20,56.00 L381.20,88.00ZM401.20,36.00 L401.20,20.00 L429.20,20.00 L429.20,36.00ZM511.20,88.00 L531.20,88.00 L531.20,16.00 L515.20,0.00 L479.20,0.00 L463.20,16.00 L463.20,88.00 L483.20,88.00 L483.20,62.00 L511.20,62.00ZM483.20,44.00 L483.20,20.00 L511.20,20.00 L511.20,44.00ZM587.20,0.00 L541.20,0.00 L541.20,88.00 L587.20,88.00 L609.20,66.00 L609.20,22.00ZM561.20,68.00 L561.20,20.00 L589.20,20.00 L589.20,68.00ZM635.20,0.00 L619.20,16.00 L619.20,88.00 L671.20,88.00 L687.20,72.00 L687.20,0.00ZM639.20,68.00 L639.20,20.00 L667.20,20.00 L667.20,68.00Z" fill="currentColor"/><g transform="translate(691.20 -6.00)"><path d="M92.00,6.00 L68.00,6.00 L53.33,27.52 L65.33,45.12ZM8.00,94.00 L32.00,94.00 L62.00,50.00 L38.00,50.00Z" fill="currentColor"/><path d="M32.00,6.00 L8.00,6.00 L38.00,50.00 L62.00,50.00ZM68.00,94.00 L92.00,94.00 L65.33,54.88 L53.33,72.48Z" fill="#F23B3B"/></g></svg></footer>
+
+<script>
+(() => {
+  const links = [...document.querySelectorAll('nav.toc a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const mark = () => {
+    let cur = 0;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  };
+  addEventListener('scroll', mark, { passive: true }); mark();
+})();
+</script>
+</body>
+</html>

@@ -25,8 +25,9 @@ APPS = [
        platform='Free · works offline', open='/staple/app/', privacy='/staple/app/privacy.html',
        # extra buttons after "Open": (label, link, download file name or '')
        more=[('Install the app', '/staple/app/?install', ''),
-             ('Download (2.4 MB)', '/staple/download/JustStaple.html', 'JustStaple.html')],
-       hint='<b>Install</b> keeps it on your computer with its own icon (Chrome or Edge), and it updates itself. <b>Download</b> is one file you can open in any browser or pass on, no internet needed. Your files never leave your computer.'),
+             ('Download (2.4 MB)', '/staple/download/JustStaple.html', 'JustStaple.html'),
+             ('User guide', '/staple/guide/', '')],
+       hint='<b>Install</b> keeps it on your computer with its own icon (Chrome or Edge), and it updates itself. <b>Download</b> is one file you can open in any browser or pass on, no internet needed. Your files never leave your computer. New to it? The <a href="/staple/guide/">user guide</a> walks through everything, with pictures (also as a <a href="/staple/guide/JustStaple-User-Guide.pdf" download>PDF</a>).'),
   dict(k='grade', name='JustGrade', col='#0F9A4B', colD='#0F9A4B', tile='#0F9A4B',
        line='Grades, sorted.',
        short='Mark a stack of answer sheets in one go.',
