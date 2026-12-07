@@ -22,7 +22,7 @@ APPS = [
               ('Split', 'Save some pages, or every page, as separate files.'),
               ('Shrink', 'Make big PDFs small enough to email.'),
               ('Fill in forms', 'Type into fillable forms and add a signature picture.'),
-              ('Offline', 'Runs in your browser on your own computer.')],
+              ('Offline', 'Runs in your browser on your own computer: Windows, Mac or Linux.')],
        # plain-English section and screenshots (pictures come from the user guide's img/ folder)
        plain='JustStaple is a PDF helper that runs in your web browser. Drop in your files and every page is laid out in front of you like cards on a table: drag them into order, turn them the right way up, and take out the ones you don’t need. You can also type into a form, add your signature, highlight a line or black out private details, then save it all as one new PDF. Nothing is uploaded: it all happens on your own computer, even with no internet.',
        good=['You need to send several documents as one PDF.',
@@ -36,13 +36,14 @@ APPS = [
               ('redact.png', 'Black out private details before you share.')],
        seo=('JustStaple: Free PDF Tool to Combine, Reorder, Split and Sign PDFs',
             'Combine PDFs, put pages in order, split, shrink, fill in forms and sign, right in your browser. Free, works offline, and your files are never uploaded.'),
-       facts=[('Price', 'Free. Pay what you feel, or nothing.'), ('Runs in', 'Your web browser. Install it from Chrome or Edge, or download one 2.4 MB file.'),
+       facts=[('Price', 'Free. Pay what you feel, or nothing.'), ('Runs in', 'Your web browser. Install it from Chrome or Edge, or download one 2.4 MB file.'), ('Works on', 'Windows, Mac and Linux.'),
               ('Works offline', 'Yes, once installed or downloaded.'), ('Uploads', 'None. Files never leave your computer.'),
               ('Account', 'None needed.'), ('Does', 'Combine, reorder, rotate, delete, split, shrink, fill in, sign, highlight, black out.')],
        faq=[('Is JustStaple free?', 'Yes. There’s no price: pay what you feel, or nothing at all.'),
             ('Are my PDFs uploaded anywhere?', 'No. JustStaple opens, edits and saves everything inside your browser on your own computer. Nothing is uploaded.'),
             ('Does it work without internet?', 'Yes. Install it, or download the single 2.4 MB file, and it works offline.'),
             ('Can I fill in and sign a PDF form?', 'Yes. Type into fillable forms, add a signature picture, highlight text, or black out private details before you share.')],
+       local=('HTML app', 'JustStaple is an HTML app: it runs in your web browser and stays on your own computer. Works on Windows, Mac and Linux.'),
        platform='Free · works offline', open='/staple/app/', privacy='/staple/app/privacy.html',
        # extra buttons after "Open": (label, link, download file name or '')
        more=[('Install the app', '/staple/app/?install', ''),
@@ -92,7 +93,7 @@ APPS = [
               ('Built-in player', 'Plays just about any video file.'),
               ('Your colour', 'Pick any theme colour. Yellow is just the default.'),
               ('Trailers', 'Watch the trailer before you commit.'),
-              ('Install or carry it', 'A one-click installer, or one portable file.'),
+              ('Install or carry it', 'A one-click installer, one portable file, or a browser version for Mac and Linux too.'),
               ('Private', 'Your library stays on your PC.')],
        plain='JustFlix turns a folder full of video files into something that looks like a streaming service. Point it at the folders where you keep films and series, and it finds the poster, rating, story and cast for each one and puts the episodes in order. Click a title to watch it in the built-in player, with subtitles, or add it to your watchlist for later. Your own home videos get a tidy place too. Nothing is uploaded: your library stays on your PC.',
        good=['Your films are spread across folders with messy file names.',
@@ -106,7 +107,7 @@ APPS = [
               ('movies.webp', 'Filter by language and genre, or sort.')],
        seo=('JustFlix: Movie and TV Library App for the Videos on Your PC',
             'Turn the films and series on your Windows PC into a library with posters, ratings, episodes, subtitles and a built-in player. Free, with no account.'),
-       facts=[('Price', 'Free. Pay what you feel, or nothing.'), ('Runs on', 'Windows 10 and 11.'), ('Version', '1.2.4'),
+       facts=[('Price', 'Free. Pay what you feel, or nothing.'), ('Runs on', 'Windows 10 and 11. The browser version runs in Chrome or Edge on Windows, Mac and Linux.'), ('Version', '1.2.4'),
               ('Download', 'A 141 MB installer, a 137 MB portable .exe, or a 0.3 MB browser version.'),
               ('Plays', 'Just about any video file, or opens it in another player.'),
               ('Subtitles', 'From inside the file, from your PC, or found online.'), ('Privacy', 'Your videos never leave your PC. No account, no tracking.')],
@@ -114,11 +115,12 @@ APPS = [
             ('Where do the posters and ratings come from?', 'JustFlix looks titles up by name on free public catalogues: Cinemeta for posters and details, and Wikidata for Rotten Tomatoes scores and languages. What it downloads is saved on your PC.'),
             ('Are my videos uploaded?', 'No. Your videos never leave your PC, and there’s no account or tracking.'),
             ('Can it find subtitles?', 'Yes. It lists subtitles inside the file and next to it, lets you add a .srt or .vtt file, and can search OpenSubtitles for you.')],
+       local=('HTML version', 'JustFlix also comes as an HTML version: it runs in Chrome or Edge and stays on your own computer. Works on Windows, Mac and Linux.'),
        platform='Windows · free',
        dl=('Download JustFlix', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.4/JustFlix-Setup.exe'),
        more=[('Portable version', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.4/JustFlix.exe', ''),
              ('Browser version', '/flix/download/JustFlix.html', 'JustFlix.html')],
-       hint='Version 1.2.4 for Windows 10 and 11. <b>Download</b> installs it in one click (141 MB). The <b>portable version</b> is one file you can run from anywhere (137 MB). The <b>browser version</b> opens in Edge or Chrome. If Windows warns you, click More info → Run anyway. Your library never leaves your PC.'),
+       hint='Version 1.2.4 for Windows 10 and 11. <b>Download</b> installs it in one click (141 MB). The <b>portable version</b> is one file you can run from anywhere (137 MB). The <b>browser version</b> is one HTML file that opens in Chrome or Edge on Windows, Mac or Linux. If Windows warns you, click More info → Run anyway. Your library never leaves your PC.'),
 ]
 
 SERVICES = [
@@ -173,7 +175,7 @@ SERVICES = [
        line='The app you need, made to fit.',
        short='Custom apps and tools for the job you do.',
        about='We make apps built for your own day-to-day work. Tell us the task that eats your time, the copying, checking, sorting and re-typing you do every week, and we make a tool that does it for you, on the web, your desktop or your phone.',
-       feats=[('Web apps', 'Tools that run in any browser, online or offline.'),
+       feats=[('HTML apps', 'Apps that run in your browser and stay on your computer. Windows, Mac and Linux, online or offline.'),
               ('Desktop apps', 'Windows apps you download and open.'),
               ('Automations', 'The boring, repeated steps, done for you.'),
               ('Forms and trackers', 'Collect, check and total things without the mess.'),
@@ -371,6 +373,7 @@ SEO_HOME = ('Made by Paradox: Custom Apps and AI Workflows, Built Around Your Bu
 MAIN_LINE = 'Custom apps and AI workflows, built around your business.'
 LINE_EASIER = 'Made by Paradox builds custom apps and AI workflows that make work easier.'
 LINE_HATE = 'We turn the work you hate into an app that does it for you.'
+LOCAL_NOTE = 'Many of our apps are HTML apps: they run in your web browser, stay on your own computer, and work on Windows, Mac and Linux.'
 SEO_GROUP = {'products': ('Products: Free Apps for PDFs, OMR Grading, Films and Learning', 'JustStaple (PDF tool), JustGrade (OMR answer sheet grader), JustFlix (film and TV library) and JustKnow (free online classes). Free; pay what you feel.'),
              'services': ('Services: Websites, Custom Apps, Documents, Power BI and Branding', 'Websites, custom apps and office automation, documents and SOPs, Excel and Power BI dashboards, and branding, made for you. Pay what you feel.')}
 SERVICE_FAQ = [('How much does it cost?', 'There’s no price list: you pay what you feel when it’s done, or nothing if you don’t like it. The only exception is anything bought in your name, like a domain or paid hosting, which is paid at cost and agreed first.'),
@@ -566,7 +569,7 @@ def home():
 <div class="board">{grp('products', 0)}{grp('services', len(GROUPS['products']['items']))}</div>
 </div>
 </section>
-<section class="sec"><div class="wrap"><p class="over">How it works</p><h2 class="wh">{LINE_HATE[:-1]}<span class="dot">.</span></h2><div class="steps">{''.join(f'<div data-reveal style="--i:{i}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(HOME_STEPS))}</div></div></section>
+<section class="sec"><div class="wrap"><p class="over">How it works</p><h2 class="wh">{LINE_HATE[:-1]}<span class="dot">.</span></h2><div class="steps">{''.join(f'<div data-reveal style="--i:{i}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(HOME_STEPS))}</div><div class="localbar wide"><p class="lb-t">HTML apps</p><p class="lb-h"><span>Runs in your browser</span><span>Stays on your computer</span><span>Windows · Mac · Linux</span></p><p class="lb-n">{LOCAL_NOTE} Nothing to install, nothing uploaded.</p></div></div></section>
 <section class="sec why" id="why"><div class="wrap"><p class="over">Why</p><h2>{WHY_H}</h2><p class="scrub">{why}</p></div></section>'''
     org = {'@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, 'name': SITE, 'url': f'https://{DOMAIN}/',
            'logo': {'@type': 'ImageObject', 'url': f'https://{DOMAIN}/assets/img/made-by-paradox-logo.png', 'width': 512, 'height': 512},
@@ -868,6 +871,14 @@ def all_cards(cur):
                 f'<span class="gs">{G["h"]} <span class="all">See all <span class="arr">→</span></span></span></a><div class="cards dealt r{len(G["items"])}" style="--n:{len(G["items"])};--mx:{max(len(x['items']) for x in GROUPS.values())}">{cs}</div></div>')
     return f'<section class="sec allsec"><div class="wrap"><p class="over">Everything made by Paradox</p><div style="margin-top:18px">{out}</div></div></section>'
 
+def local_strip(a):
+    """Apps that come as an HTML version: runs in the browser, stays local, any desktop system."""
+    if not a.get('local'): return ''
+    t, note = a['local']
+    return (f'<div class="localbar" style="--c:{a["colD"]}"><p class="lb-t">{t}</p><p class="lb-h">'
+            f'<span>Runs in your browser</span><span>Stays on your computer</span><span>Windows · Mac · Linux</span></p>'
+            f'<p class="lb-n">{note}</p></div>')
+
 def app(a):
     g = 'services' if a['svc'] else 'products'
     body = f'''<section class="dhero"><div class="wrap dgrid">
@@ -879,6 +890,7 @@ def app(a):
 <p class="brandline">Just what you need.</p>
 <p class="lead" style="margin-top:18px">{a['about']}</p>
 <div class="acts">{actions(a)}</div>
+{local_strip(a)}
 </div>
 <div class="bigcard" aria-hidden="true" style="--c:{a['colD']}"><span class="face">{corner(a, 'tl')}{corner(a)}<img class="ic" src="/assets/img/just{a['k']}-icon.svg" alt="">{lockup(a)}<span class="glare"></span></span></div>
 </div></section>
@@ -908,6 +920,7 @@ def about():
     return doc('/about/', 'About', 'About', f'''
 <p class="lead">{LINE_EASIER} {LINE_HATE}</p>
 <p>We also make small apps that each do one job properly, work made to order, and online classes.</p>
+<p>{LOCAL_NOTE} No installing, nothing uploaded: your files stay with you.</p>
 <h2>What we make</h2>
 <p><strong>Products</strong> are apps and classes you use yourself: {prods}. <a href="/products/">See the products</a>.</p>
 <p><strong>Services</strong> are things we make for you: {svcs}. Websites, custom apps and tools, documents and decks, spreadsheets and dashboards. <a href="/services/">See the services</a>.</p>
