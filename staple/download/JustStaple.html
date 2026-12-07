@@ -118,6 +118,17 @@ main{flex:1;overflow:auto;padding:16px}
 .toasts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:90;width:min(92vw,520px)}
 .toast{background:var(--ink);color:var(--desk);border-radius:12px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);overflow-wrap:anywhere}
 .toast.err{background:var(--danger);color:#16141A}
+.toast.card{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:12px 14px 12px 16px;position:relative}
+.toast.card b{display:block;margin:0 22px 4px 0}.toast.card ul{margin:4px 0 0;padding-left:18px}.toast.card li{margin:2px 0}
+.toast.card .v{font:600 11px var(--mono,"JetBrains Mono",monospace);letter-spacing:.06em;color:var(--muted);margin:8px 0 0;text-transform:uppercase}
+.toast.card .acts2{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.toast.card .x{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;background:none;border-radius:50%;cursor:pointer;color:var(--muted);font-size:18px;line-height:1}
+.menuwrap{position:relative}
+.appmenu{position:absolute;right:0;top:calc(100% + 6px);min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.2);padding:6px;z-index:80;display:flex;flex-direction:column}
+.appmenu[hidden]{display:none}
+.appmenu>button,.appmenu>a{display:flex;align-items:center;gap:10px;padding:9px 10px;border:0;background:none;border-radius:8px;color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.appmenu>button:hover,.appmenu>a:hover,.appmenu>button:focus-visible,.appmenu>a:focus-visible{background:var(--desk)}
+.appmenu .ver{margin:6px 10px 4px;padding-top:8px;border-top:1px solid var(--line);font:12px var(--mono,"JetBrains Mono",monospace);color:var(--muted)}
 
 /* editor */
 .editor{position:fixed;inset:var(--toph,57px) 0 0 0;z-index:40;background:var(--desk);display:flex;flex-direction:column}
@@ -289,6 +300,16 @@ main.has-pages .signoff{align-items:flex-end}
     <button class="btn printbtn" id="bPrint" data-i="print" title="Print all pages (Ctrl+P)" disabled>Print</button>
     <button class="btn" id="bExport" data-i="download" title="Choose name, split and size options (Ctrl+Shift+S)" disabled>Save as…</button>
     <button class="btn primary" id="bSave" data-i="save" title="Save all pages as one PDF (Ctrl+S)" disabled>Save</button>
+    <div class="menuwrap">
+      <button class="btn ico" id="bMenu" data-i="more" title="More: what's new, updates, help" aria-label="More" aria-haspopup="menu" aria-expanded="false"></button>
+      <div class="appmenu" id="appMenu" role="menu" hidden>
+        <button type="button" role="menuitem" id="mNew" data-i="star">What's new</button>
+        <button type="button" role="menuitem" id="mUpd" data-i="refresh">Check for updates</button>
+        <a role="menuitem" id="mGuide" data-i="help" href="https://madebyparadox.com/staple/guide/" target="_blank" rel="noopener">User guide</a>
+        <a role="menuitem" id="mPriv" data-i="shield" href="https://madebyparadox.com/staple/app/privacy.html" target="_blank" rel="noopener">Privacy</a>
+        <p class="ver" id="mVer"></p>
+      </div>
+    </div>
   </div>
   <input type="file" id="fileIn" multiple accept="application/pdf,.pdf,image/*" hidden>
 </header>
@@ -561,7 +582,7 @@ const ICONS = {
   save: 'M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6', print: 'M7 8V4h10v4M7 17H5V9h14v8h-2M7 14h10v6H7z', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   up: 'M6 15l6-6 6 6', down: 'M6 9l6 6 6-6', form: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h4', cal: 'M5 6h14v14H5zM5 10h14M9 4v4M15 4v4', extract: 'M6 3h8l4 4v6M14 3v4h4M6 3v18h6M15 16h6M18 13l3 3-3 3', split: 'M6 3h12v7H6zM6 14h12v7H6z',
   cursor: 'M5 3l14 8-6 2-2 6z', text: 'M5 7V5h14v2M12 5v14M9 19h6', image: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M8 9h.01',
-  square: 'M5 7h14v10H5z', redact: 'M3 9h18v6H3zM3 12h18M7 9v6M11 9v6M15 9v6M19 9v6', marker: 'M4 20h6M14 4l6 6-8 8H8v-4z', pen: 'M3 17c3-7 5 4 8-2s4-6 6-2 2 3 4 1', eraser: 'M16 3l5 5-10 10H6l-3-3zM10 9l5 5M6 21h14'
+  square: 'M5 7h14v10H5z', redact: 'M3 9h18v6H3zM3 12h18M7 9v6M11 9v6M15 9v6M19 9v6', marker: 'M4 20h6M14 4l6 6-8 8H8v-4z', pen: 'M3 17c3-7 5 4 8-2s4-6 6-2 2 3 4 1', more: 'M5 12h.01M12 12h.01M19 12h.01', star: 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z', refresh: 'M20 11a8 8 0 10-2.3 5.7M20 4v7h-7', help: 'M12 21a9 9 0 110-18 9 9 0 010 18zM9.5 9a2.5 2.5 0 114 2c-1 .6-1.5 1.2-1.5 2.5M12 17h.01', shield: 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z', eraser: 'M16 3l5 5-10 10H6l-3-3zM10 9l5 5M6 21h14'
 };
 const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
 $$('[data-i]').forEach(b => b.insertAdjacentHTML('afterbegin', icon(b.dataset.i)));
@@ -574,6 +595,132 @@ function toast(msg, err) {
   $('#toasts').appendChild(t);
   setTimeout(() => t.remove(), err ? 7000 : 3500);
 }
+
+/* A card that stays until closed, with optional buttons: [[label, onClick, primary]] */
+function notice(title, body, actions = [], key) {
+  if (key) { const old = document.querySelector(`.toast.card[data-key="${key}"]`); if (old) old.remove(); }
+  const t = document.createElement('div'); t.className = 'toast card'; if (key) t.dataset.key = key;
+  t.setAttribute('role', 'status');
+  t.innerHTML = `<button class="x" type="button" aria-label="Close">×</button><b></b><div class="nb"></div><div class="acts2"></div>`;
+  t.querySelector('b').textContent = title;
+  if (typeof body === 'string') t.querySelector('.nb').textContent = body; else if (body) t.querySelector('.nb').appendChild(body);
+  for (const [label, fn, primary] of actions) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sm' + (primary ? ' primary' : ''); b.textContent = label;
+    b.onclick = () => fn(t, b); t.querySelector('.acts2').appendChild(b);
+  }
+  if (!actions.length) t.querySelector('.acts2').remove();
+  t.querySelector('.x').onclick = () => t.remove();
+  $('#toasts').appendChild(t);
+  return t;
+}
+
+/* ---------- version, what's new and updates ---------- */
+// Version and notes come from src/version.json at build time. The web app (window.JUST_PWA) updates itself through
+// its service worker; the downloaded file only looks online when the person clicks Check for updates.
+const APP_VERSION = "1.3.0", APP_NOTES = [{"v":"1.3.0","items":["Updates are easier: an Update now button when a new version is ready, and Check for updates in the menu (the ⋯ button, top right)."]},{"v":"1.2.0","items":["Eraser size: set it with the Size slider.","Whole marks: remove a whole stroke, highlight or mark with one touch.","Area: drag a box to clear everything you added inside it."]},{"v":"1.1.0","items":["Eraser: rub out drawings, highlights, covers and redaction marks (before you save).","Undo and Redo arrows next to the page tools."]}];
+const SITE = 'https://madebyparadox.com/staple/';
+const vcmp = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
+function notesList(notes) {
+  const box = document.createElement('div');
+  notes.forEach((n, i) => {
+    if (notes.length > 1) { const v = document.createElement('p'); v.className = 'v'; v.textContent = 'Version ' + n.v; box.appendChild(v); }
+    const ul = document.createElement('ul');
+    for (const it of n.items) { const li = document.createElement('li'); li.textContent = it; ul.appendChild(li); }
+    box.appendChild(ul);
+  });
+  return box;
+}
+function showWhatsNew(since) {
+  const notes = APP_NOTES.filter(n => since ? vcmp(n.v, since) > 0 && vcmp(n.v, APP_VERSION) <= 0 : n.v === APP_VERSION);
+  if (!notes.length) { notice(`JustStaple ${APP_VERSION}`, 'Nothing new to list for this version.', [], 'new'); return; }
+  notice(`What's new in ${APP_VERSION}`, notesList(notes), [], 'new');
+}
+(() => { // after an update, say what changed (once)
+  let seen = null;
+  try {
+    seen = localStorage.getItem('juststaple.version');
+    if (!seen && (localStorage.getItem('justpdf.fit') || localStorage.getItem('justpdf.side'))) seen = '1.0.0'; // used before versions were remembered
+    localStorage.setItem('juststaple.version', APP_VERSION);
+  } catch (e) {}
+  if (seen && vcmp(APP_VERSION, seen) > 0) setTimeout(() => showWhatsNew(seen), 600);
+})();
+const unsaved = () => D.list.filter(d => d.dirty);
+let swReg = null, swReload = false, swNext = null;
+function offerUpdate(worker, v = swNext) {
+  document.querySelector('.toast.card[data-key="chk"]')?.remove();
+  const go = (t, b) => {
+    const open = unsaved();
+    if (open.length && b.dataset.sure !== '1') {
+      t.querySelector('.nb').textContent = `Updating restarts JustStaple and closes your open files. Save ${open.length === 1 ? `"${open[0].name}"` : 'your open files'} first, or update anyway.`;
+      b.textContent = 'Update anyway'; b.dataset.sure = '1'; return;
+    }
+    b.disabled = true; b.textContent = 'Updating…';
+    swReload = true;
+    worker.postMessage('skip');
+    setTimeout(() => location.reload(), 4000); // in case the switch-over is not reported
+  };
+  notice(v ? `JustStaple ${v} is ready` : 'A new version of JustStaple is ready', 'Update now to start using it. It takes a second.', [['Update now', go, true]], 'upd');
+}
+if (window.JUST_PWA && 'serviceWorker' in navigator) addEventListener('load', async () => {
+  try { swReg = await navigator.serviceWorker.register('sw.js'); } catch (e) { return; }
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (swReload) location.reload(); });
+  if (swReg.waiting && navigator.serviceWorker.controller) offerUpdate(swReg.waiting);
+  swReg.addEventListener('updatefound', () => {
+    const w = swReg.installing;
+    w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offerUpdate(w); });
+  });
+});
+async function checkUpdates() {
+  const card = notice('Checking for updates…', window.JUST_PWA ? '' : 'Asking madebyparadox.com for the latest version number.', [], 'chk');
+  let remote;
+  try {
+    const r = await fetch((window.JUST_PWA ? 'version.json' : SITE + 'app/version.json') + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    remote = await r.json();
+  } catch (e) {
+    card.remove(); notice('Could not check for updates', 'madebyparadox.com could not be reached. Check your internet connection and try again.', [], 'chk'); return;
+  }
+  card.remove();
+  if (!remote || !remote.version || vcmp(remote.version, APP_VERSION) <= 0) { notice(`You're up to date (${APP_VERSION})`, '', [], 'chk'); return; }
+  const news = (remote.notes || []).filter(n => vcmp(n.v, APP_VERSION) > 0);
+  if (window.JUST_PWA && swReg) { // the web app: fetch the new version in the background, then offer Update now
+    swNext = remote.version;
+    if (swReg.waiting) { offerUpdate(swReg.waiting, remote.version); return; }
+    notice(`Getting JustStaple ${remote.version}…`, news.length ? notesList(news) : '', [], 'chk');
+    try { await swReg.update(); } catch (e) {}
+    setTimeout(() => { if (!swReg.installing && !swReg.waiting) notice(`JustStaple ${remote.version} is on its way`, 'The website is still publishing it. Try again in a few minutes.', [], 'chk'); else document.querySelector('.toast.card[data-key="chk"]')?.remove(); }, 2500);
+    return;
+  }
+  // the downloaded file (or any other copy): offer the new file
+  const body = document.createElement('div');
+  body.appendChild(document.createTextNode(`You have ${APP_VERSION}. Download the new file and open it instead of this one.`));
+  if (news.length) body.appendChild(notesList(news));
+  notice(`JustStaple ${remote.version} is available`, body, [
+    ['Open the website', () => window.open(SITE, '_blank', 'noopener')],
+    ['Download JustStaple ' + remote.version, async (t, b) => {
+      b.disabled = true; b.textContent = 'Downloading…';
+      try {
+        const r = await fetch(SITE + 'download/JustStaple.html?t=' + Date.now(), { cache: 'no-store' });
+        if (!r.ok) throw new Error(r.status);
+        await saveFile('JustStaple.html', new Blob([await r.arrayBuffer()], { type: 'text/html' }));
+        t.querySelector('.nb').textContent = 'Downloaded. Open the new JustStaple.html from your Downloads folder; you can delete this old copy.';
+        b.remove();
+      } catch (e) { b.disabled = false; b.textContent = 'Download JustStaple ' + remote.version; window.open(SITE, '_blank', 'noopener'); }
+    }, true]
+  ], 'chk');
+}
+(() => { // the ⋯ menu
+  const m = $('#appMenu'), btn = $('#bMenu');
+  $('#mVer').textContent = `JustStaple ${APP_VERSION} · Made by Paradox`;
+  if (window.JUST_PWA) $('#mPriv').href = 'privacy.html';
+  const close = () => { m.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  btn.onclick = e => { e.stopPropagation(); m.hidden = !m.hidden; btn.setAttribute('aria-expanded', String(!m.hidden)); if (!m.hidden) m.querySelector('button').focus(); };
+  document.addEventListener('click', e => { if (!m.hidden && !m.contains(e.target)) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) { close(); btn.focus(); } }, true);
+  m.addEventListener('click', e => { if (e.target.closest('button,a')) close(); });
+  $('#mNew').onclick = () => showWhatsNew();
+  $('#mUpd').onclick = () => checkUpdates();
+})();
 
 /* ---------- pdf.js worker ---------- */
 // Start the background worker ourselves: left to itself, pdf.js cannot start one for a page opened from disk

@@ -234,5 +234,11 @@ You never need these, but they save time. On a Mac, use [[Cmd]] instead of [[Ctr
 - **Signed PDFs:** saving through JustStaple makes a digital signature invalid.
 - **Feels slow?** Very large files or many scanned pages take longer. Give it a moment.
 
+## Updates
+The **⋯** button at the top right has **What's new**, **Check for updates**, the user guide and privacy. Its last line shows which version you have.
+
+- **On the website or installed:** JustStaple fetches new versions by itself. When one is ready, a card says so: click **Update now**. If you have unsaved changes, it asks you to save first. After updating, a short **What's new** note lists the changes.
+- **The downloaded JustStaple.html:** it never goes online by itself. Click **⋯** then **Check for updates**. If there's a newer version, click **Download** and open the new file instead of the old one.
+
 ## Privacy
-Your files never leave your computer. JustStaple opens, edits and saves everything inside your browser; nothing is uploaded. See [JustStaple privacy](/staple/app/privacy.html).
+Your files never leave your computer. JustStaple opens, edits and saves everything inside your browser; nothing is uploaded. Checking for updates only asks madebyparadox.com for the latest version number. See [JustStaple privacy](/staple/app/privacy.html).

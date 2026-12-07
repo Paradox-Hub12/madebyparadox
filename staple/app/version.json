@@ -1,0 +1,27 @@
+{
+  "version": "1.3.0",
+  "notes": [
+    {
+      "v": "1.3.0",
+      "items": [
+        "Updates are easier: an Update now button when a new version is ready, and Check for updates in the menu (the ⋯ button, top right)."
+      ]
+    },
+    {
+      "v": "1.2.0",
+      "items": [
+        "Eraser size: set it with the Size slider.",
+        "Whole marks: remove a whole stroke, highlight or mark with one touch.",
+        "Area: drag a box to clear everything you added inside it."
+      ]
+    },
+    {
+      "v": "1.1.0",
+      "items": [
+        "Eraser: rub out drawings, highlights, covers and redaction marks (before you save).",
+        "Undo and Redo arrows next to the page tools."
+      ]
+    }
+  ],
+  "download": "/staple/download/JustStaple.html"
+}
