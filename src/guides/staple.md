@@ -154,7 +154,7 @@ Drag along the words, or drag a box, to black them out. When you save, the black
 ### Changing or removing what you added
 Click **Select**, then click the item. Drag it to move it, change its options, or click the red bin (or press [[Delete]]) to remove it.
 
-**Eraser** rubs things out: drag it over drawings, highlights, covers or redaction marks. Drawings and highlights disappear only where you rub. The **Undo** and **Redo** arrows next to **Select** step back and forward, as many times as you need.
+**Eraser** rubs things out. Pick how it works next to the tools: **Rub** removes drawings and highlights only where you drag (set the **Size** slider like the pen's thickness), **Whole marks** removes each drawing, highlight, cover or redaction mark you touch, all of it, and **Area** removes everything you added inside a box you drag. The **Undo** and **Redo** arrows next to **Select** step back and forward, as many times as you need.
 
 > **Redaction marks can be removed only before you save.** In the saved file the blacked-out content is gone for good. Erasing a mark in JustStaple afterwards does not bring it back in that file.
 

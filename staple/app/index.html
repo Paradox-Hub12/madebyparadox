@@ -142,7 +142,10 @@ main{flex:1;overflow:auto;padding:16px}
 .elayer{position:absolute;inset:0;overflow:hidden;touch-action:pan-x pan-y pinch-zoom}
 .eview:not(.t-select) .elayer{touch-action:none}
 .eview.t-text .elayer{cursor:text}
-.eview.t-erase .elayer{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='9' fill='rgba(255,255,255,.55)' stroke='%2316141A' stroke-width='1.5'/%3E%3C/svg%3E") 11 11,crosshair}
+.eview.t-erase .elayer{cursor:var(--ec,crosshair)}
+.esel{position:absolute;border:1.5px dashed #F23B3B;background:rgba(242,59,59,.08);pointer-events:none}
+.segs{display:inline-flex;gap:0}.segs .btn{border-radius:0;margin-left:-1px}.segs .btn:first-child{border-radius:9px 0 0 9px;margin-left:0}.segs .btn:last-child{border-radius:0 9px 9px 0}
+.segs .btn.on{background:var(--accent-soft,#fde3e3);border-color:var(--accent,#F23B3B);position:relative;z-index:1}
 .eview.t-erase .an{pointer-events:none}
 .tools .tsep{width:1px;align-self:stretch;margin:4px 2px;background:var(--line)}
 .eview.t-white .elayer,.eview.t-redact .elayer,.eview.t-hi .elayer,.eview.t-draw .elayer{cursor:crosshair}
@@ -337,7 +340,7 @@ main.has-pages .signoff{align-items:flex-end}
     </ul>
   </section>
   <ul class="grid" id="grid"></ul>
-  <footer class="signoff"><svg viewBox="-4 -4 653.6 104" role="img" aria-label="by Paradox"><path d="M20.8 76.6Q16.7 76.6 14.2 74.3Q11.7 72 11.7 68L13.2 69.5H11.7V76H5.2V31.1H11.8V40.8L11.6 48.6H13.2L11.7 50.2Q11.7 46.2 14.2 43.9Q16.7 41.6 20.8 41.6Q26 41.6 29 45Q32.1 48.4 32.1 54.4V63.9Q32.1 69.7 29 73.2Q26 76.6 20.8 76.6ZM18.6 70.8Q21.8 70.8 23.7 69Q25.5 67.1 25.5 63.5V54.7Q25.5 51.1 23.7 49.2Q21.8 47.3 18.6 47.3Q15.4 47.3 13.6 49.3Q11.8 51.2 11.8 54.7V63.5Q11.8 67 13.6 68.9Q15.4 70.8 18.6 70.8ZM41.9 87.1 46.8 74 34.2 42.2H41.5L48.6 61.2Q49 62.5 49.4 64.2Q49.9 65.9 50.2 67Q50.4 65.9 50.9 64.2Q51.3 62.5 51.7 61.2L58.4 42.2H65.4L49 87.1Z" fill="#F23B3B"/><path d="M87.6,56 L87.6,88 L107.6,88 L107.6,56 L155.6,56 L155.6,16 L139.6,0 L107.6,0 L87.6,0ZM135.6,20 L135.6,36 L107.6,36 L107.6,20ZM233.6,88 L233.6,16 L217.6,0 L181.6,0 L165.6,16 L165.6,88 L185.6,88 L185.6,62 L213.6,62 L213.6,88ZM185.6,20 L213.6,20 L213.6,44 L185.6,44ZM263.6,88 L263.6,56 L273.3,56 L291.6,88 L315.6,88 L297.3,56 L311.6,56 L311.6,16 L295.6,0 L263.6,0 L243.6,0 L243.6,56 L243.6,88ZM263.6,36 L263.6,20 L291.6,20 L291.6,36ZM373.6,88 L393.6,88 L393.6,16 L377.6,0 L341.6,0 L325.6,16 L325.6,88 L345.6,88 L345.6,62 L373.6,62ZM345.6,44 L345.6,20 L373.6,20 L373.6,44ZM449.6,0 L403.6,0 L403.6,88 L449.6,88 L471.6,66 L471.6,22ZM423.6,68 L423.6,20 L451.6,20 L451.6,68ZM497.6,0 L481.6,16 L481.6,88 L533.6,88 L549.6,72 L549.6,0ZM501.6,68 L501.6,20 L529.6,20 L529.6,68Z" fill="currentColor"/><g transform="translate(553.6 -6)"><path d="M92,6 L68,6 L53.3,27.5 L65.3,45.1ZM8,94 L32,94 L62,50 L38,50Z" fill="currentColor"/><path d="M32,6 L8,6 L38,50 L62,50ZM68,94 L92,94 L65.3,54.9 L53.3,72.5Z" fill="#F23B3B"/></g></svg><nav class="legal"><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><span>v1.1.0</span></nav></footer>
+  <footer class="signoff"><svg viewBox="-4 -4 653.6 104" role="img" aria-label="by Paradox"><path d="M20.8 76.6Q16.7 76.6 14.2 74.3Q11.7 72 11.7 68L13.2 69.5H11.7V76H5.2V31.1H11.8V40.8L11.6 48.6H13.2L11.7 50.2Q11.7 46.2 14.2 43.9Q16.7 41.6 20.8 41.6Q26 41.6 29 45Q32.1 48.4 32.1 54.4V63.9Q32.1 69.7 29 73.2Q26 76.6 20.8 76.6ZM18.6 70.8Q21.8 70.8 23.7 69Q25.5 67.1 25.5 63.5V54.7Q25.5 51.1 23.7 49.2Q21.8 47.3 18.6 47.3Q15.4 47.3 13.6 49.3Q11.8 51.2 11.8 54.7V63.5Q11.8 67 13.6 68.9Q15.4 70.8 18.6 70.8ZM41.9 87.1 46.8 74 34.2 42.2H41.5L48.6 61.2Q49 62.5 49.4 64.2Q49.9 65.9 50.2 67Q50.4 65.9 50.9 64.2Q51.3 62.5 51.7 61.2L58.4 42.2H65.4L49 87.1Z" fill="#F23B3B"/><path d="M87.6,56 L87.6,88 L107.6,88 L107.6,56 L155.6,56 L155.6,16 L139.6,0 L107.6,0 L87.6,0ZM135.6,20 L135.6,36 L107.6,36 L107.6,20ZM233.6,88 L233.6,16 L217.6,0 L181.6,0 L165.6,16 L165.6,88 L185.6,88 L185.6,62 L213.6,62 L213.6,88ZM185.6,20 L213.6,20 L213.6,44 L185.6,44ZM263.6,88 L263.6,56 L273.3,56 L291.6,88 L315.6,88 L297.3,56 L311.6,56 L311.6,16 L295.6,0 L263.6,0 L243.6,0 L243.6,56 L243.6,88ZM263.6,36 L263.6,20 L291.6,20 L291.6,36ZM373.6,88 L393.6,88 L393.6,16 L377.6,0 L341.6,0 L325.6,16 L325.6,88 L345.6,88 L345.6,62 L373.6,62ZM345.6,44 L345.6,20 L373.6,20 L373.6,44ZM449.6,0 L403.6,0 L403.6,88 L449.6,88 L471.6,66 L471.6,22ZM423.6,68 L423.6,20 L451.6,20 L451.6,68ZM497.6,0 L481.6,16 L481.6,88 L533.6,88 L549.6,72 L549.6,0ZM501.6,68 L501.6,20 L529.6,20 L529.6,68Z" fill="currentColor"/><g transform="translate(553.6 -6)"><path d="M92,6 L68,6 L53.3,27.5 L65.3,45.1ZM8,94 L32,94 L62,50 L38,50Z" fill="currentColor"/><path d="M32,6 L8,6 L38,50 L62,50ZM68,94 L92,94 L65.3,54.9 L53.3,72.5Z" fill="#F23B3B"/></g></svg><nav class="legal"><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><span>v1.2.0</span></nav></footer>
 </main>
 
 <div class="dropveil" id="veil" hidden><div>Drop to add</div></div>
@@ -387,6 +390,12 @@ main.has-pages .signoff{align-items:flex-end}
       <label class="sl" id="pWidthL">Thickness <input type="range" id="pWidth" min="0.5" max="20" step="0.5" value="2"></label>
       <label class="sl" id="pThL" title="How much of the line height the highlight covers. Low values give an underline.">Thickness <input type="range" id="pTh" min="10" max="130" step="5" value="100"></label>
       <label class="sl" id="pOpL">Brightness <input type="range" id="pOp" min="10" max="100" step="5" value="45"></label>
+      <span class="segs" id="pEModeL" role="group" aria-label="Eraser type">
+        <button type="button" class="btn sm" data-em="rub" title="Rub out only where you drag">Rub</button>
+        <button type="button" class="btn sm" data-em="stroke" title="Remove each whole stroke or mark you touch">Whole marks</button>
+        <button type="button" class="btn sm" data-em="area" title="Drag a box: everything you added inside it goes">Area</button>
+      </span>
+      <label class="sl" id="pESizeL">Size <input type="range" id="pESize" min="6" max="90" step="2" value="18"></label>
       <button class="btn sm ico danger" id="pDel" data-i="trash" title="Delete selected item (Del)" aria-label="Delete selected item"></button>
     </div>
     <span id="edHint"></span>
@@ -1269,7 +1278,7 @@ window.addEventListener('beforeunload', e => { if (D.list.some(d => d.dirty)) { 
 
 /* ---------- page editor ---------- */
 const E = { p: null, z: 1, tool: 'select', sel: null, editing: null, editNode: null, tok: 0, drag: null,
-  def: { text: { font: 'sans', size: 14, bold: false, color: '#111111' }, white: { color: '#ffffff' }, redact: { color: '#000000' }, hi: { color: '#ffe14d', op: .45, th: 1 }, path: { color: '#1a3fd1', width: 2 } } };
+  def: { text: { font: 'sans', size: 14, bold: false, color: '#111111' }, white: { color: '#ffffff' }, redact: { color: '#000000' }, hi: { color: '#ffe14d', op: .45, th: 1 }, path: { color: '#1a3fd1', width: 2 }, erase: { size: 18, mode: 'rub' } } };
 let layer = null, stage = null;
 const view = $('#edView'), col = $('#edCol'), side = $('#edSide');
 const HINTS = {
@@ -1280,6 +1289,8 @@ const HINTS = {
   redact: 'Drag along the words to black them out, or drag a box over pictures and scans. When you save, the page is stored as a picture and everything under the boxes is removed for good, and the saved file carries no bookmarks or title. Text on other lines stays searchable.',
   form: 'Click a box to fill it in: type, pick from a list, tick, or click a signature box to add a picture. Saved on its own, the form stays fillable for the next person.',
   erase: 'Rub over drawings, highlights, covers or redaction marks to remove them. Undo brings them back. Redaction marks can be removed until you save; in the saved file they are permanent.',
+  'erase-stroke': 'Touch a drawing, highlight, cover or redaction mark to remove all of it. Undo brings it back. Redaction marks can be removed until you save.',
+  'erase-area': 'Drag a box: everything you added inside it goes (drawings are cut at the edge of the box). Undo brings it back. Redaction marks can be removed until you save.',
   hi: 'Drag along the words to highlight them, across several lines if you like. On scans and pictures, drag a box instead.', draw: 'Draw with the mouse or your finger. Handy for signatures and marks.'
 };
 
@@ -1467,6 +1478,10 @@ function toStage(e) {
 function renderLayer() {
   if (E.editing) finishEdit(true);
   view.className = 'eview t-' + E.tool;
+  if (E.tool === 'erase') { // the eraser's cursor is a circle the size of the eraser
+    const er = E.def.erase, d = Math.min(120, Math.max(8, er.size)), c = d / 2 + 2, w = d + 4;
+    view.style.setProperty('--ec', er.mode === 'area' ? 'crosshair' : `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${w}'><circle cx='${c}' cy='${c}' r='${d / 2}' fill='rgba(255,255,255,.45)' stroke='#16141A' stroke-width='1.5'/></svg>`)}") ${Math.round(c)} ${Math.round(c)}, crosshair`);
+  }
   if (E.p) drawLayer(E.p, layer, E.sel);
   updateProps();
 }
@@ -1506,12 +1521,14 @@ function setTool(t) {
   if (t === 'image') { setActive(curPage()); $('#edImg').click(); return; }
   E.tool = t; if (t !== 'select') E.sel = null;
   $$('#edTools .tool').forEach(b => b.classList.toggle('on', b.dataset.tool === t));
-  $('#edHint').textContent = $('#edHint').title = HINTS[t];
+  $('#edHint').textContent = $('#edHint').title = HINTS[t === 'erase' && E.def.erase.mode !== 'rub' ? 'erase-' + E.def.erase.mode : t];
   renderLayer();
 }
 const kindOf = () => E.sel ? (E.sel.t === 'rect' ? E.sel.k : E.sel.t === 'hl' ? (E.sel.red ? 'redact' : 'hi') : E.sel.t) : ({ text: 'text', white: 'white', hi: 'hi', draw: 'path', redact: 'redact' })[E.tool] || null;
 function updateProps() {
-  const k = kindOf(), v = E.sel || E.def[k] || {};
+  const k = kindOf(), v = E.sel || E.def[k] || {}, er = E.tool === 'erase';
+  $('#pEModeL').hidden = !er; $('#pESizeL').hidden = !er || E.def.erase.mode === 'area';
+  if (er) { $$('#pEModeL [data-em]').forEach(b => b.classList.toggle('on', b.dataset.em === E.def.erase.mode)); $('#pESize').value = E.def.erase.size; }
   $('#pFont').hidden = $('#pSize').hidden = $('#pBold').hidden = k !== 'text';
   $('#pWidthL').hidden = k !== 'path';
   $('#pThL').hidden = !(k === 'hi' && (!E.sel || E.sel.t === 'hl'));
@@ -1554,6 +1571,8 @@ $('#pSize').onchange = e => applyProp('size', Math.max(5, Math.min(300, +e.targe
 $('#pBold').onclick = () => applyProp('bold', $('#pBold').getAttribute('aria-pressed') !== 'true');
 $('#pColor').onchange = e => applyProp('color', e.target.value);
 $('#pDel').onclick = () => delAnnot();
+$('#pEModeL').onclick = e => { const b = e.target.closest('[data-em]'); if (!b) return; E.def.erase.mode = b.dataset.em; setTool('erase'); };
+$('#pESize').oninput = e => { E.def.erase.size = +e.target.value; renderLayer(); };
 function delAnnot() { if (!E.sel) return; pushUndo(); E.p.annots = E.p.annots.filter(a => a !== E.sel); E.sel = null; renderLayer(); }
 
 function startEdit(a) {
@@ -1609,8 +1628,10 @@ view.addEventListener('pointerdown', e => {
       E.p.annots.push(na); E.drag = { mode: 'rect', a: na, start: pt };
     }
   } else if (tool === 'erase') {
-    E.drag = { mode: 'erase', any: false, last: pt };
-    eraseAt(pt, E.drag);
+    if (E.def.erase.mode === 'area') {
+      const box = document.createElement('div'); box.className = 'esel'; layer.appendChild(box);
+      E.drag = { mode: 'earea', start: pt, box, r: [pt.x, pt.y, 0, 0] };
+    } else { E.drag = { mode: 'erase', any: false, last: pt }; eraseAt(pt, E.drag); }
   } else if (tool === 'draw') {
     pushUndo();
     const na = { t: 'path', pts: [[pt.x, pt.y]], color: E.def.path.color, width: E.def.path.width };
@@ -1636,6 +1657,10 @@ view.addEventListener('pointermove', e => {
     a.x = Math.min(d.start.x, pt.x); a.y = Math.min(d.start.y, pt.y); a.w = Math.abs(pt.x - d.start.x); a.h = Math.abs(pt.y - d.start.y);
   } else if (d.mode === 'hl') {
     a.rects = textRects(d, pt);
+  } else if (d.mode === 'earea') {
+    const x = Math.min(d.start.x, pt.x), y = Math.min(d.start.y, pt.y), w = Math.abs(pt.x - d.start.x), h = Math.abs(pt.y - d.start.y);
+    d.r = [x, y, w, h]; Object.assign(d.box.style, { left: x * E.z + 'px', top: y * E.z + 'px', width: w * E.z + 'px', height: h * E.z + 'px' });
+    return;
   } else if (d.mode === 'erase') {
     const steps = Math.max(1, Math.ceil(Math.hypot(pt.x - d.last.x, pt.y - d.last.y) * E.z / 6)); // fast strokes: rub along the way too
     for (let i = 1; i <= steps; i++) eraseAt({ x: d.last.x + (pt.x - d.last.x) * i / steps, y: d.last.y + (pt.y - d.last.y) * i / steps }, d);
@@ -1647,29 +1672,31 @@ view.addEventListener('pointermove', e => {
   }
   liveDraw();
 });
-/* Eraser. Drawings are cut where the eraser passes (the rest stays), highlights lose the lines it touches,
-   and covers, box highlights and redaction marks it touches are removed. Nothing is ever erased from the PDF itself. */
-function eraseAt(pt, d) {
-  const R = 9 / E.z, out = []; let changed = false;
-  const inBox = (x, y, q, m) => x >= q[0] - m && x <= q[0] + q[2] + m && y >= q[1] - m && y <= q[1] + q[3] + m;
+/* Eraser. Rub: drawings are cut where the eraser passes and highlights lose the lines it touches; covers, box highlights
+   and redaction marks it touches go. Whole marks: anything touched goes completely. Area: everything inside a box goes
+   (drawings are cut at its edge). Only what was added in JustStaple is erased, never the PDF itself. */
+const boxHit = (q, b) => q[0] <= b[0] + b[2] && q[0] + q[2] >= b[0] && q[1] <= b[1] + b[3] && q[1] + q[3] >= b[1];
+function eraseMarks(nearPt, box, whole, d) {
+  const out = []; let changed = false;
   for (const a of E.p.annots) {
     if (a.t === 'path') {
-      const r = R + a.width / 2, pts = [];
-      a.pts.forEach((q, i) => { // fill in long straight runs so the eraser can cut them
-        if (i) { const p0 = a.pts[i - 1], n = Math.ceil(Math.hypot(q[0] - p0[0], q[1] - p0[1]) / (r / 2)); for (let k = 1; k < n; k++) pts.push([p0[0] + (q[0] - p0[0]) * k / n, p0[1] + (q[1] - p0[1]) * k / n]); }
+      const step = Math.max(.25, 2.5 / E.z), pts = [];
+      a.pts.forEach((q, i) => { // fill in long straight runs so a cut can land between points
+        if (i) { const p0 = a.pts[i - 1], n = Math.ceil(Math.hypot(q[0] - p0[0], q[1] - p0[1]) / step); for (let k = 1; k < n; k++) pts.push([p0[0] + (q[0] - p0[0]) * k / n, p0[1] + (q[1] - p0[1]) * k / n]); }
         pts.push(q);
       });
-      const near = q => Math.hypot(q[0] - pt.x, q[1] - pt.y) <= r;
-      if (!pts.some(near)) { out.push(a); continue; }
-      changed = true; let run = [];
+      const hit = q => nearPt(q, a.width / 2);
+      if (!pts.some(hit)) { out.push(a); continue; }
+      changed = true; if (whole) continue;
+      let run = [];
       const flush = () => { if (run.length >= 2) out.push({ ...a, pts: run }); run = []; };
-      for (const q of pts) { if (near(q)) flush(); else run.push([+q[0].toFixed(2), +q[1].toFixed(2)]); }
+      for (const q of pts) { if (hit(q)) flush(); else run.push([+q[0].toFixed(2), +q[1].toFixed(2)]); }
       flush();
     } else if (a.t === 'hl') {
-      const [lx, ly] = rotv((360 - a.o) % 360, pt.x, pt.y), keep = a.rects.filter(q => !inBox(lx, ly, q, R * .5));
+      const vis = hlRects(a), keep = a.rects.filter((q, i) => !box(vis[i]));
       if (keep.length === a.rects.length) { out.push(a); continue; }
-      changed = true; if (keep.length) out.push({ ...a, rects: keep });
-    } else if (a.t === 'rect' && inBox(pt.x, pt.y, [a.x, a.y, a.w, a.h], R * .5)) changed = true;
+      changed = true; if (!whole && keep.length) out.push({ ...a, rects: keep });
+    } else if (a.t === 'rect' && box([a.x, a.y, a.w, a.h])) changed = true;
     else out.push(a);
   }
   if (!changed) return;
@@ -1677,8 +1704,17 @@ function eraseAt(pt, d) {
   E.p.annots = out; if (E.sel && !out.includes(E.sel)) E.sel = null;
   renderLayer();
 }
+function eraseAt(pt, d) {
+  const R = E.def.erase.size / 2 / E.z;
+  eraseMarks((q, pad) => Math.hypot(q[0] - pt.x, q[1] - pt.y) <= R + pad, b => boxHit(b, [pt.x - R, pt.y - R, 2 * R, 2 * R]), E.def.erase.mode === 'stroke', d);
+}
+function eraseArea(b, d) {
+  if (b[2] * E.z < 3 || b[3] * E.z < 3) return;
+  eraseMarks(q => q[0] >= b[0] && q[0] <= b[0] + b[2] && q[1] >= b[1] && q[1] <= b[1] + b[3], q => boxHit(q, b), false, d);
+}
 const endDrag = () => {
   const d = E.drag; if (!d) return; E.drag = null;
+  if (d.mode === 'earea') { d.box.remove(); eraseArea(d.r, d); }
   if (d.mode === 'rect' && (d.a.w < 2 || d.a.h < 2)) { E.p.annots = E.p.annots.filter(x => x !== d.a); S.undo.pop(); }
   if (d.mode === 'hl' && !d.a.rects.length) { E.p.annots = E.p.annots.filter(x => x !== d.a); S.undo.pop(); }
   if (d.mode === 'draw' && d.a.pts.length < 2) d.a.pts.push([d.a.pts[0][0] + .1, d.a.pts[0][1] + .1]);
