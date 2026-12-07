@@ -154,7 +154,7 @@ Drag along the words, or drag a box, to black them out. When you save, the black
 ### Changing or removing what you added
 Click **Select**, then click the item. Drag it to move it, change its options, or click the red bin (or press [[Delete]]) to remove it.
 
-**Eraser** rubs things out: drag it over drawings, highlights, covers or redaction marks. Drawings and highlights disappear only where you rub. The **Undo** and **Redo** arrows next to **Select** step back and forward, as many times as you need.
+**Eraser** rubs things out. Pick how it works next to the tools: **Rub** removes drawings and highlights only where you drag (set the **Size** slider like the pen's thickness), **Whole marks** removes each drawing, highlight, cover or redaction mark you touch, all of it, and **Area** removes everything you added inside a box you drag. The **Undo** and **Redo** arrows next to **Select** step back and forward, as many times as you need.
 
 > **Redaction marks can be removed only before you save.** In the saved file the blacked-out content is gone for good. Erasing a mark in JustStaple afterwards does not bring it back in that file.
 
@@ -234,5 +234,11 @@ You never need these, but they save time. On a Mac, use [[Cmd]] instead of [[Ctr
 - **Signed PDFs:** saving through JustStaple makes a digital signature invalid.
 - **Feels slow?** Very large files or many scanned pages take longer. Give it a moment.
 
+## Updates
+The **⋯** button at the top right has **What's new**, **Check for updates**, the user guide and privacy. Its last line shows which version you have.
+
+- **On the website or installed:** JustStaple fetches new versions by itself. When one is ready, a card says so: click **Update now**. If you have unsaved changes, it asks you to save first. After updating, a short **What's new** note lists the changes.
+- **The downloaded JustStaple.html:** it never goes online by itself. Click **⋯** then **Check for updates**. If there's a newer version, click **Download** and open the new file instead of the old one.
+
 ## Privacy
-Your files never leave your computer. JustStaple opens, edits and saves everything inside your browser; nothing is uploaded. See [JustStaple privacy](/staple/app/privacy.html).
+Your files never leave your computer. JustStaple opens, edits and saves everything inside your browser; nothing is uploaded. Checking for updates only asks madebyparadox.com for the latest version number. See [JustStaple privacy](/staple/app/privacy.html).

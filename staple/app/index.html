@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>window.JUST_PWA = true;</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JustStaple</title>
@@ -118,6 +119,17 @@ main{flex:1;overflow:auto;padding:16px}
 .toasts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:90;width:min(92vw,520px)}
 .toast{background:var(--ink);color:var(--desk);border-radius:12px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);overflow-wrap:anywhere}
 .toast.err{background:var(--danger);color:#16141A}
+.toast.card{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:12px 14px 12px 16px;position:relative}
+.toast.card b{display:block;margin:0 22px 4px 0}.toast.card ul{margin:4px 0 0;padding-left:18px}.toast.card li{margin:2px 0}
+.toast.card .v{font:600 11px var(--mono,"JetBrains Mono",monospace);letter-spacing:.06em;color:var(--muted);margin:8px 0 0;text-transform:uppercase}
+.toast.card .acts2{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.toast.card .x{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;background:none;border-radius:50%;cursor:pointer;color:var(--muted);font-size:18px;line-height:1}
+.menuwrap{position:relative}
+.appmenu{position:absolute;right:0;top:calc(100% + 6px);min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.2);padding:6px;z-index:80;display:flex;flex-direction:column}
+.appmenu[hidden]{display:none}
+.appmenu>button,.appmenu>a{display:flex;align-items:center;gap:10px;padding:9px 10px;border:0;background:none;border-radius:8px;color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.appmenu>button:hover,.appmenu>a:hover,.appmenu>button:focus-visible,.appmenu>a:focus-visible{background:var(--desk)}
+.appmenu .ver{margin:6px 10px 4px;padding-top:8px;border-top:1px solid var(--line);font:12px var(--mono,"JetBrains Mono",monospace);color:var(--muted)}
 
 /* editor */
 .editor{position:fixed;inset:var(--toph,57px) 0 0 0;z-index:40;background:var(--desk);display:flex;flex-direction:column}
@@ -142,7 +154,10 @@ main{flex:1;overflow:auto;padding:16px}
 .elayer{position:absolute;inset:0;overflow:hidden;touch-action:pan-x pan-y pinch-zoom}
 .eview:not(.t-select) .elayer{touch-action:none}
 .eview.t-text .elayer{cursor:text}
-.eview.t-erase .elayer{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='9' fill='rgba(255,255,255,.55)' stroke='%2316141A' stroke-width='1.5'/%3E%3C/svg%3E") 11 11,crosshair}
+.eview.t-erase .elayer{cursor:var(--ec,crosshair)}
+.esel{position:absolute;border:1.5px dashed #F23B3B;background:rgba(242,59,59,.08);pointer-events:none}
+.segs{display:inline-flex;gap:0}.segs .btn{border-radius:0;margin-left:-1px}.segs .btn:first-child{border-radius:9px 0 0 9px;margin-left:0}.segs .btn:last-child{border-radius:0 9px 9px 0}
+.segs .btn.on{background:var(--accent-soft,#fde3e3);border-color:var(--accent,#F23B3B);position:relative;z-index:1}
 .eview.t-erase .an{pointer-events:none}
 .tools .tsep{width:1px;align-self:stretch;margin:4px 2px;background:var(--line)}
 .eview.t-white .elayer,.eview.t-redact .elayer,.eview.t-hi .elayer,.eview.t-draw .elayer{cursor:crosshair}
@@ -290,6 +305,16 @@ main.has-pages .signoff{align-items:flex-end}
     <button class="btn printbtn" id="bPrint" data-i="print" title="Print all pages (Ctrl+P)" disabled>Print</button>
     <button class="btn" id="bExport" data-i="download" title="Choose name, split and size options (Ctrl+Shift+S)" disabled>Save as…</button>
     <button class="btn primary" id="bSave" data-i="save" title="Save all pages as one PDF (Ctrl+S)" disabled>Save</button>
+    <div class="menuwrap">
+      <button class="btn ico" id="bMenu" data-i="more" title="More: what's new, updates, help" aria-label="More" aria-haspopup="menu" aria-expanded="false"></button>
+      <div class="appmenu" id="appMenu" role="menu" hidden>
+        <button type="button" role="menuitem" id="mNew" data-i="star">What's new</button>
+        <button type="button" role="menuitem" id="mUpd" data-i="refresh">Check for updates</button>
+        <a role="menuitem" id="mGuide" data-i="help" href="https://madebyparadox.com/staple/guide/" target="_blank" rel="noopener">User guide</a>
+        <a role="menuitem" id="mPriv" data-i="shield" href="https://madebyparadox.com/staple/app/privacy.html" target="_blank" rel="noopener">Privacy</a>
+        <p class="ver" id="mVer"></p>
+      </div>
+    </div>
   </div>
   <input type="file" id="fileIn" multiple accept="application/pdf,.pdf,image/*" hidden>
 </header>
@@ -337,7 +362,7 @@ main.has-pages .signoff{align-items:flex-end}
     </ul>
   </section>
   <ul class="grid" id="grid"></ul>
-  <footer class="signoff"><svg viewBox="-4 -4 653.6 104" role="img" aria-label="by Paradox"><path d="M20.8 76.6Q16.7 76.6 14.2 74.3Q11.7 72 11.7 68L13.2 69.5H11.7V76H5.2V31.1H11.8V40.8L11.6 48.6H13.2L11.7 50.2Q11.7 46.2 14.2 43.9Q16.7 41.6 20.8 41.6Q26 41.6 29 45Q32.1 48.4 32.1 54.4V63.9Q32.1 69.7 29 73.2Q26 76.6 20.8 76.6ZM18.6 70.8Q21.8 70.8 23.7 69Q25.5 67.1 25.5 63.5V54.7Q25.5 51.1 23.7 49.2Q21.8 47.3 18.6 47.3Q15.4 47.3 13.6 49.3Q11.8 51.2 11.8 54.7V63.5Q11.8 67 13.6 68.9Q15.4 70.8 18.6 70.8ZM41.9 87.1 46.8 74 34.2 42.2H41.5L48.6 61.2Q49 62.5 49.4 64.2Q49.9 65.9 50.2 67Q50.4 65.9 50.9 64.2Q51.3 62.5 51.7 61.2L58.4 42.2H65.4L49 87.1Z" fill="#F23B3B"/><path d="M87.6,56 L87.6,88 L107.6,88 L107.6,56 L155.6,56 L155.6,16 L139.6,0 L107.6,0 L87.6,0ZM135.6,20 L135.6,36 L107.6,36 L107.6,20ZM233.6,88 L233.6,16 L217.6,0 L181.6,0 L165.6,16 L165.6,88 L185.6,88 L185.6,62 L213.6,62 L213.6,88ZM185.6,20 L213.6,20 L213.6,44 L185.6,44ZM263.6,88 L263.6,56 L273.3,56 L291.6,88 L315.6,88 L297.3,56 L311.6,56 L311.6,16 L295.6,0 L263.6,0 L243.6,0 L243.6,56 L243.6,88ZM263.6,36 L263.6,20 L291.6,20 L291.6,36ZM373.6,88 L393.6,88 L393.6,16 L377.6,0 L341.6,0 L325.6,16 L325.6,88 L345.6,88 L345.6,62 L373.6,62ZM345.6,44 L345.6,20 L373.6,20 L373.6,44ZM449.6,0 L403.6,0 L403.6,88 L449.6,88 L471.6,66 L471.6,22ZM423.6,68 L423.6,20 L451.6,20 L451.6,68ZM497.6,0 L481.6,16 L481.6,88 L533.6,88 L549.6,72 L549.6,0ZM501.6,68 L501.6,20 L529.6,20 L529.6,68Z" fill="currentColor"/><g transform="translate(553.6 -6)"><path d="M92,6 L68,6 L53.3,27.5 L65.3,45.1ZM8,94 L32,94 L62,50 L38,50Z" fill="currentColor"/><path d="M32,6 L8,6 L38,50 L62,50ZM68,94 L92,94 L65.3,54.9 L53.3,72.5Z" fill="#F23B3B"/></g></svg><nav class="legal"><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><span>v1.1.0</span></nav></footer>
+  <footer class="signoff"><svg viewBox="-4 -4 653.6 104" role="img" aria-label="by Paradox"><path d="M20.8 76.6Q16.7 76.6 14.2 74.3Q11.7 72 11.7 68L13.2 69.5H11.7V76H5.2V31.1H11.8V40.8L11.6 48.6H13.2L11.7 50.2Q11.7 46.2 14.2 43.9Q16.7 41.6 20.8 41.6Q26 41.6 29 45Q32.1 48.4 32.1 54.4V63.9Q32.1 69.7 29 73.2Q26 76.6 20.8 76.6ZM18.6 70.8Q21.8 70.8 23.7 69Q25.5 67.1 25.5 63.5V54.7Q25.5 51.1 23.7 49.2Q21.8 47.3 18.6 47.3Q15.4 47.3 13.6 49.3Q11.8 51.2 11.8 54.7V63.5Q11.8 67 13.6 68.9Q15.4 70.8 18.6 70.8ZM41.9 87.1 46.8 74 34.2 42.2H41.5L48.6 61.2Q49 62.5 49.4 64.2Q49.9 65.9 50.2 67Q50.4 65.9 50.9 64.2Q51.3 62.5 51.7 61.2L58.4 42.2H65.4L49 87.1Z" fill="#F23B3B"/><path d="M87.6,56 L87.6,88 L107.6,88 L107.6,56 L155.6,56 L155.6,16 L139.6,0 L107.6,0 L87.6,0ZM135.6,20 L135.6,36 L107.6,36 L107.6,20ZM233.6,88 L233.6,16 L217.6,0 L181.6,0 L165.6,16 L165.6,88 L185.6,88 L185.6,62 L213.6,62 L213.6,88ZM185.6,20 L213.6,20 L213.6,44 L185.6,44ZM263.6,88 L263.6,56 L273.3,56 L291.6,88 L315.6,88 L297.3,56 L311.6,56 L311.6,16 L295.6,0 L263.6,0 L243.6,0 L243.6,56 L243.6,88ZM263.6,36 L263.6,20 L291.6,20 L291.6,36ZM373.6,88 L393.6,88 L393.6,16 L377.6,0 L341.6,0 L325.6,16 L325.6,88 L345.6,88 L345.6,62 L373.6,62ZM345.6,44 L345.6,20 L373.6,20 L373.6,44ZM449.6,0 L403.6,0 L403.6,88 L449.6,88 L471.6,66 L471.6,22ZM423.6,68 L423.6,20 L451.6,20 L451.6,68ZM497.6,0 L481.6,16 L481.6,88 L533.6,88 L549.6,72 L549.6,0ZM501.6,68 L501.6,20 L529.6,20 L529.6,68Z" fill="currentColor"/><g transform="translate(553.6 -6)"><path d="M92,6 L68,6 L53.3,27.5 L65.3,45.1ZM8,94 L32,94 L62,50 L38,50Z" fill="currentColor"/><path d="M32,6 L8,6 L38,50 L62,50ZM68,94 L92,94 L65.3,54.9 L53.3,72.5Z" fill="#F23B3B"/></g></svg><nav class="legal"><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><span>v1.3.0</span></nav></footer>
 </main>
 
 <div class="dropveil" id="veil" hidden><div>Drop to add</div></div>
@@ -387,6 +412,12 @@ main.has-pages .signoff{align-items:flex-end}
       <label class="sl" id="pWidthL">Thickness <input type="range" id="pWidth" min="0.5" max="20" step="0.5" value="2"></label>
       <label class="sl" id="pThL" title="How much of the line height the highlight covers. Low values give an underline.">Thickness <input type="range" id="pTh" min="10" max="130" step="5" value="100"></label>
       <label class="sl" id="pOpL">Brightness <input type="range" id="pOp" min="10" max="100" step="5" value="45"></label>
+      <span class="segs" id="pEModeL" role="group" aria-label="Eraser type">
+        <button type="button" class="btn sm" data-em="rub" title="Rub out only where you drag">Rub</button>
+        <button type="button" class="btn sm" data-em="stroke" title="Remove each whole stroke or mark you touch">Whole marks</button>
+        <button type="button" class="btn sm" data-em="area" title="Drag a box: everything you added inside it goes">Area</button>
+      </span>
+      <label class="sl" id="pESizeL">Size <input type="range" id="pESize" min="6" max="90" step="2" value="18"></label>
       <button class="btn sm ico danger" id="pDel" data-i="trash" title="Delete selected item (Del)" aria-label="Delete selected item"></button>
     </div>
     <span id="edHint"></span>
@@ -496,7 +527,7 @@ const ICONS = {
   save: 'M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6', print: 'M7 8V4h10v4M7 17H5V9h14v8h-2M7 14h10v6H7z', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   up: 'M6 15l6-6 6 6', down: 'M6 9l6 6 6-6', form: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h4', cal: 'M5 6h14v14H5zM5 10h14M9 4v4M15 4v4', extract: 'M6 3h8l4 4v6M14 3v4h4M6 3v18h6M15 16h6M18 13l3 3-3 3', split: 'M6 3h12v7H6zM6 14h12v7H6z',
   cursor: 'M5 3l14 8-6 2-2 6z', text: 'M5 7V5h14v2M12 5v14M9 19h6', image: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M8 9h.01',
-  square: 'M5 7h14v10H5z', redact: 'M3 9h18v6H3zM3 12h18M7 9v6M11 9v6M15 9v6M19 9v6', marker: 'M4 20h6M14 4l6 6-8 8H8v-4z', pen: 'M3 17c3-7 5 4 8-2s4-6 6-2 2 3 4 1', eraser: 'M16 3l5 5-10 10H6l-3-3zM10 9l5 5M6 21h14'
+  square: 'M5 7h14v10H5z', redact: 'M3 9h18v6H3zM3 12h18M7 9v6M11 9v6M15 9v6M19 9v6', marker: 'M4 20h6M14 4l6 6-8 8H8v-4z', pen: 'M3 17c3-7 5 4 8-2s4-6 6-2 2 3 4 1', more: 'M5 12h.01M12 12h.01M19 12h.01', star: 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z', refresh: 'M20 11a8 8 0 10-2.3 5.7M20 4v7h-7', help: 'M12 21a9 9 0 110-18 9 9 0 010 18zM9.5 9a2.5 2.5 0 114 2c-1 .6-1.5 1.2-1.5 2.5M12 17h.01', shield: 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z', eraser: 'M16 3l5 5-10 10H6l-3-3zM10 9l5 5M6 21h14'
 };
 const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
 $$('[data-i]').forEach(b => b.insertAdjacentHTML('afterbegin', icon(b.dataset.i)));
@@ -509,6 +540,132 @@ function toast(msg, err) {
   $('#toasts').appendChild(t);
   setTimeout(() => t.remove(), err ? 7000 : 3500);
 }
+
+/* A card that stays until closed, with optional buttons: [[label, onClick, primary]] */
+function notice(title, body, actions = [], key) {
+  if (key) { const old = document.querySelector(`.toast.card[data-key="${key}"]`); if (old) old.remove(); }
+  const t = document.createElement('div'); t.className = 'toast card'; if (key) t.dataset.key = key;
+  t.setAttribute('role', 'status');
+  t.innerHTML = `<button class="x" type="button" aria-label="Close">×</button><b></b><div class="nb"></div><div class="acts2"></div>`;
+  t.querySelector('b').textContent = title;
+  if (typeof body === 'string') t.querySelector('.nb').textContent = body; else if (body) t.querySelector('.nb').appendChild(body);
+  for (const [label, fn, primary] of actions) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sm' + (primary ? ' primary' : ''); b.textContent = label;
+    b.onclick = () => fn(t, b); t.querySelector('.acts2').appendChild(b);
+  }
+  if (!actions.length) t.querySelector('.acts2').remove();
+  t.querySelector('.x').onclick = () => t.remove();
+  $('#toasts').appendChild(t);
+  return t;
+}
+
+/* ---------- version, what's new and updates ---------- */
+// Version and notes come from src/version.json at build time. The web app (window.JUST_PWA) updates itself through
+// its service worker; the downloaded file only looks online when the person clicks Check for updates.
+const APP_VERSION = "1.3.0", APP_NOTES = [{"v":"1.3.0","items":["Updates are easier: an Update now button when a new version is ready, and Check for updates in the menu (the ⋯ button, top right)."]},{"v":"1.2.0","items":["Eraser size: set it with the Size slider.","Whole marks: remove a whole stroke, highlight or mark with one touch.","Area: drag a box to clear everything you added inside it."]},{"v":"1.1.0","items":["Eraser: rub out drawings, highlights, covers and redaction marks (before you save).","Undo and Redo arrows next to the page tools."]}];
+const SITE = 'https://madebyparadox.com/staple/';
+const vcmp = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
+function notesList(notes) {
+  const box = document.createElement('div');
+  notes.forEach((n, i) => {
+    if (notes.length > 1) { const v = document.createElement('p'); v.className = 'v'; v.textContent = 'Version ' + n.v; box.appendChild(v); }
+    const ul = document.createElement('ul');
+    for (const it of n.items) { const li = document.createElement('li'); li.textContent = it; ul.appendChild(li); }
+    box.appendChild(ul);
+  });
+  return box;
+}
+function showWhatsNew(since) {
+  const notes = APP_NOTES.filter(n => since ? vcmp(n.v, since) > 0 && vcmp(n.v, APP_VERSION) <= 0 : n.v === APP_VERSION);
+  if (!notes.length) { notice(`JustStaple ${APP_VERSION}`, 'Nothing new to list for this version.', [], 'new'); return; }
+  notice(`What's new in ${APP_VERSION}`, notesList(notes), [], 'new');
+}
+(() => { // after an update, say what changed (once)
+  let seen = null;
+  try {
+    seen = localStorage.getItem('juststaple.version');
+    if (!seen && (localStorage.getItem('justpdf.fit') || localStorage.getItem('justpdf.side'))) seen = '1.0.0'; // used before versions were remembered
+    localStorage.setItem('juststaple.version', APP_VERSION);
+  } catch (e) {}
+  if (seen && vcmp(APP_VERSION, seen) > 0) setTimeout(() => showWhatsNew(seen), 600);
+})();
+const unsaved = () => D.list.filter(d => d.dirty);
+let swReg = null, swReload = false, swNext = null;
+function offerUpdate(worker, v = swNext) {
+  document.querySelector('.toast.card[data-key="chk"]')?.remove();
+  const go = (t, b) => {
+    const open = unsaved();
+    if (open.length && b.dataset.sure !== '1') {
+      t.querySelector('.nb').textContent = `Updating restarts JustStaple and closes your open files. Save ${open.length === 1 ? `"${open[0].name}"` : 'your open files'} first, or update anyway.`;
+      b.textContent = 'Update anyway'; b.dataset.sure = '1'; return;
+    }
+    b.disabled = true; b.textContent = 'Updating…';
+    swReload = true;
+    worker.postMessage('skip');
+    setTimeout(() => location.reload(), 4000); // in case the switch-over is not reported
+  };
+  notice(v ? `JustStaple ${v} is ready` : 'A new version of JustStaple is ready', 'Update now to start using it. It takes a second.', [['Update now', go, true]], 'upd');
+}
+if (window.JUST_PWA && 'serviceWorker' in navigator) addEventListener('load', async () => {
+  try { swReg = await navigator.serviceWorker.register('sw.js'); } catch (e) { return; }
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (swReload) location.reload(); });
+  if (swReg.waiting && navigator.serviceWorker.controller) offerUpdate(swReg.waiting);
+  swReg.addEventListener('updatefound', () => {
+    const w = swReg.installing;
+    w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offerUpdate(w); });
+  });
+});
+async function checkUpdates() {
+  const card = notice('Checking for updates…', window.JUST_PWA ? '' : 'Asking madebyparadox.com for the latest version number.', [], 'chk');
+  let remote;
+  try {
+    const r = await fetch((window.JUST_PWA ? 'version.json' : SITE + 'app/version.json') + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    remote = await r.json();
+  } catch (e) {
+    card.remove(); notice('Could not check for updates', 'madebyparadox.com could not be reached. Check your internet connection and try again.', [], 'chk'); return;
+  }
+  card.remove();
+  if (!remote || !remote.version || vcmp(remote.version, APP_VERSION) <= 0) { notice(`You're up to date (${APP_VERSION})`, '', [], 'chk'); return; }
+  const news = (remote.notes || []).filter(n => vcmp(n.v, APP_VERSION) > 0);
+  if (window.JUST_PWA && swReg) { // the web app: fetch the new version in the background, then offer Update now
+    swNext = remote.version;
+    if (swReg.waiting) { offerUpdate(swReg.waiting, remote.version); return; }
+    notice(`Getting JustStaple ${remote.version}…`, news.length ? notesList(news) : '', [], 'chk');
+    try { await swReg.update(); } catch (e) {}
+    setTimeout(() => { if (!swReg.installing && !swReg.waiting) notice(`JustStaple ${remote.version} is on its way`, 'The website is still publishing it. Try again in a few minutes.', [], 'chk'); else document.querySelector('.toast.card[data-key="chk"]')?.remove(); }, 2500);
+    return;
+  }
+  // the downloaded file (or any other copy): offer the new file
+  const body = document.createElement('div');
+  body.appendChild(document.createTextNode(`You have ${APP_VERSION}. Download the new file and open it instead of this one.`));
+  if (news.length) body.appendChild(notesList(news));
+  notice(`JustStaple ${remote.version} is available`, body, [
+    ['Open the website', () => window.open(SITE, '_blank', 'noopener')],
+    ['Download JustStaple ' + remote.version, async (t, b) => {
+      b.disabled = true; b.textContent = 'Downloading…';
+      try {
+        const r = await fetch(SITE + 'download/JustStaple.html?t=' + Date.now(), { cache: 'no-store' });
+        if (!r.ok) throw new Error(r.status);
+        await saveFile('JustStaple.html', new Blob([await r.arrayBuffer()], { type: 'text/html' }));
+        t.querySelector('.nb').textContent = 'Downloaded. Open the new JustStaple.html from your Downloads folder; you can delete this old copy.';
+        b.remove();
+      } catch (e) { b.disabled = false; b.textContent = 'Download JustStaple ' + remote.version; window.open(SITE, '_blank', 'noopener'); }
+    }, true]
+  ], 'chk');
+}
+(() => { // the ⋯ menu
+  const m = $('#appMenu'), btn = $('#bMenu');
+  $('#mVer').textContent = `JustStaple ${APP_VERSION} · Made by Paradox`;
+  if (window.JUST_PWA) $('#mPriv').href = 'privacy.html';
+  const close = () => { m.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  btn.onclick = e => { e.stopPropagation(); m.hidden = !m.hidden; btn.setAttribute('aria-expanded', String(!m.hidden)); if (!m.hidden) m.querySelector('button').focus(); };
+  document.addEventListener('click', e => { if (!m.hidden && !m.contains(e.target)) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) { close(); btn.focus(); } }, true);
+  m.addEventListener('click', e => { if (e.target.closest('button,a')) close(); });
+  $('#mNew').onclick = () => showWhatsNew();
+  $('#mUpd').onclick = () => checkUpdates();
+})();
 
 /* ---------- pdf.js worker ---------- */
 // Start the background worker ourselves: left to itself, pdf.js cannot start one for a page opened from disk
@@ -1269,7 +1426,7 @@ window.addEventListener('beforeunload', e => { if (D.list.some(d => d.dirty)) { 
 
 /* ---------- page editor ---------- */
 const E = { p: null, z: 1, tool: 'select', sel: null, editing: null, editNode: null, tok: 0, drag: null,
-  def: { text: { font: 'sans', size: 14, bold: false, color: '#111111' }, white: { color: '#ffffff' }, redact: { color: '#000000' }, hi: { color: '#ffe14d', op: .45, th: 1 }, path: { color: '#1a3fd1', width: 2 } } };
+  def: { text: { font: 'sans', size: 14, bold: false, color: '#111111' }, white: { color: '#ffffff' }, redact: { color: '#000000' }, hi: { color: '#ffe14d', op: .45, th: 1 }, path: { color: '#1a3fd1', width: 2 }, erase: { size: 18, mode: 'rub' } } };
 let layer = null, stage = null;
 const view = $('#edView'), col = $('#edCol'), side = $('#edSide');
 const HINTS = {
@@ -1280,6 +1437,8 @@ const HINTS = {
   redact: 'Drag along the words to black them out, or drag a box over pictures and scans. When you save, the page is stored as a picture and everything under the boxes is removed for good, and the saved file carries no bookmarks or title. Text on other lines stays searchable.',
   form: 'Click a box to fill it in: type, pick from a list, tick, or click a signature box to add a picture. Saved on its own, the form stays fillable for the next person.',
   erase: 'Rub over drawings, highlights, covers or redaction marks to remove them. Undo brings them back. Redaction marks can be removed until you save; in the saved file they are permanent.',
+  'erase-stroke': 'Touch a drawing, highlight, cover or redaction mark to remove all of it. Undo brings it back. Redaction marks can be removed until you save.',
+  'erase-area': 'Drag a box: everything you added inside it goes (drawings are cut at the edge of the box). Undo brings it back. Redaction marks can be removed until you save.',
   hi: 'Drag along the words to highlight them, across several lines if you like. On scans and pictures, drag a box instead.', draw: 'Draw with the mouse or your finger. Handy for signatures and marks.'
 };
 
@@ -1467,6 +1626,10 @@ function toStage(e) {
 function renderLayer() {
   if (E.editing) finishEdit(true);
   view.className = 'eview t-' + E.tool;
+  if (E.tool === 'erase') { // the eraser's cursor is a circle the size of the eraser
+    const er = E.def.erase, d = Math.min(120, Math.max(8, er.size)), c = d / 2 + 2, w = d + 4;
+    view.style.setProperty('--ec', er.mode === 'area' ? 'crosshair' : `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${w}'><circle cx='${c}' cy='${c}' r='${d / 2}' fill='rgba(255,255,255,.45)' stroke='#16141A' stroke-width='1.5'/></svg>`)}") ${Math.round(c)} ${Math.round(c)}, crosshair`);
+  }
   if (E.p) drawLayer(E.p, layer, E.sel);
   updateProps();
 }
@@ -1506,12 +1669,14 @@ function setTool(t) {
   if (t === 'image') { setActive(curPage()); $('#edImg').click(); return; }
   E.tool = t; if (t !== 'select') E.sel = null;
   $$('#edTools .tool').forEach(b => b.classList.toggle('on', b.dataset.tool === t));
-  $('#edHint').textContent = $('#edHint').title = HINTS[t];
+  $('#edHint').textContent = $('#edHint').title = HINTS[t === 'erase' && E.def.erase.mode !== 'rub' ? 'erase-' + E.def.erase.mode : t];
   renderLayer();
 }
 const kindOf = () => E.sel ? (E.sel.t === 'rect' ? E.sel.k : E.sel.t === 'hl' ? (E.sel.red ? 'redact' : 'hi') : E.sel.t) : ({ text: 'text', white: 'white', hi: 'hi', draw: 'path', redact: 'redact' })[E.tool] || null;
 function updateProps() {
-  const k = kindOf(), v = E.sel || E.def[k] || {};
+  const k = kindOf(), v = E.sel || E.def[k] || {}, er = E.tool === 'erase';
+  $('#pEModeL').hidden = !er; $('#pESizeL').hidden = !er || E.def.erase.mode === 'area';
+  if (er) { $$('#pEModeL [data-em]').forEach(b => b.classList.toggle('on', b.dataset.em === E.def.erase.mode)); $('#pESize').value = E.def.erase.size; }
   $('#pFont').hidden = $('#pSize').hidden = $('#pBold').hidden = k !== 'text';
   $('#pWidthL').hidden = k !== 'path';
   $('#pThL').hidden = !(k === 'hi' && (!E.sel || E.sel.t === 'hl'));
@@ -1554,6 +1719,8 @@ $('#pSize').onchange = e => applyProp('size', Math.max(5, Math.min(300, +e.targe
 $('#pBold').onclick = () => applyProp('bold', $('#pBold').getAttribute('aria-pressed') !== 'true');
 $('#pColor').onchange = e => applyProp('color', e.target.value);
 $('#pDel').onclick = () => delAnnot();
+$('#pEModeL').onclick = e => { const b = e.target.closest('[data-em]'); if (!b) return; E.def.erase.mode = b.dataset.em; setTool('erase'); };
+$('#pESize').oninput = e => { E.def.erase.size = +e.target.value; renderLayer(); };
 function delAnnot() { if (!E.sel) return; pushUndo(); E.p.annots = E.p.annots.filter(a => a !== E.sel); E.sel = null; renderLayer(); }
 
 function startEdit(a) {
@@ -1609,8 +1776,10 @@ view.addEventListener('pointerdown', e => {
       E.p.annots.push(na); E.drag = { mode: 'rect', a: na, start: pt };
     }
   } else if (tool === 'erase') {
-    E.drag = { mode: 'erase', any: false, last: pt };
-    eraseAt(pt, E.drag);
+    if (E.def.erase.mode === 'area') {
+      const box = document.createElement('div'); box.className = 'esel'; layer.appendChild(box);
+      E.drag = { mode: 'earea', start: pt, box, r: [pt.x, pt.y, 0, 0] };
+    } else { E.drag = { mode: 'erase', any: false, last: pt }; eraseAt(pt, E.drag); }
   } else if (tool === 'draw') {
     pushUndo();
     const na = { t: 'path', pts: [[pt.x, pt.y]], color: E.def.path.color, width: E.def.path.width };
@@ -1636,6 +1805,10 @@ view.addEventListener('pointermove', e => {
     a.x = Math.min(d.start.x, pt.x); a.y = Math.min(d.start.y, pt.y); a.w = Math.abs(pt.x - d.start.x); a.h = Math.abs(pt.y - d.start.y);
   } else if (d.mode === 'hl') {
     a.rects = textRects(d, pt);
+  } else if (d.mode === 'earea') {
+    const x = Math.min(d.start.x, pt.x), y = Math.min(d.start.y, pt.y), w = Math.abs(pt.x - d.start.x), h = Math.abs(pt.y - d.start.y);
+    d.r = [x, y, w, h]; Object.assign(d.box.style, { left: x * E.z + 'px', top: y * E.z + 'px', width: w * E.z + 'px', height: h * E.z + 'px' });
+    return;
   } else if (d.mode === 'erase') {
     const steps = Math.max(1, Math.ceil(Math.hypot(pt.x - d.last.x, pt.y - d.last.y) * E.z / 6)); // fast strokes: rub along the way too
     for (let i = 1; i <= steps; i++) eraseAt({ x: d.last.x + (pt.x - d.last.x) * i / steps, y: d.last.y + (pt.y - d.last.y) * i / steps }, d);
@@ -1647,29 +1820,31 @@ view.addEventListener('pointermove', e => {
   }
   liveDraw();
 });
-/* Eraser. Drawings are cut where the eraser passes (the rest stays), highlights lose the lines it touches,
-   and covers, box highlights and redaction marks it touches are removed. Nothing is ever erased from the PDF itself. */
-function eraseAt(pt, d) {
-  const R = 9 / E.z, out = []; let changed = false;
-  const inBox = (x, y, q, m) => x >= q[0] - m && x <= q[0] + q[2] + m && y >= q[1] - m && y <= q[1] + q[3] + m;
+/* Eraser. Rub: drawings are cut where the eraser passes and highlights lose the lines it touches; covers, box highlights
+   and redaction marks it touches go. Whole marks: anything touched goes completely. Area: everything inside a box goes
+   (drawings are cut at its edge). Only what was added in JustStaple is erased, never the PDF itself. */
+const boxHit = (q, b) => q[0] <= b[0] + b[2] && q[0] + q[2] >= b[0] && q[1] <= b[1] + b[3] && q[1] + q[3] >= b[1];
+function eraseMarks(nearPt, box, whole, d) {
+  const out = []; let changed = false;
   for (const a of E.p.annots) {
     if (a.t === 'path') {
-      const r = R + a.width / 2, pts = [];
-      a.pts.forEach((q, i) => { // fill in long straight runs so the eraser can cut them
-        if (i) { const p0 = a.pts[i - 1], n = Math.ceil(Math.hypot(q[0] - p0[0], q[1] - p0[1]) / (r / 2)); for (let k = 1; k < n; k++) pts.push([p0[0] + (q[0] - p0[0]) * k / n, p0[1] + (q[1] - p0[1]) * k / n]); }
+      const step = Math.max(.25, 2.5 / E.z), pts = [];
+      a.pts.forEach((q, i) => { // fill in long straight runs so a cut can land between points
+        if (i) { const p0 = a.pts[i - 1], n = Math.ceil(Math.hypot(q[0] - p0[0], q[1] - p0[1]) / step); for (let k = 1; k < n; k++) pts.push([p0[0] + (q[0] - p0[0]) * k / n, p0[1] + (q[1] - p0[1]) * k / n]); }
         pts.push(q);
       });
-      const near = q => Math.hypot(q[0] - pt.x, q[1] - pt.y) <= r;
-      if (!pts.some(near)) { out.push(a); continue; }
-      changed = true; let run = [];
+      const hit = q => nearPt(q, a.width / 2);
+      if (!pts.some(hit)) { out.push(a); continue; }
+      changed = true; if (whole) continue;
+      let run = [];
       const flush = () => { if (run.length >= 2) out.push({ ...a, pts: run }); run = []; };
-      for (const q of pts) { if (near(q)) flush(); else run.push([+q[0].toFixed(2), +q[1].toFixed(2)]); }
+      for (const q of pts) { if (hit(q)) flush(); else run.push([+q[0].toFixed(2), +q[1].toFixed(2)]); }
       flush();
     } else if (a.t === 'hl') {
-      const [lx, ly] = rotv((360 - a.o) % 360, pt.x, pt.y), keep = a.rects.filter(q => !inBox(lx, ly, q, R * .5));
+      const vis = hlRects(a), keep = a.rects.filter((q, i) => !box(vis[i]));
       if (keep.length === a.rects.length) { out.push(a); continue; }
-      changed = true; if (keep.length) out.push({ ...a, rects: keep });
-    } else if (a.t === 'rect' && inBox(pt.x, pt.y, [a.x, a.y, a.w, a.h], R * .5)) changed = true;
+      changed = true; if (!whole && keep.length) out.push({ ...a, rects: keep });
+    } else if (a.t === 'rect' && box([a.x, a.y, a.w, a.h])) changed = true;
     else out.push(a);
   }
   if (!changed) return;
@@ -1677,8 +1852,17 @@ function eraseAt(pt, d) {
   E.p.annots = out; if (E.sel && !out.includes(E.sel)) E.sel = null;
   renderLayer();
 }
+function eraseAt(pt, d) {
+  const R = E.def.erase.size / 2 / E.z;
+  eraseMarks((q, pad) => Math.hypot(q[0] - pt.x, q[1] - pt.y) <= R + pad, b => boxHit(b, [pt.x - R, pt.y - R, 2 * R, 2 * R]), E.def.erase.mode === 'stroke', d);
+}
+function eraseArea(b, d) {
+  if (b[2] * E.z < 3 || b[3] * E.z < 3) return;
+  eraseMarks(q => q[0] >= b[0] && q[0] <= b[0] + b[2] && q[1] >= b[1] && q[1] <= b[1] + b[3], q => boxHit(q, b), false, d);
+}
 const endDrag = () => {
   const d = E.drag; if (!d) return; E.drag = null;
+  if (d.mode === 'earea') { d.box.remove(); eraseArea(d.r, d); }
   if (d.mode === 'rect' && (d.a.w < 2 || d.a.h < 2)) { E.p.annots = E.p.annots.filter(x => x !== d.a); S.undo.pop(); }
   if (d.mode === 'hl' && !d.a.rects.length) { E.p.annots = E.p.annots.filter(x => x !== d.a); S.undo.pop(); }
   if (d.mode === 'draw' && d.a.pts.length < 2) d.a.pts.push([d.a.pts[0][0] + .1, d.a.pts[0][1] + .1]);
@@ -2526,15 +2710,6 @@ sync(); renderTabs(); sizeTop();
 window.__pdfwb = { S, E, D, openFiles, switchDoc, closeDoc, setFileMode: m => { fileMode = m; }, addFiles, buildDoc, sync, hitText, toStage, printDoc, setField, keepsForm };
 })();
 
-</script>
-<script>
-if ('serviceWorker' in navigator) addEventListener('load', () => {
-  const had = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('sw.js').then(reg => reg.addEventListener('updatefound', () => {
-    const w = reg.installing;
-    w && w.addEventListener('statechange', () => { if (w.state === 'activated' && had) justpdfToast('A new version of JustStaple is ready. Close and reopen it to use it.'); });
-  })).catch(() => {});
-});
 </script>
 <script>
 (() => {
