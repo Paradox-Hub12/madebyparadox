@@ -1,7 +1,7 @@
 ---
 title: How to use JustStaple
 intro: Join PDFs, put pages in order, fill in forms, add a signature, and save. No account. Nothing uploaded. Use it online, install it, or download it; it works offline, and your files never leave your computer.
-updated: 3 December 2026
+updated: 7 December 2026
 ---
 
 ## What JustStaple is
@@ -71,7 +71,7 @@ An open file shows one page at a time. Scroll, or use the arrows, to move throug
 2. **Organize:** see every page at once (next section).
 3. **Page list:** click a page to jump to it. **Pages** hides or shows it.
 4. **Up and down arrows.**
-5. **Tools:** Select, Fill in, Text, Picture, Cover, Redact, Highlight, Draw.
+5. **Tools:** Undo and Redo arrows, then Select, Fill in, Text, Picture, Cover, Redact, Highlight, Draw, Eraser.
 6. **Zoom:** smaller, percentage, bigger. Or hold [[Ctrl]] and roll the mouse wheel.
 7. **Fit width and Fit height.** JustStaple remembers your choice.
 8. **Print, Save as and Save** are always at the top.
@@ -108,7 +108,7 @@ Click **Organize** to see every page of the file at once. **The order here is th
 | Cut the file into several PDFs | Click **Split**, then choose one PDF per page, every few pages, or ranges you type |
 | Open a page large | Double-click it |
 
-> **Made a mistake?** Click the **Undo** arrow at the top, as many times as you need. The arrow next to it redoes.
+> **Made a mistake?** Click the **Undo** arrow, at the top or next to the page tools, as many times as you need. The arrow next to it redoes.
 
 ## Adding things to a page
 With a page open, pick a tool at the top. A short tip tells you what to do next, and the tool's options (colour, size and so on) appear beside it.
@@ -153,6 +153,10 @@ Drag along the words, or drag a box, to black them out. When you save, the black
 
 ### Changing or removing what you added
 Click **Select**, then click the item. Drag it to move it, change its options, or click the red bin (or press [[Delete]]) to remove it.
+
+**Eraser** rubs things out: drag it over drawings, highlights, covers or redaction marks. Drawings and highlights disappear only where you rub. The **Undo** and **Redo** arrows next to **Select** step back and forward, as many times as you need.
+
+> **Redaction marks can be removed only before you save.** In the saved file the blacked-out content is gone for good. Erasing a mark in JustStaple afterwards does not bring it back in that file.
 
 ## Filling in forms
 Some PDFs have boxes to fill in, such as leave or request forms. They open with **Fill in** already chosen. Boxes that add up, such as a total, work themselves out as you type.

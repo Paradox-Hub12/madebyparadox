@@ -142,6 +142,9 @@ main{flex:1;overflow:auto;padding:16px}
 .elayer{position:absolute;inset:0;overflow:hidden;touch-action:pan-x pan-y pinch-zoom}
 .eview:not(.t-select) .elayer{touch-action:none}
 .eview.t-text .elayer{cursor:text}
+.eview.t-erase .elayer{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='9' fill='rgba(255,255,255,.55)' stroke='%2316141A' stroke-width='1.5'/%3E%3C/svg%3E") 11 11,crosshair}
+.eview.t-erase .an{pointer-events:none}
+.tools .tsep{width:1px;align-self:stretch;margin:4px 2px;background:var(--line)}
 .eview.t-white .elayer,.eview.t-redact .elayer,.eview.t-hi .elayer,.eview.t-draw .elayer{cursor:crosshair}
 .an{position:absolute;cursor:move;transform-origin:0 0;touch-action:none}
 .eview:not(.t-select) .an{cursor:inherit}
@@ -334,7 +337,7 @@ main.has-pages .signoff{align-items:flex-end}
     </ul>
   </section>
   <ul class="grid" id="grid"></ul>
-  <footer class="signoff"><svg viewBox="-4 -4 653.6 104" role="img" aria-label="by Paradox"><path d="M20.8 76.6Q16.7 76.6 14.2 74.3Q11.7 72 11.7 68L13.2 69.5H11.7V76H5.2V31.1H11.8V40.8L11.6 48.6H13.2L11.7 50.2Q11.7 46.2 14.2 43.9Q16.7 41.6 20.8 41.6Q26 41.6 29 45Q32.1 48.4 32.1 54.4V63.9Q32.1 69.7 29 73.2Q26 76.6 20.8 76.6ZM18.6 70.8Q21.8 70.8 23.7 69Q25.5 67.1 25.5 63.5V54.7Q25.5 51.1 23.7 49.2Q21.8 47.3 18.6 47.3Q15.4 47.3 13.6 49.3Q11.8 51.2 11.8 54.7V63.5Q11.8 67 13.6 68.9Q15.4 70.8 18.6 70.8ZM41.9 87.1 46.8 74 34.2 42.2H41.5L48.6 61.2Q49 62.5 49.4 64.2Q49.9 65.9 50.2 67Q50.4 65.9 50.9 64.2Q51.3 62.5 51.7 61.2L58.4 42.2H65.4L49 87.1Z" fill="#F23B3B"/><path d="M87.6,56 L87.6,88 L107.6,88 L107.6,56 L155.6,56 L155.6,16 L139.6,0 L107.6,0 L87.6,0ZM135.6,20 L135.6,36 L107.6,36 L107.6,20ZM233.6,88 L233.6,16 L217.6,0 L181.6,0 L165.6,16 L165.6,88 L185.6,88 L185.6,62 L213.6,62 L213.6,88ZM185.6,20 L213.6,20 L213.6,44 L185.6,44ZM263.6,88 L263.6,56 L273.3,56 L291.6,88 L315.6,88 L297.3,56 L311.6,56 L311.6,16 L295.6,0 L263.6,0 L243.6,0 L243.6,56 L243.6,88ZM263.6,36 L263.6,20 L291.6,20 L291.6,36ZM373.6,88 L393.6,88 L393.6,16 L377.6,0 L341.6,0 L325.6,16 L325.6,88 L345.6,88 L345.6,62 L373.6,62ZM345.6,44 L345.6,20 L373.6,20 L373.6,44ZM449.6,0 L403.6,0 L403.6,88 L449.6,88 L471.6,66 L471.6,22ZM423.6,68 L423.6,20 L451.6,20 L451.6,68ZM497.6,0 L481.6,16 L481.6,88 L533.6,88 L549.6,72 L549.6,0ZM501.6,68 L501.6,20 L529.6,20 L529.6,68Z" fill="currentColor"/><g transform="translate(553.6 -6)"><path d="M92,6 L68,6 L53.3,27.5 L65.3,45.1ZM8,94 L32,94 L62,50 L38,50Z" fill="currentColor"/><path d="M32,6 L8,6 L38,50 L62,50ZM68,94 L92,94 L65.3,54.9 L53.3,72.5Z" fill="#F23B3B"/></g></svg><nav class="legal"><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><span>v1.0.0</span></nav></footer>
+  <footer class="signoff"><svg viewBox="-4 -4 653.6 104" role="img" aria-label="by Paradox"><path d="M20.8 76.6Q16.7 76.6 14.2 74.3Q11.7 72 11.7 68L13.2 69.5H11.7V76H5.2V31.1H11.8V40.8L11.6 48.6H13.2L11.7 50.2Q11.7 46.2 14.2 43.9Q16.7 41.6 20.8 41.6Q26 41.6 29 45Q32.1 48.4 32.1 54.4V63.9Q32.1 69.7 29 73.2Q26 76.6 20.8 76.6ZM18.6 70.8Q21.8 70.8 23.7 69Q25.5 67.1 25.5 63.5V54.7Q25.5 51.1 23.7 49.2Q21.8 47.3 18.6 47.3Q15.4 47.3 13.6 49.3Q11.8 51.2 11.8 54.7V63.5Q11.8 67 13.6 68.9Q15.4 70.8 18.6 70.8ZM41.9 87.1 46.8 74 34.2 42.2H41.5L48.6 61.2Q49 62.5 49.4 64.2Q49.9 65.9 50.2 67Q50.4 65.9 50.9 64.2Q51.3 62.5 51.7 61.2L58.4 42.2H65.4L49 87.1Z" fill="#F23B3B"/><path d="M87.6,56 L87.6,88 L107.6,88 L107.6,56 L155.6,56 L155.6,16 L139.6,0 L107.6,0 L87.6,0ZM135.6,20 L135.6,36 L107.6,36 L107.6,20ZM233.6,88 L233.6,16 L217.6,0 L181.6,0 L165.6,16 L165.6,88 L185.6,88 L185.6,62 L213.6,62 L213.6,88ZM185.6,20 L213.6,20 L213.6,44 L185.6,44ZM263.6,88 L263.6,56 L273.3,56 L291.6,88 L315.6,88 L297.3,56 L311.6,56 L311.6,16 L295.6,0 L263.6,0 L243.6,0 L243.6,56 L243.6,88ZM263.6,36 L263.6,20 L291.6,20 L291.6,36ZM373.6,88 L393.6,88 L393.6,16 L377.6,0 L341.6,0 L325.6,16 L325.6,88 L345.6,88 L345.6,62 L373.6,62ZM345.6,44 L345.6,20 L373.6,20 L373.6,44ZM449.6,0 L403.6,0 L403.6,88 L449.6,88 L471.6,66 L471.6,22ZM423.6,68 L423.6,20 L451.6,20 L451.6,68ZM497.6,0 L481.6,16 L481.6,88 L533.6,88 L549.6,72 L549.6,0ZM501.6,68 L501.6,20 L529.6,20 L529.6,68Z" fill="currentColor"/><g transform="translate(553.6 -6)"><path d="M92,6 L68,6 L53.3,27.5 L65.3,45.1ZM8,94 L32,94 L62,50 L38,50Z" fill="currentColor"/><path d="M32,6 L8,6 L38,50 L62,50ZM68,94 L92,94 L65.3,54.9 L53.3,72.5Z" fill="#F23B3B"/></g></svg><nav class="legal"><a href="privacy.html">Privacy</a><a href="credits.html">Credits</a><span>v1.1.0</span></nav></footer>
 </main>
 
 <div class="dropveil" id="veil" hidden><div>Drop to add</div></div>
@@ -352,6 +355,9 @@ main.has-pages .signoff{align-items:flex-end}
       <button class="btn sm ico" id="edNext" data-i="down" title="Down" aria-label="Down"></button>
     </div>
     <div class="row tight tools" id="edTools">
+      <button class="btn sm ico" id="edUndo" data-i="undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled></button>
+      <button class="btn sm ico" id="edRedo" data-i="redo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled></button>
+      <span class="tsep" aria-hidden="true"></span>
       <button class="btn sm tool" data-tool="select" data-i="cursor" title="Select and move">Select</button>
       <button class="btn sm tool" data-tool="form" data-i="form" title="Fill in the form's boxes" hidden>Fill in</button>
       <button class="btn sm tool" data-tool="text" data-i="text" title="Click on the page to type">Text</button>
@@ -360,6 +366,7 @@ main.has-pages .signoff{align-items:flex-end}
       <button class="btn sm tool" data-tool="redact" data-i="redact" title="Black out content and remove it from the saved file">Redact</button>
       <button class="btn sm tool" data-tool="hi" data-i="marker" title="Drag along text to highlight it">Highlight</button>
       <button class="btn sm tool" data-tool="draw" data-i="pen" title="Draw freehand">Draw</button>
+      <button class="btn sm tool" data-tool="erase" data-i="eraser" title="Rub out drawings, highlights, covers and redactions">Eraser</button>
     </div>
     <div class="row tight zoomer">
       <button class="btn sm ico" id="zOut" data-i="minus" title="Zoom out" aria-label="Zoom out"></button>
@@ -489,7 +496,7 @@ const ICONS = {
   save: 'M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6', print: 'M7 8V4h10v4M7 17H5V9h14v8h-2M7 14h10v6H7z', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   up: 'M6 15l6-6 6 6', down: 'M6 9l6 6 6-6', form: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h4', cal: 'M5 6h14v14H5zM5 10h14M9 4v4M15 4v4', extract: 'M6 3h8l4 4v6M14 3v4h4M6 3v18h6M15 16h6M18 13l3 3-3 3', split: 'M6 3h12v7H6zM6 14h12v7H6z',
   cursor: 'M5 3l14 8-6 2-2 6z', text: 'M5 7V5h14v2M12 5v14M9 19h6', image: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M8 9h.01',
-  square: 'M5 7h14v10H5z', redact: 'M3 9h18v6H3zM3 12h18M7 9v6M11 9v6M15 9v6M19 9v6', marker: 'M4 20h6M14 4l6 6-8 8H8v-4z', pen: 'M3 17c3-7 5 4 8-2s4-6 6-2 2 3 4 1'
+  square: 'M5 7h14v10H5z', redact: 'M3 9h18v6H3zM3 12h18M7 9v6M11 9v6M15 9v6M19 9v6', marker: 'M4 20h6M14 4l6 6-8 8H8v-4z', pen: 'M3 17c3-7 5 4 8-2s4-6 6-2 2 3 4 1', eraser: 'M16 3l5 5-10 10H6l-3-3zM10 9l5 5M6 21h14'
 };
 const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
 $$('[data-i]').forEach(b => b.insertAdjacentHTML('afterbegin', icon(b.dataset.i)));
@@ -525,7 +532,9 @@ const grid = $('#grid');
 
 const formSrcs = () => [...new Set(S.pages.map(p => p.src))].filter(x => x.hasForm);
 const snap = () => ({ pages: S.pages.map(p => ({ p, rot: p.rot, annots: clone(p.annots) })), sel: [...S.sel], forms: formSrcs().map(x => ({ x, fv: clone(x.fv) })) });
-function pushUndo() { S.undo.push(snap()); if (S.undo.length > 60) S.undo.shift(); S.redo = []; if (D.cur && !D.cur.dirty) { D.cur.dirty = true; renderTabs(); } }
+function pushUndo() { S.undo.push(snap()); if (S.undo.length > 60) S.undo.shift(); S.redo = []; histBtns(); if (D.cur && !D.cur.dirty) { D.cur.dirty = true; renderTabs(); } }
+/* Undo/Redo buttons (top bar and page editor) follow the history at once, also while editing a page. */
+function histBtns() { $('#bUndo').disabled = $('#edUndo').disabled = !S.undo.length; $('#bRedo').disabled = $('#edRedo').disabled = !S.redo.length; }
 function restore(s) {
   S.pages = s.pages.map(e => { e.p.rot = e.rot; e.p.annots = e.annots.filter(a => a.t !== 'text' || a.text); return e.p; });
   S.sel = new Set(s.sel.filter(id => S.pages.some(p => p.id === id)));
@@ -1156,7 +1165,7 @@ function sync() {
   $('#count').innerHTML = `<b>${n}</b> page${n === 1 ? '' : 's'}` + (s ? ` · <b>${s}</b> selected` : '');
   $$('.needsel').forEach(b => b.disabled = !s);
   $$('.needone').forEach(b => b.disabled = s !== 1);
-  $('#bExport').disabled = $('#bSave').disabled = $('#bPrint').disabled = !n; $('#bUndo').disabled = !S.undo.length; $('#bRedo').disabled = !S.redo.length;
+  $('#bExport').disabled = $('#bSave').disabled = $('#bPrint').disabled = !n; histBtns();
   // file chips
   const srcs = [...new Set(S.pages.map(p => p.src))].filter(x => !x.synthetic);
   const box = $('#files'); box.hidden = !srcs.length; box.textContent = '';
@@ -1240,7 +1249,7 @@ $('#bAdd').onclick = $('#bAdd2').onclick = () => { fileMode = 'open'; $('#fileIn
 $('#bAddHere').onclick = () => { fileMode = 'add'; $('#fileIn').click(); };
 $('#fileIn').onchange = e => { const f = [...e.target.files]; e.target.value = ''; fileMode === 'add' ? addFiles(f) : openFiles(f); };
 $('#bSample').onclick = () => addSample();
-$('#bUndo').onclick = undo; $('#bRedo').onclick = redo;
+$('#bUndo').onclick = $('#edUndo').onclick = undo; $('#bRedo').onclick = $('#edRedo').onclick = redo;
 $('#bAll').onclick = () => { S.pages.forEach(p => S.sel.add(p.id)); sync(); };
 $('#bNone').onclick = () => { S.sel.clear(); sync(); };
 $('#bRotL').onclick = () => rotateSel(-90); $('#bRotR').onclick = () => rotateSel(90);
@@ -1270,6 +1279,7 @@ const HINTS = {
   white: 'Drag over the area to cover, then use Text to write on top. This hides what is underneath but leaves it in the file; to remove it for good, use Save as and tick the option to remove covered content.',
   redact: 'Drag along the words to black them out, or drag a box over pictures and scans. When you save, the page is stored as a picture and everything under the boxes is removed for good, and the saved file carries no bookmarks or title. Text on other lines stays searchable.',
   form: 'Click a box to fill it in: type, pick from a list, tick, or click a signature box to add a picture. Saved on its own, the form stays fillable for the next person.',
+  erase: 'Rub over drawings, highlights, covers or redaction marks to remove them. Undo brings them back. Redaction marks can be removed until you save; in the saved file they are permanent.',
   hi: 'Drag along the words to highlight them, across several lines if you like. On scans and pictures, drag a box instead.', draw: 'Draw with the mouse or your finger. Handy for signatures and marks.'
 };
 
@@ -1598,6 +1608,9 @@ view.addEventListener('pointerdown', e => {
       if (tool === 'hi') na.op = h.op;
       E.p.annots.push(na); E.drag = { mode: 'rect', a: na, start: pt };
     }
+  } else if (tool === 'erase') {
+    E.drag = { mode: 'erase', any: false, last: pt };
+    eraseAt(pt, E.drag);
   } else if (tool === 'draw') {
     pushUndo();
     const na = { t: 'path', pts: [[pt.x, pt.y]], color: E.def.path.color, width: E.def.path.width };
@@ -1623,6 +1636,10 @@ view.addEventListener('pointermove', e => {
     a.x = Math.min(d.start.x, pt.x); a.y = Math.min(d.start.y, pt.y); a.w = Math.abs(pt.x - d.start.x); a.h = Math.abs(pt.y - d.start.y);
   } else if (d.mode === 'hl') {
     a.rects = textRects(d, pt);
+  } else if (d.mode === 'erase') {
+    const steps = Math.max(1, Math.ceil(Math.hypot(pt.x - d.last.x, pt.y - d.last.y) * E.z / 6)); // fast strokes: rub along the way too
+    for (let i = 1; i <= steps; i++) eraseAt({ x: d.last.x + (pt.x - d.last.x) * i / steps, y: d.last.y + (pt.y - d.last.y) * i / steps }, d);
+    d.last = pt; return;
   } else if (d.mode === 'draw') {
     const l = a.pts[a.pts.length - 1];
     if (Math.hypot(pt.x - l[0], pt.y - l[1]) * E.z < 1.5) return;
@@ -1630,12 +1647,42 @@ view.addEventListener('pointermove', e => {
   }
   liveDraw();
 });
+/* Eraser. Drawings are cut where the eraser passes (the rest stays), highlights lose the lines it touches,
+   and covers, box highlights and redaction marks it touches are removed. Nothing is ever erased from the PDF itself. */
+function eraseAt(pt, d) {
+  const R = 9 / E.z, out = []; let changed = false;
+  const inBox = (x, y, q, m) => x >= q[0] - m && x <= q[0] + q[2] + m && y >= q[1] - m && y <= q[1] + q[3] + m;
+  for (const a of E.p.annots) {
+    if (a.t === 'path') {
+      const r = R + a.width / 2, pts = [];
+      a.pts.forEach((q, i) => { // fill in long straight runs so the eraser can cut them
+        if (i) { const p0 = a.pts[i - 1], n = Math.ceil(Math.hypot(q[0] - p0[0], q[1] - p0[1]) / (r / 2)); for (let k = 1; k < n; k++) pts.push([p0[0] + (q[0] - p0[0]) * k / n, p0[1] + (q[1] - p0[1]) * k / n]); }
+        pts.push(q);
+      });
+      const near = q => Math.hypot(q[0] - pt.x, q[1] - pt.y) <= r;
+      if (!pts.some(near)) { out.push(a); continue; }
+      changed = true; let run = [];
+      const flush = () => { if (run.length >= 2) out.push({ ...a, pts: run }); run = []; };
+      for (const q of pts) { if (near(q)) flush(); else run.push([+q[0].toFixed(2), +q[1].toFixed(2)]); }
+      flush();
+    } else if (a.t === 'hl') {
+      const [lx, ly] = rotv((360 - a.o) % 360, pt.x, pt.y), keep = a.rects.filter(q => !inBox(lx, ly, q, R * .5));
+      if (keep.length === a.rects.length) { out.push(a); continue; }
+      changed = true; if (keep.length) out.push({ ...a, rects: keep });
+    } else if (a.t === 'rect' && inBox(pt.x, pt.y, [a.x, a.y, a.w, a.h], R * .5)) changed = true;
+    else out.push(a);
+  }
+  if (!changed) return;
+  if (!d.any) { pushUndo(); d.any = true; }
+  E.p.annots = out; if (E.sel && !out.includes(E.sel)) E.sel = null;
+  renderLayer();
+}
 const endDrag = () => {
   const d = E.drag; if (!d) return; E.drag = null;
   if (d.mode === 'rect' && (d.a.w < 2 || d.a.h < 2)) { E.p.annots = E.p.annots.filter(x => x !== d.a); S.undo.pop(); }
   if (d.mode === 'hl' && !d.a.rects.length) { E.p.annots = E.p.annots.filter(x => x !== d.a); S.undo.pop(); }
   if (d.mode === 'draw' && d.a.pts.length < 2) d.a.pts.push([d.a.pts[0][0] + .1, d.a.pts[0][1] + .1]);
-  renderLayer();
+  histBtns(); renderLayer();
 };
 view.addEventListener('pointerup', endDrag);
 view.addEventListener('pointercancel', endDrag);
