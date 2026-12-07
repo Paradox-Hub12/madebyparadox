@@ -267,6 +267,10 @@ SERVICES = [
              'Different people make your materials and nothing matches.'],
        platform='Service · branding'),
 ]
+HOME_STEPS = [('Tell us the job', 'The task that eats your time: the copying, checking, sorting and re-typing.'),
+              ('We build it', 'A custom app or AI workflow made around the way you already work.'),
+              ('You try it', 'Use it on your real work. We change it until it fits.'),
+              ('Pay what you feel', 'Pay what it’s worth to you. Don’t like it? Pay nothing.')]
 STEPS = [('Tell us', 'What you need, who it is for, and when.'),
          ('Plan', 'We send back a short plan of what we\u2019ll make.'),
          ('Make', 'We make it and show you along the way.'),
@@ -361,8 +365,12 @@ GROUPS = {
     'products': dict(title='Products', h='Apps and classes you can use.', p='One job each. Open them in your browser, download them, or join a class. Pay what you feel.', items=APPS + LEARN),
     'services': dict(title='Services', h='Made for you.', p='Tell us what you need and we make it. Pay what you feel, or nothing if you don’t like it.', items=SERVICES),
 }
-SEO_HOME = ('Made by Paradox: Just what you need.',
-            'Free small apps, websites and custom software, made for you.')
+SEO_HOME = ('Made by Paradox: Custom Apps and AI Workflows, Built Around Your Business',
+            'Made by Paradox builds custom apps and AI workflows that make work easier. Plus free small apps, websites and online classes. Pay what you feel.')
+# The main line (Justine, 7 Dec 2026). LINE_EASIER and LINE_HATE are supporting lines for other places.
+MAIN_LINE = 'Custom apps and AI workflows, built around your business.'
+LINE_EASIER = 'Made by Paradox builds custom apps and AI workflows that make work easier.'
+LINE_HATE = 'We turn the work you hate into an app that does it for you.'
 SEO_GROUP = {'products': ('Products: Free Apps for PDFs, OMR Grading, Films and Learning', 'JustStaple (PDF tool), JustGrade (OMR answer sheet grader), JustFlix (film and TV library) and JustKnow (free online classes). Free; pay what you feel.'),
              'services': ('Services: Websites, Custom Apps, Documents, Power BI and Branding', 'Websites, custom apps and office automation, documents and SOPs, Excel and Power BI dashboards, and branding, made for you. Pay what you feel.')}
 SERVICE_FAQ = [('How much does it cost?', 'There’s no price list: you pay what you feel when it’s done, or nothing if you don’t like it. The only exception is anything bought in your name, like a domain or paid hosting, which is paid at cost and agreed first.'),
@@ -370,7 +378,7 @@ SERVICE_FAQ = [('How much does it cost?', 'There’s no price list: you pay what
                ('Do you work with people outside my country?', 'Yes. Everything is done online, by email, WhatsApp and shared files.'),
                ('Can you change it later?', 'Yes. Changes and fixes after hand-over are part of the service, whenever you need them.')]
 JUSTON = {'flix': '#7A5600'}   # JUST on a coloured curtain: paper, except on yellow
-LEAD = 'Small apps that each do one job properly, made-to-order websites, apps, documents and analysis, and online classes. All made with passion. Simple on the surface, obsessive underneath.'
+LEAD = MAIN_LINE + ' The slow, repetitive parts of your work, done for you. Plus small apps you can use for free, websites, documents, dashboards and online classes.'
 WHY_H = 'Driven by passion.'
 WHY_P = 'Every app and every service here comes from the same place: passion for making things properly. Someone needs something, and making it well is the fun part. That’s why the apps do one job without the clutter, and why the services have no price list.'
 FOOTER_LINKS = [('About', '/about/'), ('Contact', '/contact/'), ('Privacy Policy', '/privacy/'), ('Terms of Use', '/terms/'),
@@ -540,10 +548,10 @@ def home():
     a0 = ALLM[0]
     body = f'''<section class="mhero wrap">
 <div class="hl">
-<p class="over">Made by Paradox · apps, services and learning</p>
+<p class="over">Made by Paradox · custom apps and AI workflows</p>
 <h1 class="breathe" aria-label="Just what you need.">{breathe_words("Just what you need")}</h1>
 <p class="lead">{LEAD}</p>
-<div class="acts"><a class="btn" href="#deck" data-jump="products">See everything <span class="arr">↓</span></a><a class="btn ghost" href="/contact/">Start a project</a></div>
+<div class="acts"><a class="btn" href="#deck" data-jump="products">See everything <span class="arr">↓</span></a><a class="btn ghost" href="/contact/">Tell us the job</a></div>
 </div>
 <div class="hr">
 <div class="drum" aria-hidden="true"><span class="jw"><span class="just">JUST</span></span><span class="win"><span class="reel">{rows}</span></span></div>
@@ -558,6 +566,7 @@ def home():
 <div class="board">{grp('products', 0)}{grp('services', len(GROUPS['products']['items']))}</div>
 </div>
 </section>
+<section class="sec"><div class="wrap"><p class="over">How it works</p><h2 class="wh">{LINE_HATE[:-1]}<span class="dot">.</span></h2><div class="steps">{''.join(f'<div data-reveal style="--i:{i}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(HOME_STEPS))}</div></div></section>
 <section class="sec why" id="why"><div class="wrap"><p class="over">Why</p><h2>{WHY_H}</h2><p class="scrub">{why}</p></div></section>'''
     org = {'@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, 'name': SITE, 'url': f'https://{DOMAIN}/',
            'logo': {'@type': 'ImageObject', 'url': f'https://{DOMAIN}/assets/img/made-by-paradox-logo.png', 'width': 512, 'height': 512},
@@ -897,7 +906,8 @@ def doc(path, over, title, inner, desc, updated=False):
 def about():
     prods = ', '.join(a['name'] for a in APPS + LEARN); svcs = ', '.join(a['name'] for a in SERVICES)
     return doc('/about/', 'About', 'About', f'''
-<p class="lead">Made by Paradox makes things that do one job properly: small apps you can use, work made to order, and online classes.</p>
+<p class="lead">{LINE_EASIER} {LINE_HATE}</p>
+<p>We also make small apps that each do one job properly, work made to order, and online classes.</p>
 <h2>What we make</h2>
 <p><strong>Products</strong> are apps and classes you use yourself: {prods}. <a href="/products/">See the products</a>.</p>
 <p><strong>Services</strong> are things we make for you: {svcs}. Websites, custom apps and tools, documents and decks, spreadsheets and dashboards. <a href="/services/">See the services</a>.</p>
@@ -907,7 +917,7 @@ def about():
 <p>Pay what you feel. There’s no price list: you pay what something is worth to you, even if that’s the bare minimum. Don’t like it? Pay nothing and keep it anyway. For services, the only exception is anything we buy in your name, like a domain or paid hosting, which is paid at cost and agreed before we buy it.</p>
 <h2>Say hello</h2>
 <p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a> or use the <a href="/contact/">contact page</a>.</p>''',
-        'About Made by Paradox: small apps, made-to-order work and online classes, made with passion.')
+        'About Made by Paradox: custom apps and AI workflows built around your business, plus small apps, made-to-order work and online classes.')
 
 def contact():
     body = f'''<p class="lead">Email us or send a WhatsApp message, whichever suits you. We read everything.</p>
