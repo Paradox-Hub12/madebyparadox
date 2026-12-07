@@ -235,7 +235,7 @@ You never need these, but they save time. On a Mac, use [[Cmd]] instead of [[Ctr
 - **Feels slow?** Very large files or many scanned pages take longer. Give it a moment.
 
 ## Updates
-The **⋯** button at the top right has **What's new**, **Check for updates**, the user guide and privacy. Its last line shows which version you have.
+The **⋯** button at the top right has **What's new**, **Check for updates**, **About JustStaple**, the user guide and privacy. Its last line shows which version you have. **About JustStaple** also has two QR codes: scan one to open JustStaple's page on madebyparadox.com, the other to chat with Made by Paradox on WhatsApp.
 
 - **On the website or installed:** JustStaple fetches new versions by itself. When one is ready, a card says so: click **Update now**. If you have unsaved changes, it asks you to save first. After updating, a short **What's new** note lists the changes.
 - **The downloaded JustStaple.html:** it never goes online by itself. Click **⋯** then **Check for updates**. If there's a newer version, click **Download** and open the new file instead of the old one.
