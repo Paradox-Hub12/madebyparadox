@@ -9,8 +9,8 @@ JustFlix runs on Windows 10 and 11, or in Chrome or Edge on any computer. Pick t
 
 | Version | What you get |
 |---|---|
-| **Installer** (recommended) | [JustFlix-Setup.exe](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.4/JustFlix-Setup.exe), 141 MB. Adds JustFlix to the Start menu and the desktop, and opens fastest. |
-| **Portable** | [JustFlix.exe](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.4/JustFlix.exe), 137 MB. One file, no install. Put it anywhere, even on a USB stick, and double-click it. |
+| **Installer** (recommended) | [JustFlix-Setup.exe](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.5/JustFlix-Setup.exe), 141 MB. Adds JustFlix to the Start menu and the desktop, and opens fastest. |
+| **Portable** | [JustFlix.exe](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.5/JustFlix.exe), 137 MB. One file, no install. Put it anywhere, even on a USB stick, and double-click it. |
 | **In your browser** | [Open JustFlix](https://madebyparadox.com/flix/app/). Nothing to download, on Windows, Mac or Linux. Plays fewer formats than the Windows app, because it uses the browser's own player. |
 | **HTML file** | [JustFlix.html](https://madebyparadox.com/flix/download/JustFlix.html), 0.3 MB. The browser version as one file to keep. Opens in Edge or Chrome, even offline. |
 
