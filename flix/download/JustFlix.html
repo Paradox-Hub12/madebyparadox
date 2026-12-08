@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121110">
 <title>JustFlix</title>
+<meta name="theme-color" content="#0B0B0E">
+<meta name="description" content="JustFlix: your films, series and home videos in one library, with posters, ratings, subtitles and a built-in player. Made by Paradox.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%23FFC21A'/%3E%3Cpath d='M33.6,53.4 L28.7,53.4 L28.7,58.2 L28.7,61.6 L28.7,66.4 L28.7,74.6 L33.6,74.6 L33.6,66.4 L42.3,66.4 L42.3,61.6 L33.6,61.6 L33.6,58.2 L45.2,58.2 L45.2,57.2 L41.3,53.4ZM47.6,74.6 L52.4,74.6 L58.2,74.6 L62.1,70.8 L62.1,69.8 L52.4,69.8 L52.4,53.4 L47.6,53.4 L47.6,69.8ZM64.5,74.6 L69.3,74.6 L69.3,53.4 L64.5,53.4ZM79,64 L71.7,74.6 L77.5,74.6 L81.9,68.2 L86.2,74.6 L92,74.6 L84.8,64 L92,53.4 L86.2,53.4 L81.9,59.8 L77.5,53.4 L71.7,53.4Z' fill='%2316141A'/%3E%3Crect x='94.4' y='69.8' width='4.8' height='4.8' fill='%2316141A'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -744,6 +746,16 @@ function subInfo(rest) {
 
 /* ---------- desktop app (Windows): real folders and file paths through window.jf ---------- */
 const DESKTOP = !!(window.jf && window.jf.desktop);
+/* Web app at madebyparadox.com/flix/app/: installable, and opens offline from its own cache */
+const WEBAPP = !DESKTOP && window.isSecureContext && /^https?:$/.test(location.protocol) && /\/flix\/app\//.test(location.pathname);
+let installPrompt = null;
+if (WEBAPP) {
+  for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['apple-touch-icon', 'icons/apple-touch-icon.png'], ['icon', 'icons/icon-192.png']]) { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; document.querySelectorAll('[data-install]').forEach(b => b.classList.remove('hidden')); });
+  addEventListener('appinstalled', () => { installPrompt = null; document.querySelectorAll('[data-install]').forEach(b => b.classList.add('hidden')); });
+  document.addEventListener('click', async ev => { const b = ev.target.closest('[data-install]'); if (!b || !installPrompt) return; installPrompt.prompt(); try { await installPrompt.userChoice; } catch {} installPrompt = null; document.querySelectorAll('[data-install]').forEach(x => x.classList.add('hidden')); });
+}
 const EXT_LABEL = DESKTOP ? 'Open in another player' : 'Open in VLC / default player';
 function joinPath(a, b) { return a.replace(/[\\/]+$/, '') + (DESKTOP ? jf.sep : '/') + b; }
 function nativeFileObj(p, name, size, mtime) { return {name, size: size || 0, lastModified: mtime || 0, type: '', _path: p, arrayBuffer: () => jf.readFile(p), text: async () => new TextDecoder().decode(await jf.readFile(p))}; }
@@ -1719,6 +1731,7 @@ function renderWelcome() {
       <button class="btn" data-add="videos">My videos folder</button>
     </div>
     <p class="dim small">Titles appear while the scan runs. ${DESKTOP ? 'Lookups and poster downloads carry on in the background while you browse.' : 'Keep this tab open while lookups and poster downloads finish in the background.'}${DESKTOP || window.showDirectoryPicker ? '' : '<br><b style="color:var(--gold2)">This browser can’t remember folders. Use Microsoft Edge or Google Chrome for the full experience.</b>'}</p>
+    ${DESKTOP ? '' : `<p class="dim small">Running in your browser. Some files (Dolby, DTS, some HEVC) only play in the <a href="https://madebyparadox.com/flix/" target="_blank" rel="noopener">Windows app</a>, which plays just about anything.${WEBAPP ? ' <button class="btn sm' + (installPrompt ? '' : ' hidden') + '" data-install>Install JustFlix</button>' : ''}</p>`}
   </div>`;
 }
 document.addEventListener('click', ev => { const a = ev.target.closest('[data-add]'); if (a) pickFolder(a.dataset.add); });
@@ -2132,6 +2145,7 @@ function renderSettings() {
     <div class="setrow"><div class="lb">TV mode<small>Bigger text and cards for a TV across the room. Also next to the search box.</small></div>${tog('tv')}</div>
     ${DESKTOP ? `<div class="setrow"><div class="lb">Smooth playback<small>Files whose sound JustFlix converts (Dolby, DTS…) normally keep their original picture. If that picture stutters on this PC, JustFlix converts it too. “Always” does that from the first second for every such file.</small></div>${seg('smoothPic', [['auto', 'When it stutters'], ['always', 'Always']])}</div>` : ''}
     <div class="setrow"><div class="lb">Featured banner rotates<small>Move through the newest titles every few seconds</small></div>${tog('rotate')}</div>
+    ${WEBAPP ? `<div class="setrow ${installPrompt ? '' : 'hidden'}" data-install><div class="lb">Install<small>Keep JustFlix on this computer with its own icon and window. It opens even without internet.</small></div><button class="btn sm">Install JustFlix</button></div>` : ''}
     <div class="setrow"><div class="lb">Help<small>How to add folders, fix matches, play, subtitles, My Videos and more</small></div><a class="btn sm" href="https://madebyparadox.com/flix/guide/" target="_blank" rel="noopener">User guide ↗</a></div>
     <div class="setrow"><div class="lb">About<small>JustFlix — just your movies and series. Everything stays on this PC. <a href="https://madebyparadox.com/flix/" target="_blank" rel="noopener">madebyparadox.com</a></small></div><svg class="signoff" style="height:16px" viewBox="-4 -4 653.6 104" role="img" aria-label="by Paradox"><path class="lg-acc" d="M20.8 76.6Q16.7 76.6 14.2 74.3Q11.7 72 11.7 68L13.2 69.5H11.7V76H5.2V31.1H11.8V40.8L11.6 48.6H13.2L11.7 50.2Q11.7 46.2 14.2 43.9Q16.7 41.6 20.8 41.6Q26 41.6 29 45Q32.1 48.4 32.1 54.4V63.9Q32.1 69.7 29 73.2Q26 76.6 20.8 76.6ZM18.6 70.8Q21.8 70.8 23.7 69Q25.5 67.1 25.5 63.5V54.7Q25.5 51.1 23.7 49.2Q21.8 47.3 18.6 47.3Q15.4 47.3 13.6 49.3Q11.8 51.2 11.8 54.7V63.5Q11.8 67 13.6 68.9Q15.4 70.8 18.6 70.8ZM41.9 87.1 46.8 74 34.2 42.2H41.5L48.6 61.2Q49 62.5 49.4 64.2Q49.9 65.9 50.2 67Q50.4 65.9 50.9 64.2Q51.3 62.5 51.7 61.2L58.4 42.2H65.4L49 87.1Z"/><path class="lg-ink" d="M87.6,56 L87.6,88 L107.6,88 L107.6,56 L155.6,56 L155.6,16 L139.6,0 L107.6,0 L87.6,0ZM135.6,20 L135.6,36 L107.6,36 L107.6,20ZM233.6,88 L233.6,16 L217.6,0 L181.6,0 L165.6,16 L165.6,88 L185.6,88 L185.6,62 L213.6,62 L213.6,88ZM185.6,20 L213.6,20 L213.6,44 L185.6,44ZM263.6,88 L263.6,56 L273.3,56 L291.6,88 L315.6,88 L297.3,56 L311.6,56 L311.6,16 L295.6,0 L263.6,0 L243.6,0 L243.6,56 L243.6,88ZM263.6,36 L263.6,20 L291.6,20 L291.6,36ZM373.6,88 L393.6,88 L393.6,16 L377.6,0 L341.6,0 L325.6,16 L325.6,88 L345.6,88 L345.6,62 L373.6,62ZM345.6,44 L345.6,20 L373.6,20 L373.6,44ZM449.6,0 L403.6,0 L403.6,88 L449.6,88 L471.6,66 L471.6,22ZM423.6,68 L423.6,20 L451.6,20 L451.6,68ZM497.6,0 L481.6,16 L481.6,88 L533.6,88 L549.6,72 L549.6,0ZM501.6,68 L501.6,20 L529.6,20 L529.6,68Z"/><g transform="translate(553.6 -6)"><path class="lg-ink" d="M92,6 L68,6 L53.3,27.5 L65.3,45.1ZM8,94 L32,94 L62,50 L38,50Z"/><path class="lg-acc" d="M32,6 L8,6 L38,50 L62,50ZM68,94 L92,94 L65.3,54.9 L53.3,72.5Z"/></g></svg></div>
     <div class="setrow"><div class="lb">Reset appearance<small>Back to black, JustFlix yellow, flowing background, normal cards</small></div><button class="btn sm" id="setReset">Reset</button></div>

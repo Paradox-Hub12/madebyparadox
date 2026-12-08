@@ -107,20 +107,21 @@ APPS = [
               ('movies.webp', 'Filter by language and genre, or sort.')],
        seo=('JustFlix: Movie and TV Library App for the Videos on Your PC',
             'Turn the films and series on your Windows PC into a library with posters, ratings, episodes, subtitles and a built-in player. Free, with no account.'),
-       facts=[('Price', 'Free. Pay what you feel, or nothing.'), ('Runs on', 'Windows 10 and 11. The browser version runs in Chrome or Edge on Windows, Mac and Linux.'), ('Version', '1.2.4'),
-              ('Download', 'A 141 MB installer, a 137 MB portable .exe, or a 0.3 MB browser version.'),
+       facts=[('Price', 'Free. Pay what you feel, or nothing.'), ('Runs on', 'Windows 10 and 11, or in your browser (Chrome or Edge) on Windows, Mac and Linux.'), ('Version', '1.2.4'),
+              ('Download', 'A 141 MB installer or a 137 MB portable .exe for Windows. Or open it in your browser, nothing to download.'),
               ('Plays', 'Just about any video file, or opens it in another player.'),
               ('Subtitles', 'From inside the file, from your PC, or found online.'), ('Privacy', 'Your videos never leave your PC. No account, no tracking.')],
        faq=[('Is JustFlix free?', 'Yes. Pay what you feel, or nothing.'),
             ('Where do the posters and ratings come from?', 'JustFlix looks titles up by name on free public catalogues: Cinemeta for posters and details, and Wikidata for Rotten Tomatoes scores and languages. What it downloads is saved on your PC.'),
             ('Are my videos uploaded?', 'No. Your videos never leave your PC, and there’s no account or tracking.'),
             ('Can it find subtitles?', 'Yes. It lists subtitles inside the file and next to it, lets you add a .srt or .vtt file, and can search OpenSubtitles for you.')],
-       local=('HTML version', 'JustFlix also comes as an HTML version: it runs in Chrome or Edge and stays on your own computer. Works on Windows, Mac and Linux.'),
+       local=('In your browser', 'JustFlix also runs in your browser: open it from this page in Chrome or Edge on Windows, Mac or Linux, and install it if you like. Your videos stay on your own computer.'),
        platform='Windows · free',
        dl=('Download JustFlix', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.4/JustFlix-Setup.exe'),
-       more=[('Portable version', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.4/JustFlix.exe', ''),
-             ('Browser version', '/flix/download/JustFlix.html', 'JustFlix.html')],
-       hint='Version 1.2.4 for Windows 10 and 11. <b>Download</b> installs it in one click (141 MB). The <b>portable version</b> is one file you can run from anywhere (137 MB). The <b>browser version</b> is one HTML file that opens in Chrome or Edge on Windows, Mac or Linux. If Windows warns you, click More info → Run anyway. Your library never leaves your PC.'),
+       more=[('Open in your browser', '/flix/app/', ''),
+             ('Portable version', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.4/JustFlix.exe', ''),
+             ('HTML file', '/flix/download/JustFlix.html', 'JustFlix.html')],
+       hint='Version 1.2.4. <b>Download</b> installs the Windows app in one click (141 MB): it plays just about anything. <b>Open in your browser</b> runs JustFlix right here in Chrome or Edge on Windows, Mac or Linux, and you can install it from there; Dolby, DTS and some HEVC files play only in the Windows app. The <b>portable version</b> is one .exe you can run from anywhere (137 MB), and the <b>HTML file</b> is the browser version to keep. If Windows warns you, click More info → Run anyway. Your videos never leave your computer.'),
 ]
 
 SERVICES = [
@@ -205,11 +206,11 @@ SERVICES = [
                    shots=[('/grade/guide/img/upload.webp', 'Add the key and the scanned sheets, then grade.'),
                           ('/grade/guide/img/results-cards.webp', 'The class at a glance, ready to export.'),
                           ('/grade/guide/img/students-table.webp', 'Every student, with anything to check flagged.')]),
-              dict(t='JustFlix', kind='Windows app · Your film library',
+              dict(t='JustFlix', kind='Windows and web app · Your film library',
                    p='Made to tidy up a folder full of films and series. It finds every title’s poster, rating and story, puts episodes in order, and plays them, so a messy folder becomes a library you can browse.',
                    pts=['<b>Before:</b> hunting through folders of oddly named files.',
                         '<b>After:</b> one library, with posters, ratings and a player.'],
-                   links=[('See JustFlix', '/flix/')],
+                   links=[('See JustFlix', '/flix/'), ('Open it', '/flix/app/')],
                    shots=[('/flix/guide/img/home.webp', 'Home, with Continue Watching.'),
                           ('/flix/guide/img/series.webp', 'Ratings, new episodes and missing ones.'),
                           ('/flix/guide/img/subtitles.webp', 'Subtitles found for you.')])],
@@ -961,7 +962,7 @@ def privacy():
 <h2>When you email us</h2>
 <p>If you write to us, we receive your email address and whatever you choose to send. We use it only to reply and, for a project, to do the work you asked for. We don’t sell it, share it for marketing, or add you to a mailing list. Our email is hosted by Zoho Mail. Ask us any time to delete your emails and we will, unless we must keep something for a legal reason.</p>
 <h2>Our apps</h2>
-<p>Each app explains its own privacy. JustStaple runs entirely in your browser: your files never leave your computer (<a href="/staple/app/privacy.html">JustStaple privacy</a>). JustKnow’s classes live on My Rough Page, a separate site with its own policy.</p>
+<p>Each app explains its own privacy. JustStaple runs entirely in your browser: your files never leave your computer (<a href="/staple/app/privacy.html">JustStaple privacy</a>). JustFlix, in your browser or as a Windows app, never uploads your videos; to show posters, ratings and subtitles it looks titles up by name on free public catalogues (Cinemeta, Wikidata and, when you ask, OpenSubtitles), straight from your browser (<a href="/flix/guide/#privacy">JustFlix privacy</a>). JustKnow’s classes live on My Rough Page, a separate site with its own policy.</p>
 <h2>Links to other sites</h2>
 <p>Some links take you to other websites. Their own privacy policies apply there.</p>
 <h2>Children</h2>
@@ -1011,7 +1012,7 @@ def disclaimer():
 def site_map():
     li = lambda items: ''.join(f'<li><a href="{u}"{new_tab(u)}>{t}</a></li>' for t, u in items)
     cols = [('Made by Paradox', [('Home', '/'), ('Products', '/products/'), ('Services', '/services/'), ('About', '/about/'), ('Contact', '/contact/')]),
-            ('Products', [(a['name'], f'/{a["k"]}/') for a in APPS + LEARN] + [('Open JustStaple', '/staple/app/')]),
+            ('Products', [(a['name'], f'/{a["k"]}/') for a in APPS + LEARN] + [('Open JustStaple', '/staple/app/'), ('Open JustFlix', '/flix/app/')]),
             ('Services', [(a['name'], f'/{a["k"]}/') for a in SERVICES]),
             *([('User guides', [(f'{a["name"]} guide', f'/{a["k"]}/guide/') for a in ALLM if guide_src(a) or (ROOT / a['k'] / 'guide' / 'index.html').exists()]
                                + [(f'{a["name"]} guide (PDF)', f'/{a["k"]}/guide/{guide_pdf_name(a)}') for a in ALLM if guide_src(a) or (ROOT / a['k'] / 'guide' / 'index.html').exists()])]

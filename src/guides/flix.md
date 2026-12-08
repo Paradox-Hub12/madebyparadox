@@ -1,17 +1,18 @@
 ---
 title: How to use JustFlix
 intro: Turn the films, series and home videos on your PC into a proper library, with posters, ratings, episodes and a player that plays just about anything. Everything stays on your PC.
-updated: 3 December 2026
+updated: 8 December 2026
 ---
 
 ## Get JustFlix
-JustFlix runs on Windows 10 and 11. Pick one of three versions. They look and work the same.
+JustFlix runs on Windows 10 and 11, or in Chrome or Edge on any computer. Pick the version that suits you. They look and work the same.
 
 | Version | What you get |
 |---|---|
 | **Installer** (recommended) | [JustFlix-Setup.exe](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.4/JustFlix-Setup.exe), 141 MB. Adds JustFlix to the Start menu and the desktop, and opens fastest. |
 | **Portable** | [JustFlix.exe](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.4/JustFlix.exe), 137 MB. One file, no install. Put it anywhere, even on a USB stick, and double-click it. |
-| **Browser** | [JustFlix.html](https://madebyparadox.com/flix/download/JustFlix.html), 0.3 MB. Opens in Edge or Chrome. Plays fewer formats, because it uses the browser's own player. |
+| **In your browser** | [Open JustFlix](https://madebyparadox.com/flix/app/). Nothing to download, on Windows, Mac or Linux. Plays fewer formats than the Windows app, because it uses the browser's own player. |
+| **HTML file** | [JustFlix.html](https://madebyparadox.com/flix/download/JustFlix.html), 0.3 MB. The browser version as one file to keep. Opens in Edge or Chrome, even offline. |
 
 ### Install it
 1. Download **JustFlix-Setup.exe** and open it.
@@ -19,6 +20,13 @@ JustFlix runs on Windows 10 and 11. Pick one of three versions. They look and wo
 3. It installs in a few seconds and opens. No admin password needed.
 
 > **Updating:** download the new version and run it. Your library, watch progress and settings stay as they are. They're kept in your Windows user profile (`%APPDATA%\JustFlix`), not next to the app.
+
+### Use it in your browser
+1. Open [madebyparadox.com/flix/app](https://madebyparadox.com/flix/app/) in **Chrome** or **Edge**.
+2. Add your folders. The browser asks once whether JustFlix may see each folder; click `View files`.
+3. To keep it like an app, with its own icon and window, click `Install JustFlix` (on the welcome screen or in **Settings**), or the install icon in the address bar. It opens even without internet.
+
+> **Good to know:** in the browser, your library is kept by that browser on that computer. Next time you open it, the bar under the menu may say your folders need permission: click `Reconnect`, then `Allow`. Files with Dolby, DTS or some HEVC video play only in the Windows app, or click `Open in VLC / default player`.
 
 To remove JustFlix, go to **Settings → Apps** in Windows and uninstall it. Your library data stays in `%APPDATA%\JustFlix` in case you come back. Delete that folder too if you want it gone.
 
