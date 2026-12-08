@@ -1,11 +1,22 @@
 ---
 title: How to use JustGrade
-intro: Install JustGrade on Windows, grade a batch of DLI Form 6748a answer sheets, check anything the scanner wasn't sure about, and export clean scores. Everything runs on your own PC.
-updated: 3 December 2026
+intro: Open JustGrade in your browser (or install it on Windows), grade a batch of DLI Form 6748a answer sheets, check anything the scanner wasn't sure about, and export clean scores. Everything runs on your own computer.
+updated: 8 December 2026
 ---
 
-## Install on Windows
-About 15–20 minutes, once per PC. You need a Windows 10 or 11 PC, an internet connection for the setup (grading itself works offline), and [JustGRADE.zip](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justgrade-v1.2.1/JustGRADE.zip).
+## Open it in your browser
+The quickest way: nothing to install, and it gives the same results as the Windows app.
+
+1. Go to [madebyparadox.com/grade](/grade/) and click `Open JustGrade`. Use Chrome or Edge, on Windows, Mac or Linux.
+2. The first time, it loads about 25 MB, which takes a moment. After that it opens quickly, even offline.
+3. To keep it handy, install it: click the install icon at the right of the address bar (or the browser menu, then **Install JustGrade**). It then opens in its own window, like any app.
+
+> **Your sheets stay on this computer.** JustGrade reads every sheet here in the browser; nothing is uploaded. It keeps your last batch in this browser so you can come back to it, until you grade the next batch or for 30 days at most. On a shared computer, click `Forget` on the Last session banner when you're done.
+
+## Or install it on Windows
+Prefer a Windows app? The **portable version** is the easiest: download [JustGrade.exe](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justgrade-v1.2.1/JustGrade.exe) (116 MB) and double-click it. No Python needed. If Windows warns you, click `More info`, then `Run anyway`.
+
+The **zip version** is smaller but needs Python. About 15–20 minutes, once per PC: you need a Windows 10 or 11 PC, an internet connection for the setup (grading itself works offline), and [JustGRADE.zip](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justgrade-v1.2.1/JustGRADE.zip).
 
 ### 1. Install Python
 JustGrade runs on Python, a free programming language.
@@ -44,6 +55,10 @@ To run JustGrade on other PCs without installing Python there:
 3. Copy **JustGrade.exe** to any Windows PC and double-click it. A small console window stays open behind it; that's expected.
 
 ## Update to a new version
+**In the browser**, there's nothing to do: JustGrade updates itself the next time you open it online.
+
+**Zip version on Windows:**
+
 1. Export any results you still need. JustGrade keeps its last session inside its own folder, so it goes when the folder goes.
 2. Close JustGrade.
 3. Delete the old JustGRADE folder. Don't unzip the new one on top of it.
@@ -192,6 +207,8 @@ An .xlsx file with at least two columns. Headers are found automatically:
 The JustGRADE folder includes `sample_roster_format.xlsx` as a working example.
 
 ## Something went wrong?
+- **The browser version says it couldn't load, or nothing happens when you click `Grade batch`.** Use an up-to-date Chrome or Edge, and make sure you're online the first time you open it.
+- **The browser tab closes or stops partway through a very large batch.** Close other tabs and grade again, or grade the batch in two parts. The Windows app handles any size.
 - **'python' is not recognized.** Python isn't installed, or **Add python.exe to PATH** wasn't ticked. Run the Python installer again and tick it.
 - **'py' is not recognized.** Use `python -m pip install -r requirements.txt`.
 - **"Some add-ons JustGrade needs aren't installed".** Choose `Yes`. A window installs them; when it says Done, open JustGrade again. This happens when a PC has two copies of Python.
@@ -207,4 +224,4 @@ The JustGRADE folder includes `sample_roster_format.xlsx` as a working example.
 Still stuck? Email [hello@madebyparadox.com](mailto:hello@madebyparadox.com?subject=JustGrade%20help) with a screenshot.
 
 ## Privacy
-JustGrade runs on your own PC. Answer sheets, rosters and scores never leave it: nothing is uploaded, and there's no account.
+JustGrade runs on your own computer, in the browser or as a Windows app. Answer sheets, rosters and scores never leave it: nothing is uploaded, and there's no account. The browser version keeps your last batch (results, corrections and sheet images) in this browser's own storage, so you can restore it; grading a new batch replaces it, it's cleared after 30 days, and `Forget` deletes it at once. The Windows app keeps it in its own folder.

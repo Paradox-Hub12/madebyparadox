@@ -1,0 +1,18 @@
+JustGrade (browser version) - Made by Paradox - https://madebyparadox.com/grade/
+
+JustGrade's browser version is free software, released under the GNU Affero
+General Public License, version 3 or later (AGPL-3.0-or-later), because it is
+built on MuPDF, which uses that licence. Its complete source code is the files
+in this folder (index.html, local-api.js, worker.js, engine.mjs and
+alcpt_score_manager.html), published at
+https://github.com/Paradox-Hub12/madebyparadox/tree/main/grade/app
+
+It includes these libraries, unchanged:
+- MuPDF 1.28.6 (lib/mupdf/), by Artifex Software. AGPL-3.0-or-later. https://mupdf.com
+- OpenCV.js 5.0.0 (lib/opencv.js), by the OpenCV team. Apache-2.0. https://opencv.org
+- ExcelJS 4.4.0 (lib/exceljs.min.js). MIT. https://github.com/exceljs/exceljs
+- SheetJS Community Edition 0.18.5 (lib/xlsx.full.min.js). Apache-2.0. https://sheetjs.com
+- Papa Parse 5.4.1 (lib/papaparse.min.js). MIT. https://www.papaparse.com
+- Fonts: Inter, Bricolage Grotesque and JetBrains Mono. SIL Open Font License 1.1.
+
+The full licence texts are at the links above; the MuPDF licence is in lib/mupdf/LICENSE.

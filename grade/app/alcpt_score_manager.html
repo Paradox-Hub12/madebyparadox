@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ALCPT Score Manager</title>
+<style>
+  :root{
+    --paper:#F6F4EE;
+    --ink:#1C1B18;
+    --navy:#1F3A5F;
+    --navy-dk:#152944;
+    --brass:#8B6F2E;
+    --brass-lt:#A9873F;
+    --line:#D8D3C5;
+    --fail:#FFB3B3;
+    --fail-border:#C23B3B;
+    --yellow:#FFFF00;
+    --green:#8FD16B;
+    --red:#FF6B6B;
+    --blue:#5B7FDE;
+    --purple:#9B72CF;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    padding:28px 16px 80px;
+  }
+  .app{max-width:760px;margin:0 auto;}
+
+  h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:0.2px;
+    margin:0 0 4px;
+    color:var(--navy-dk);
+  }
+  .subhead{
+    font-size:13px;
+    color:#6b6659;
+    margin:0 0 22px;
+  }
+
+  /* ---------- Toolbar ---------- */
+  .panel{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:16px 18px;
+    margin-bottom:16px;
+  }
+  .panel h2{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--brass);
+    margin:0 0 12px;
+    font-weight:700;
+  }
+
+  .dropzone{
+    border:2px dashed #BFC7D6;
+    border-radius:6px;
+    padding:22px 16px;
+    text-align:center;
+    color:#5b6272;
+    font-size:13.5px;
+    cursor:pointer;
+    transition:border-color .15s, background .15s;
+  }
+  .dropzone.drag{
+    border-color:var(--navy);
+    background:#EEF2F8;
+  }
+  .dropzone strong{color:var(--navy-dk);}
+  .dropzone input{display:none;}
+
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+  .row.controls{align-items:flex-end;}
+
+  .field{display:flex;flex-direction:column;gap:4px;min-width:120px;}
+  .field label{font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:#8a8474;font-weight:600;}
+  .field select, .field input[type=text], .field input[type=date]{
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:7px 9px;
+    font-size:13.5px;
+    font-family:inherit;
+    color:var(--ink);
+    background:#fff;
+  }
+
+  textarea#pasteArea{
+    width:100%;
+    min-height:70px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:8px 10px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:12.5px;
+    resize:vertical;
+    margin-top:8px;
+  }
+
+  button{
+    font-family:inherit;
+    font-size:13.5px;
+    font-weight:600;
+    border:none;
+    border-radius:4px;
+    padding:9px 16px;
+    cursor:pointer;
+    transition:filter .12s, opacity .12s;
+  }
+  button:hover{filter:brightness(1.07);}
+  button:active{filter:brightness(0.95);}
+  .btn-primary{background:var(--navy);color:#fff;}
+  .btn-brass{background:var(--brass);color:#fff;}
+  .btn-ghost{background:#fff;color:var(--navy);border:1px solid var(--navy);}
+  .btn-danger{background:#fff;color:var(--fail-border);border:1px solid var(--fail-border);}
+  button:disabled{opacity:.4;cursor:not-allowed;}
+
+  .status{font-size:12.5px;color:#6b6659;margin-top:8px;min-height:16px;}
+  .status.warn{color:#9a5b1f;}
+
+  /* ---------- Report ---------- */
+  .report-wrap{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:20px;
+  }
+  table.report{
+    width:auto;
+    border-collapse:collapse;
+    font-size:13.5px;
+  }
+  table.report td, table.report th{
+    border:1px solid #333;
+    padding:6px 10px;
+  }
+  .hdr-title{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:700;
+    font-size:15px;
+    text-align:center;
+    padding:8px;
+  }
+  .hdr-meta-label{
+    font-weight:700;
+    text-align:center;
+    background:#EFEDE6;
+  }
+  .hdr-meta-val{
+    text-align:center;
+    font-weight:700;
+  }
+  .hdr-order{
+    text-align:center;
+    font-weight:700;
+    letter-spacing:0.03em;
+    padding:6px;
+  }
+  tr.colhead-row td{
+    background:#fff;
+    color:var(--navy-dk);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    text-align:left;
+    padding:7px 10px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  tr.colhead-row td:nth-child(3){text-align:center;}
+  #dataRows td{font-weight:700; white-space:nowrap;}
+  #dataRows td.name{white-space:normal;}
+  table.report td:nth-child(1),
+  table.report td:nth-child(2),
+  table.report td:nth-child(4){text-align:center;}
+  #dataRows tr:nth-child(even) td{background:#E6E2D3;}
+  #dataRows tr.fail td.score{color:#8C1F1F;}
+  #dataRows tr.absent td{background:#FFF3A3 !important;}
+  tbody td[contenteditable]{cursor:text;}
+  tbody td[contenteditable]:focus{outline:2px solid var(--navy);outline-offset:-2px;}
+  td.actions{text-align:center;width:34px;}
+  td.actions button{
+    background:none;border:none;color:#a7a196;font-size:16px;
+    line-height:1;padding:2px 4px;cursor:pointer;
+  }
+  td.actions button:hover{color:var(--fail-border);}
+
+  /* ---------- Stat cards ---------- */
+  .stats-row{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+  .stat-card{
+    flex:1;min-width:130px;border-radius:6px;padding:12px 16px;color:#fff;
+  }
+  .stat-card .num{font-size:24px;font-weight:800;line-height:1.1;}
+  .stat-card .label{font-size:11px;text-transform:uppercase;letter-spacing:0.05em;margin-top:3px;opacity:0.9;font-weight:600;}
+  .stat-total{background:var(--navy);}
+  .stat-pass{background:#2F8F44;}
+  .stat-fail{background:var(--fail-border);}
+  .stat-avg{background:var(--brass);}
+  .stat-absent{background:#C79A1E;}
+
+  .footnote{font-size:12px;color:#6b6659;margin-top:10px;text-align:right;}
+  .empty{padding:30px;text-align:center;color:#9a9484;font-size:13.5px;}
+
+  /* ---------- Print ---------- */
+  @media print{
+    *{
+      -webkit-print-color-adjust:exact !important;
+      print-color-adjust:exact !important;
+      color-adjust:exact !important;
+    }
+    body{background:#fff;padding:0;}
+    .no-print{display:none !important;}
+    .app{max-width:100%;}
+    .report-wrap{border:none;padding:0;}
+    td.actions, td.actions-col{display:none !important;}
+    table.report td, table.report th{border:1px solid #000;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <h1 class="no-print">ALCPT Score Manager</h1>
+  <p class="subhead no-print">Import score sheets, merge cadets into one roster, then print or export in ID or Score order.</p>
+
+  <!-- Import panel -->
+  <div class="panel no-print">
+    <h2>Import Scores</h2>
+    <div class="dropzone" id="dropzone">
+      <div><strong>Drag &amp; drop CSV or Excel files here</strong>, or click the button to browse.</div>
+      <div style="margin-top:4px;">You can drop multiple files at once (.csv, .xlsx, .xls) — they'll be merged into one roster.</div>
+      <div style="margin-top:12px;">
+        <button type="button" class="btn-primary" id="browseBtn">Browse Files</button>
+      </div>
+      <input type="file" id="fileInput" accept=".csv,.txt,.xlsx,.xls,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" multiple>
+    </div>
+
+    <div style="margin-top:14px;">
+      <button class="btn-ghost" id="togglePaste">Paste from Excel instead</button>
+    </div>
+    <div id="pasteBox" style="display:none;">
+      <textarea id="pasteArea" placeholder="Select and copy cells from Excel (ID, Name, Score columns), then paste here."></textarea>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn-primary" id="addPasted">Add Pasted Rows</button>
+      </div>
+    </div>
+
+    <div id="importStatus" class="status"></div>
+  </div>
+
+  <!-- Duplicate ID conflicts -->
+  <div class="panel no-print" id="conflictPanel" style="display:none;">
+    <h2>Duplicate IDs Needing Review</h2>
+    <div style="font-size:12.5px;color:#6b6659;margin-bottom:10px;">
+      These IDs appeared more than once with different names or scores. The first value loaded is kept until you choose.
+    </div>
+    <div id="conflictList"></div>
+  </div>
+
+  <!-- Non-5-digit ID review -->
+  <div class="panel no-print" id="idIssuePanel" style="display:none;">
+    <h2>ID Length Needs Review</h2>
+    <div style="font-size:12.5px;color:#6b6659;margin-bottom:10px;">
+      Cadet IDs are normally exactly 5 digits. These rows didn't match — accept them as-is or discard the row.
+    </div>
+    <div id="idIssueList"></div>
+  </div>
+
+  <!-- Roster name verification -->
+  <div class="panel no-print">
+    <h2>Verify Names Against a Roster</h2>
+    <div style="font-size:12.5px;color:#6b6659;margin-bottom:10px;">
+      Upload or paste a roster (Cadet ID + Name). Any cadet already in this report whose name doesn't match the roster will be flagged for you to review. Extra cadets in the roster who weren't tested are ignored.
+    </div>
+    <div class="dropzone" id="rosterDropzone">
+      <div><strong>Drag &amp; drop a roster file here</strong>, or click the button to browse.</div>
+      <div style="margin-top:4px;">CSV, .xlsx, or .xls — only ID and Name columns are used.</div>
+      <div style="margin-top:12px;">
+        <button type="button" class="btn-primary" id="rosterBrowseBtn">Browse Files</button>
+      </div>
+      <input type="file" id="rosterFileInput" accept=".csv,.txt,.xlsx,.xls,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" multiple>
+    </div>
+    <div style="margin-top:14px;">
+      <button class="btn-ghost" id="toggleRosterPaste">Paste from Excel instead</button>
+    </div>
+    <div id="rosterPasteBox" style="display:none;">
+      <textarea id="rosterPasteArea" placeholder="Select and copy ID and Name columns from Excel, then paste here."></textarea>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn-primary" id="addRosterPasted">Check Pasted Roster</button>
+      </div>
+    </div>
+    <div id="rosterStatus" class="status"></div>
+  </div>
+
+  <!-- Name mismatch review -->
+  <div class="panel no-print" id="mismatchPanel" style="display:none;">
+    <h2>Name Mismatches Found</h2>
+    <div style="font-size:12.5px;color:#6b6659;margin-bottom:10px;">
+      These cadets have a different name in the roster than in this report.
+    </div>
+    <div id="mismatchList"></div>
+  </div>
+
+  <!-- Report settings -->
+  <div class="panel no-print">
+    <h2>Report Settings</h2>
+    <div class="row controls">
+      <div class="field">
+        <label for="yearSelect">Class Year</label>
+        <select id="yearSelect">
+          <option value="1">1st Year Cadets (Yellow)</option>
+          <option value="2">2nd Year Cadets (Green)</option>
+          <option value="3">3rd Year Cadets (Red)</option>
+          <option value="custom">Custom…</option>
+        </select>
+      </div>
+      <div class="field" id="customYearWrap" style="display:none;">
+        <label for="customYearLabel">Custom Title</label>
+        <input type="text" id="customYearLabel" placeholder="e.g. Instructor Cadets">
+      </div>
+      <div class="field" id="customColorWrap" style="display:none;">
+        <label for="customYearColor">Highlight Color</label>
+        <input type="color" id="customYearColor" value="#FFD966" style="height:34px;padding:2px;">
+      </div>
+      <div class="field">
+        <label for="orderSelect">Sort Order</label>
+        <select id="orderSelect">
+          <option value="id">ID Order (Blue)</option>
+          <option value="score">Score Order — High to Low (Purple)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="dateInput">Date</label>
+        <input type="date" id="dateInput">
+      </div>
+      <div class="field">
+        <label for="formInput">Form #</label>
+        <input type="text" id="formInput" placeholder="121">
+      </div>
+      <div class="field">
+        <label for="passInput">Pass Score</label>
+        <input type="number" id="passInput" min="0" max="100" value="60" style="width:70px;">
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:16px;">
+      <button class="btn-brass" id="exportExcel">Download Excel</button>
+      <button class="btn-primary" id="printBtn">Print / Save as PDF</button>
+      <button class="btn-ghost" id="exportJson">Save Backup (JSON)</button>
+      <button class="btn-ghost" id="importJsonBtn">Load Backup (JSON)</button>
+      <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none;">
+      <button class="btn-danger" id="clearAll" style="margin-left:auto;">Clear All Cadets</button>
+    </div>
+  </div>
+
+  <!-- Report -->
+  <div class="stats-row" id="statsRow" style="display:none;"></div>
+  <div class="report-wrap">
+    <div id="reportEmpty" class="empty">No cadets loaded yet. Import a CSV or paste scores above.</div>
+    <table class="report" id="reportTable" style="display:none;">
+      <tbody id="headerRows"></tbody>
+      <tbody id="dataRows"></tbody>
+    </table>
+    <div class="footnote no-print" id="footnote"></div>
+  </div>
+
+</div>
+
+<script src="lib/papaparse.min.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="lib/exceljs.min.js"></script>
+<script>
+(function(){
+  // ---------------- State ----------------
+  let cadets = []; // {id, name, score}
+  let conflicts = []; // {id, existingName, existingScore, newName, newScore}
+  let idIssues = []; // {id, name, score, absent} — parsed but ID isn't exactly 5 digits
+  let nameMismatches = []; // {id, currentName, rosterName}
+  let order = 'id';
+  let year = '1';
+
+  const YEAR_INFO = {
+    '1': {label:'1st Year Cadets', color:'FFFF00', text:'000000'},
+    '2': {label:'2nd Year Cadets', color:'8FD16B', text:'000000'},
+    '3': {label:'3rd Year Cadets', color:'FF6B6B', text:'000000'}
+  };
+  const ORDER_INFO = {
+    id:    {label:'ID Order',                  color:'5B7FDE', text:'FFFFFF'},
+    score: {label:'Score Order — High to Low',  color:'9B72CF', text:'FFFFFF'}
+  };
+  let FAIL_THRESHOLD = 60;
+
+  // ---------------- Elements ----------------
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('fileInput');
+  const browseBtn = document.getElementById('browseBtn');
+  const importStatus = document.getElementById('importStatus');
+  const conflictPanel = document.getElementById('conflictPanel');
+  const conflictList = document.getElementById('conflictList');
+  const togglePasteBtn = document.getElementById('togglePaste');
+  const pasteBox = document.getElementById('pasteBox');
+  const pasteArea = document.getElementById('pasteArea');
+  const addPastedBtn = document.getElementById('addPasted');
+  const yearSelect = document.getElementById('yearSelect');
+  const customYearWrap = document.getElementById('customYearWrap');
+  const customColorWrap = document.getElementById('customColorWrap');
+  const customYearLabel = document.getElementById('customYearLabel');
+  const customYearColor = document.getElementById('customYearColor');
+  const orderSelect = document.getElementById('orderSelect');
+  const dateInput = document.getElementById('dateInput');
+  const formInput = document.getElementById('formInput');
+  const passInput = document.getElementById('passInput');
+  const statsRow = document.getElementById('statsRow');
+  const exportExcelBtn = document.getElementById('exportExcel');
+  const printBtn = document.getElementById('printBtn');
+  const exportJsonBtn = document.getElementById('exportJson');
+  const importJsonBtn = document.getElementById('importJsonBtn');
+  const jsonFileInput = document.getElementById('jsonFileInput');
+  const clearAllBtn = document.getElementById('clearAll');
+  const reportEmpty = document.getElementById('reportEmpty');
+  const reportTable = document.getElementById('reportTable');
+  const headerRows = document.getElementById('headerRows');
+  const dataRows = document.getElementById('dataRows');
+  const footnote = document.getElementById('footnote');
+  const idIssuePanel = document.getElementById('idIssuePanel');
+  const idIssueList = document.getElementById('idIssueList');
+  const rosterDropzone = document.getElementById('rosterDropzone');
+  const rosterFileInput = document.getElementById('rosterFileInput');
+  const rosterBrowseBtn = document.getElementById('rosterBrowseBtn');
+  const toggleRosterPasteBtn = document.getElementById('toggleRosterPaste');
+  const rosterPasteBox = document.getElementById('rosterPasteBox');
+  const rosterPasteArea = document.getElementById('rosterPasteArea');
+  const addRosterPastedBtn = document.getElementById('addRosterPasted');
+  const rosterStatus = document.getElementById('rosterStatus');
+  const mismatchPanel = document.getElementById('mismatchPanel');
+  const mismatchList = document.getElementById('mismatchList');
+
+  // Default date = today
+  const today = new Date();
+  dateInput.value = today.toISOString().slice(0,10);
+
+  function formatDateShort(dateStr){
+    const d = dateStr ? new Date(dateStr + 'T00:00:00') : new Date();
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const yy = String(d.getFullYear()).slice(-2);
+    return `${d.getDate()}-${months[d.getMonth()]}-${yy}`;
+  }
+
+  // ---------------- Parsing ----------------
+  function extractIdAndName(cells){
+    let idIdx = -1;
+    for(let i=0;i<cells.length;i++){
+      if(/^\d{3,8}$/.test(cells[i])){ idIdx = i; break; }
+    }
+    if(idIdx === -1) return null; // likely a header/title row
+
+    let nameIdx = -1;
+    for(let i=0;i<cells.length;i++){
+      if(i===idIdx) continue;
+      if(cells[i] !== '' && !/^-?\d+(\.\d+)?$/.test(cells[i]) && !/^absent$/i.test(cells[i])){ nameIdx = i; break; }
+    }
+    if(nameIdx === -1) return null;
+
+    return {idIdx, id: cells[idIdx], nameIdx, name: cells[nameIdx]};
+  }
+
+  function parseRowsToCadets(rows){
+    const out = [];
+    for(const row of rows){
+      if(!row || row.every(c => String(c).trim() === '')) continue;
+      const cells = row.map(c => String(c).replace(/\uFEFF/g,'').trim());
+
+      const idName = extractIdAndName(cells);
+      if(!idName) continue;
+      const {idIdx, id, nameIdx, name} = idName;
+
+      // find score: first numeric 0-100 cell, or an "Absent" marker, that isn't id/name
+      let score = null, absent = false;
+      for(let i=0;i<cells.length;i++){
+        if(i===idIdx || i===nameIdx) continue;
+        if(cells[i] === '') continue;
+        if(/^absent$/i.test(cells[i])){ absent = true; break; }
+        if(/^\d{1,3}(\.\d+)?$/.test(cells[i])){
+          const n = Math.round(parseFloat(cells[i]));
+          if(n>=0 && n<=100){ score = n; break; }
+        }
+      }
+      if(score === null && !absent) continue;
+
+      out.push({ id, name, score, absent, idIssue: id.length !== 5 });
+    }
+    return out;
+  }
+
+  function parseRosterRows(rows){
+    const out = [];
+    for(const row of rows){
+      if(!row || row.every(c => String(c).trim() === '')) continue;
+      const cells = row.map(c => String(c).replace(/\uFEFF/g,'').trim());
+      const idName = extractIdAndName(cells);
+      if(!idName) continue;
+      out.push({ id: idName.id, name: idName.name });
+    }
+    return out;
+  }
+
+  function normalizeName(s){
+    return String(s).trim().replace(/\s+/g,' ').toLowerCase();
+  }
+
+  function sheetToRows(worksheet){
+    // Converts a SheetJS worksheet to an array-of-arrays, same shape Papa.parse produces
+    return XLSX.utils.sheet_to_json(worksheet, {header:1, raw:true, defval:''});
+  }
+
+  function mergeCadets(newList){
+    let added = 0, exactDupes = 0, newConflicts = 0;
+    const byId = new Map(cadets.map(c => [c.id, c]));
+    for(const c of newList){
+      const existing = byId.get(c.id);
+      if(!existing){
+        byId.set(c.id, c);
+        cadets.push(c);
+        added++;
+        continue;
+      }
+      if(existing.name === c.name && existing.score === c.score && !!existing.absent === !!c.absent){
+        exactDupes++;
+        continue;
+      }
+      // same ID, different data — flag for manual review (keep existing for now)
+      const already = conflicts.find(k => k.id === c.id);
+      if(already){
+        already.newName = c.name;
+        already.newScore = c.score;
+        already.newAbsent = c.absent;
+      } else {
+        conflicts.push({id:c.id, existingName:existing.name, existingScore:existing.score, existingAbsent:existing.absent, newName:c.name, newScore:c.score, newAbsent:c.absent});
+        newConflicts++;
+      }
+    }
+    return {added, exactDupes, newConflicts};
+  }
+
+  function scoreLabel(score, absent){ return absent ? 'Absent' : score; }
+
+  function renderConflicts(){
+    if(!conflicts.length){
+      conflictPanel.style.display = 'none';
+      conflictList.innerHTML = '';
+      return;
+    }
+    conflictPanel.style.display = 'block';
+    conflictList.innerHTML = conflicts.map(k => `
+      <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap;">
+        <div style="min-width:60px;font-weight:700;">${escapeHtml(k.id)}</div>
+        <div style="flex:1;min-width:180px;">Kept: <strong>${escapeHtml(k.existingName)}</strong> — ${scoreLabel(k.existingScore,k.existingAbsent)}</div>
+        <div style="flex:1;min-width:180px;">New: <strong>${escapeHtml(k.newName)}</strong> — ${scoreLabel(k.newScore,k.newAbsent)}</div>
+        <button class="btn-ghost" data-resolve="${escapeHtml(k.id)}" data-action="new">Use New</button>
+        <button class="btn-ghost" data-resolve="${escapeHtml(k.id)}" data-action="keep">Keep Existing</button>
+      </div>
+    `).join('');
+  }
+
+  conflictList.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-resolve]');
+    if(!btn) return;
+    const id = btn.getAttribute('data-resolve');
+    const action = btn.getAttribute('data-action');
+    const idx = conflicts.findIndex(k => k.id === id);
+    if(idx === -1) return;
+    const k = conflicts[idx];
+    if(action === 'new'){
+      const cadet = cadets.find(c => c.id === id);
+      if(cadet){ cadet.name = k.newName; cadet.score = k.newScore; cadet.absent = k.newAbsent; }
+    }
+    conflicts.splice(idx, 1);
+    renderConflicts();
+    render();
+  });
+
+  function setStatus(msg, warn){
+    importStatus.textContent = msg;
+    importStatus.className = 'status' + (warn ? ' warn' : '');
+  }
+
+  // ---------------- ID length review ----------------
+  function renderIdIssues(){
+    if(!idIssues.length){
+      idIssuePanel.style.display = 'none';
+      idIssueList.innerHTML = '';
+      return;
+    }
+    idIssuePanel.style.display = 'block';
+    idIssueList.innerHTML = idIssues.map((k, i) => `
+      <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap;">
+        <div style="min-width:80px;font-weight:700;">${escapeHtml(k.id)} <span style="font-weight:400;color:#9a5b1f;">(${k.id.length} digits)</span></div>
+        <div style="flex:1;min-width:180px;"><strong>${escapeHtml(k.name)}</strong> — ${scoreLabel(k.score,k.absent)}</div>
+        <button class="btn-ghost" data-idaccept="${i}">Accept</button>
+        <button class="btn-danger" data-iddiscard="${i}">Discard</button>
+      </div>
+    `).join('');
+  }
+
+  idIssueList.addEventListener('click', e => {
+    const acceptBtn = e.target.closest('button[data-idaccept]');
+    const discardBtn = e.target.closest('button[data-iddiscard]');
+    if(acceptBtn){
+      const i = parseInt(acceptBtn.getAttribute('data-idaccept'), 10);
+      const entry = idIssues[i];
+      idIssues.splice(i, 1);
+      const {exactDupes, newConflicts} = mergeCadets([entry]);
+      renderIdIssues();
+      renderConflicts();
+      render();
+    } else if(discardBtn){
+      const i = parseInt(discardBtn.getAttribute('data-iddiscard'), 10);
+      idIssues.splice(i, 1);
+      renderIdIssues();
+    }
+  });
+
+  // ---------------- Roster name verification ----------------
+  function compareRoster(rosterList){
+    const rosterMap = new Map(rosterList.map(r => [r.id, r.name]));
+    let matched = 0, mismatchesFound = 0;
+    cadets.forEach(c => {
+      if(!rosterMap.has(c.id)) return;
+      const rosterName = rosterMap.get(c.id);
+      if(normalizeName(rosterName) !== normalizeName(c.name)){
+        const existing = nameMismatches.find(m => m.id === c.id);
+        if(existing){ existing.rosterName = rosterName; existing.currentName = c.name; }
+        else { nameMismatches.push({id:c.id, currentName:c.name, rosterName}); mismatchesFound++; }
+      } else {
+        matched++;
+      }
+    });
+    const cadetIds = new Set(cadets.map(c => c.id));
+    const ignoredExtra = rosterList.filter(r => !cadetIds.has(r.id)).length;
+    return {matched, mismatchesFound, ignoredExtra, checked: rosterList.length};
+  }
+
+  function renderMismatches(){
+    if(!nameMismatches.length){
+      mismatchPanel.style.display = 'none';
+      mismatchList.innerHTML = '';
+      return;
+    }
+    mismatchPanel.style.display = 'block';
+    mismatchList.innerHTML = nameMismatches.map(m => `
+      <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap;">
+        <div style="min-width:60px;font-weight:700;">${escapeHtml(m.id)}</div>
+        <div style="flex:1;min-width:180px;">In report: <strong>${escapeHtml(m.currentName)}</strong></div>
+        <div style="flex:1;min-width:180px;">In roster: <strong>${escapeHtml(m.rosterName)}</strong></div>
+        <button class="btn-ghost" data-mmresolve="${escapeHtml(m.id)}" data-action="roster">Use Roster Name</button>
+        <button class="btn-ghost" data-mmresolve="${escapeHtml(m.id)}" data-action="keep">Keep Current</button>
+      </div>
+    `).join('');
+  }
+
+  mismatchList.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-mmresolve]');
+    if(!btn) return;
+    const id = btn.getAttribute('data-mmresolve');
+    const action = btn.getAttribute('data-action');
+    const idx = nameMismatches.findIndex(m => m.id === id);
+    if(idx === -1) return;
+    if(action === 'roster'){
+      const cadet = cadets.find(c => c.id === id);
+      if(cadet) cadet.name = nameMismatches[idx].rosterName;
+    }
+    nameMismatches.splice(idx, 1);
+    renderMismatches();
+    render();
+  });
+
+  function setRosterStatus(msg, warn){
+    rosterStatus.textContent = msg;
+    rosterStatus.className = 'status' + (warn ? ' warn' : '');
+  }
+
+  async function handleRosterFiles(fileList){
+    const files = Array.from(fileList);
+    if(!files.length) return;
+    let rosterList = [];
+    const failedFiles = [];
+    for(const file of files){
+      try{
+        const {rows} = await readFileAsRows(file);
+        rosterList = rosterList.concat(parseRosterRows(rows));
+      } catch(err){
+        failedFiles.push(file.name);
+      }
+    }
+    const {matched, mismatchesFound, ignoredExtra, checked} = compareRoster(rosterList);
+    renderMismatches();
+    const bits = [`Checked ${checked} roster entr${checked===1?'y':'ies'} against ${cadets.length} cadet${cadets.length===1?'':'s'}.`];
+    bits.push(`${matched} match${matched===1?'':'es'}.`);
+    if(mismatchesFound) bits.push(`${mismatchesFound} mismatch${mismatchesFound===1?'':'es'} to review below.`);
+    if(ignoredExtra) bits.push(`${ignoredExtra} roster entr${ignoredExtra===1?'y':'ies'} not in this report (ignored).`);
+    if(failedFiles.length) bits.push(`Could not read: ${failedFiles.join(', ')}.`);
+    setRosterStatus(bits.join(' '), mismatchesFound>0);
+  }
+
+  rosterBrowseBtn.addEventListener('click', e => { e.stopPropagation(); rosterFileInput.click(); });
+  rosterDropzone.addEventListener('click', e => {
+    if(e.target === rosterBrowseBtn) return;
+    rosterFileInput.click();
+  });
+  rosterFileInput.addEventListener('change', e => { handleRosterFiles(e.target.files); rosterFileInput.value=''; });
+  ['dragenter','dragover'].forEach(evt => rosterDropzone.addEventListener(evt, e => {
+    e.preventDefault(); e.stopPropagation(); rosterDropzone.classList.add('drag');
+  }));
+  rosterDropzone.addEventListener('dragleave', e => {
+    e.preventDefault(); e.stopPropagation(); rosterDropzone.classList.remove('drag');
+  });
+  rosterDropzone.addEventListener('drop', e => {
+    e.preventDefault(); e.stopPropagation();
+    rosterDropzone.classList.remove('drag');
+    if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length){
+      handleRosterFiles(e.dataTransfer.files);
+    }
+  });
+
+  toggleRosterPasteBtn.addEventListener('click', () => {
+    const showing = rosterPasteBox.style.display !== 'none';
+    rosterPasteBox.style.display = showing ? 'none' : 'block';
+    toggleRosterPasteBtn.textContent = showing ? 'Paste from Excel instead' : 'Hide paste box';
+  });
+
+  addRosterPastedBtn.addEventListener('click', () => {
+    const text = rosterPasteArea.value;
+    if(!text.trim()){ setRosterStatus('Paste box is empty.', true); return; }
+    const parsed = Papa.parse(text, {skipEmptyLines:true});
+    const rosterList = parseRosterRows(parsed.data);
+    const {matched, mismatchesFound, ignoredExtra, checked} = compareRoster(rosterList);
+    renderMismatches();
+    const bits = [`Checked ${checked} roster entr${checked===1?'y':'ies'} against ${cadets.length} cadet${cadets.length===1?'':'s'}.`];
+    bits.push(`${matched} match${matched===1?'':'es'}.`);
+    if(mismatchesFound) bits.push(`${mismatchesFound} mismatch${mismatchesFound===1?'':'es'} to review below.`);
+    if(ignoredExtra) bits.push(`${ignoredExtra} roster entr${ignoredExtra===1?'y':'ies'} not in this report (ignored).`);
+    setRosterStatus(bits.join(' '), mismatchesFound>0);
+    rosterPasteArea.value = '';
+  });
+
+  // ---------------- File handling ----------------
+  function isExcelFile(file){
+    const n = file.name.toLowerCase();
+    return n.endsWith('.xlsx') || n.endsWith('.xls');
+  }
+
+  function readFileAsRows(file){
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      if(isExcelFile(file)){
+        reader.onload = e => {
+          try{
+            const wb = XLSX.read(e.target.result, {type:'array'});
+            let rows = [];
+            wb.SheetNames.forEach(name => {
+              rows = rows.concat(sheetToRows(wb.Sheets[name]));
+            });
+            resolve({rows, rawCount: rows.length});
+          } catch(err){ reject(err); }
+        };
+        reader.onerror = () => reject(new Error('read error'));
+        reader.readAsArrayBuffer(file);
+      } else {
+        reader.onload = e => {
+          const parsed = Papa.parse(e.target.result, {skipEmptyLines:true});
+          resolve({rows: parsed.data, rawCount: parsed.data.length});
+        };
+        reader.onerror = () => reject(new Error('read error'));
+        reader.readAsText(file);
+      }
+    });
+  }
+
+  async function handleFiles(fileList){
+    const files = Array.from(fileList);
+    if(!files.length) return;
+    let totalAdded = 0, totalExact = 0, totalConflicts = 0, totalRaw = 0, totalRecognized = 0, totalIdIssues = 0;
+    const failedFiles = [];
+
+    for(const file of files){
+      try{
+        const {rows, rawCount} = await readFileAsRows(file);
+        const allRows = parseRowsToCadets(rows);
+        const cadetRows = allRows.filter(c => !c.idIssue);
+        const flagged = allRows.filter(c => c.idIssue);
+        idIssues.push(...flagged);
+        totalIdIssues += flagged.length;
+        totalRaw += rawCount;
+        totalRecognized += allRows.length;
+        const {added, exactDupes, newConflicts} = mergeCadets(cadetRows);
+        totalAdded += added; totalExact += exactDupes; totalConflicts += newConflicts;
+      } catch(err){
+        failedFiles.push(file.name);
+      }
+    }
+
+    render();
+    renderConflicts();
+    renderIdIssues();
+    const bits = [`Added ${totalAdded} cadet${totalAdded===1?'':'s'} from ${files.length} file${files.length===1?'':'s'}.`];
+    if(totalExact) bits.push(`Skipped ${totalExact} exact duplicate ID${totalExact===1?'':'s'}.`);
+    if(totalConflicts) bits.push(`${totalConflicts} ID${totalConflicts===1?'':'s'} need review below.`);
+    if(totalIdIssues) bits.push(`${totalIdIssues} ID${totalIdIssues===1?'':'s'} aren't exactly 5 digits — review below.`);
+    if(failedFiles.length) bits.push(`Could not read: ${failedFiles.join(', ')}.`);
+    if(totalAdded===0 && totalConflicts===0 && totalIdIssues===0 && !failedFiles.length){
+      bits.push(totalRaw>0
+        ? `Read ${totalRaw} row${totalRaw===1?'':'s'} but none matched an ID/Name/Score pattern — check the columns are in that order.`
+        : `The file appears to have no readable rows.`);
+    }
+    setStatus(bits.join(' '), totalConflicts>0 || totalIdIssues>0 || totalAdded===0);
+  }
+
+  // Prevent the browser from navigating away if a file is dropped outside the zone
+  ['dragover','drop'].forEach(evt => window.addEventListener(evt, e => e.preventDefault()));
+
+  browseBtn.addEventListener('click', e => { e.stopPropagation(); fileInput.click(); });
+  dropzone.addEventListener('click', e => {
+    if(e.target === browseBtn) return; // avoid double-opening the dialog
+    fileInput.click();
+  });
+  fileInput.addEventListener('change', e => { handleFiles(e.target.files); fileInput.value=''; });
+  ['dragenter','dragover'].forEach(evt => dropzone.addEventListener(evt, e => {
+    e.preventDefault(); e.stopPropagation(); dropzone.classList.add('drag');
+  }));
+  dropzone.addEventListener('dragleave', e => {
+    e.preventDefault(); e.stopPropagation(); dropzone.classList.remove('drag');
+  });
+  dropzone.addEventListener('drop', e => {
+    e.preventDefault(); e.stopPropagation();
+    dropzone.classList.remove('drag');
+    if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length){
+      handleFiles(e.dataTransfer.files);
+    }
+  });
+
+  togglePasteBtn.addEventListener('click', () => {
+    const showing = pasteBox.style.display !== 'none';
+    pasteBox.style.display = showing ? 'none' : 'block';
+    togglePasteBtn.textContent = showing ? 'Paste from Excel instead' : 'Hide paste box';
+  });
+
+  addPastedBtn.addEventListener('click', () => {
+    const text = pasteArea.value;
+    if(!text.trim()){ setStatus('Paste box is empty.', true); return; }
+    const parsed = Papa.parse(text, {skipEmptyLines:true});
+    const allRows = parseRowsToCadets(parsed.data);
+    const cadetRows = allRows.filter(c => !c.idIssue);
+    const flagged = allRows.filter(c => c.idIssue);
+    idIssues.push(...flagged);
+    const {added, exactDupes, newConflicts} = mergeCadets(cadetRows);
+    render();
+    renderConflicts();
+    renderIdIssues();
+    const bits = [`Added ${added} cadet${added===1?'':'s'} from pasted data.`];
+    if(exactDupes) bits.push(`Skipped ${exactDupes} exact duplicate ID${exactDupes===1?'':'s'}.`);
+    if(newConflicts) bits.push(`${newConflicts} ID${newConflicts===1?'':'s'} need review below.`);
+    if(flagged.length) bits.push(`${flagged.length} ID${flagged.length===1?'':'s'} aren't exactly 5 digits — review below.`);
+    setStatus(bits.join(' '), newConflicts>0 || flagged.length>0);
+    pasteArea.value = '';
+  });
+
+  // ---------------- Settings ----------------
+  yearSelect.addEventListener('change', () => {
+    year = yearSelect.value;
+    const isCustom = year === 'custom';
+    customYearWrap.style.display = isCustom ? 'flex' : 'none';
+    customColorWrap.style.display = isCustom ? 'flex' : 'none';
+    render();
+  });
+  customYearLabel.addEventListener('input', render);
+  customYearColor.addEventListener('input', render);
+  orderSelect.addEventListener('change', () => { order = orderSelect.value; render(); });
+  dateInput.addEventListener('change', render);
+  formInput.addEventListener('input', render);
+  passInput.addEventListener('input', () => {
+    let n = parseInt(passInput.value, 10);
+    if(isNaN(n)) return;
+    n = Math.max(0, Math.min(100, n));
+    FAIL_THRESHOLD = n;
+    render();
+  });
+
+  clearAllBtn.addEventListener('click', () => {
+    if(cadets.length && !confirm('Remove all cadets from the roster?')) return;
+    cadets = [];
+    render();
+    setStatus('');
+  });
+
+  // ---------------- Render ----------------
+  function sortedCadets(){
+    const arr = cadets.slice();
+    if(order === 'id'){
+      arr.sort((a,b) => Number(a.id) - Number(b.id));
+    } else {
+      arr.sort((a,b) => {
+        if(a.absent && b.absent) return Number(a.id) - Number(b.id);
+        if(a.absent) return 1;
+        if(b.absent) return -1;
+        return b.score - a.score || Number(a.id) - Number(b.id);
+      });
+    }
+    return arr;
+  }
+
+  function contrastText(hex){
+    const h = hex.replace('#','');
+    const r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16);
+    const lum = (0.299*r + 0.587*g + 0.114*b) / 255;
+    return lum > 0.6 ? '000000' : 'FFFFFF';
+  }
+
+  function getYearInfo(){
+    if(year === 'custom'){
+      const label = customYearLabel.value.trim() || 'Custom Class';
+      const color = (customYearColor.value || '#FFD966').replace('#','').toUpperCase();
+      return {label, color, text: contrastText(color)};
+    }
+    return YEAR_INFO[year];
+  }
+
+  function render(){
+    const yi = getYearInfo();
+    const oi = ORDER_INFO[order];
+    const dateLabel = formatDateShort(dateInput.value);
+    const formLabel = formInput.value.trim();
+
+    headerRows.innerHTML = `
+      <tr><td colspan="4" class="hdr-title" style="background:#${yi.color};color:#${yi.text};">${yi.label}</td><td class="actions-col no-print"></td></tr>
+      <tr>
+        <td class="hdr-meta-label">ALCPT</td>
+        <td class="hdr-meta-val" colspan="2">${dateLabel}</td>
+        <td class="hdr-meta-label">${formLabel ? 'Form ' + escapeHtml(formLabel) : ''}</td>
+        <td class="actions-col no-print"></td>
+      </tr>
+      <tr><td colspan="4" class="hdr-order" style="background:#${oi.color};color:#${oi.text};">${oi.label}</td><td class="actions-col no-print"></td></tr>
+      <tr class="colhead-row">
+        <td>S/N</td>
+        <td>Cadet ID</td>
+        <td>Name</td>
+        <td class="num">Score</td>
+        <td class="actions-col no-print"></td>
+      </tr>
+    `;
+
+    const list = sortedCadets();
+
+    if(!list.length){
+      reportTable.style.display = 'none';
+      reportEmpty.style.display = 'block';
+      footnote.textContent = '';
+      statsRow.style.display = 'none';
+      return;
+    }
+    reportTable.style.display = 'table';
+    reportEmpty.style.display = 'none';
+
+    dataRows.innerHTML = list.map((c, i) => {
+      const fail = !c.absent && c.score < FAIL_THRESHOLD;
+      const rowClass = c.absent ? 'absent' : (fail ? 'fail' : '');
+      const scoreDisplay = c.absent ? 'Absent' : c.score;
+      return `<tr data-id="${escapeHtml(c.id)}" class="${rowClass}">
+        <td>${i+1}</td>
+        <td>${escapeHtml(c.id)}</td>
+        <td class="name" contenteditable="true" data-field="name">${escapeHtml(c.name)}</td>
+        <td class="num score" contenteditable="true" data-field="score">${scoreDisplay}</td>
+        <td class="actions no-print"><button data-del="${escapeHtml(c.id)}" title="Remove cadet">&times;</button></td>
+      </tr>`;
+    }).join('');
+
+    const present = list.filter(c => !c.absent);
+    const absentCount = list.length - present.length;
+    const passCount = present.filter(c => c.score >= FAIL_THRESHOLD).length;
+    const failCount = present.length - passCount;
+    const avg = present.length ? (present.reduce((s,c) => s + c.score, 0) / present.length) : 0;
+
+    footnote.textContent = `${list.length} cadet${list.length===1?'':'s'} · ${failCount} below ${FAIL_THRESHOLD}` +
+      (absentCount ? ` · ${absentCount} absent` : '');
+
+    statsRow.style.display = 'flex';
+    statsRow.innerHTML = `
+      <div class="stat-card stat-total"><div class="num">${list.length}</div><div class="label">Total Cadets</div></div>
+      <div class="stat-card stat-pass"><div class="num">${passCount}</div><div class="label">${FAIL_THRESHOLD} and Above</div></div>
+      <div class="stat-card stat-fail"><div class="num">${failCount}</div><div class="label">Below ${FAIL_THRESHOLD}</div></div>
+      <div class="stat-card stat-avg"><div class="num">${avg.toFixed(1)}</div><div class="label">Average</div></div>
+      ${absentCount ? `<div class="stat-card stat-absent"><div class="num">${absentCount}</div><div class="label">Absent</div></div>` : ''}
+    `;
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  // Inline edit + delete
+  dataRows.addEventListener('blur', e => {
+    const td = e.target.closest('td[contenteditable]');
+    if(!td) return;
+    const tr = td.closest('tr');
+    const id = tr.getAttribute('data-id');
+    const cadet = cadets.find(c => c.id === id);
+    if(!cadet) return;
+    const field = td.getAttribute('data-field');
+    if(field === 'name'){
+      cadet.name = td.textContent.trim();
+    } else if(field === 'score'){
+      const text = td.textContent.trim();
+      if(/^absent$/i.test(text)){
+        cadet.absent = true;
+        cadet.score = null;
+      } else {
+        const n = parseInt(text, 10);
+        if(!isNaN(n)){
+          cadet.absent = false;
+          cadet.score = Math.max(0, Math.min(100, n));
+        }
+      }
+    }
+    render();
+  }, true);
+
+  dataRows.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-del]');
+    if(!btn) return;
+    const id = btn.getAttribute('data-del');
+    cadets = cadets.filter(c => c.id !== id);
+    render();
+  });
+
+  // ---------------- Print ----------------
+  printBtn.addEventListener('click', () => window.print());
+
+  // ---------------- Accidental close recovery ----------------
+  window.addEventListener('beforeunload', e => {
+    if(cadets.length){
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
+  // ---------------- JSON backup export/import ----------------
+  function currentSettings(){
+    return {
+      year, order,
+      customYearLabel: customYearLabel.value,
+      customYearColor: customYearColor.value,
+      date: dateInput.value,
+      form: formInput.value,
+      passThreshold: FAIL_THRESHOLD
+    };
+  }
+
+  exportJsonBtn.addEventListener('click', () => {
+    const payload = {
+      type: 'alcpt-score-manager-backup',
+      version: 1,
+      savedAt: new Date().toISOString(),
+      settings: currentSettings(),
+      cadets, conflicts, idIssues, nameMismatches
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `ALCPT_backup_${dateInput.value || 'export'}.json`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setStatus(`Backup saved (${cadets.length} cadet${cadets.length===1?'':'s'}).`);
+  });
+
+  importJsonBtn.addEventListener('click', () => jsonFileInput.click());
+  jsonFileInput.addEventListener('change', e => {
+    const file = e.target.files[0];
+    jsonFileInput.value = '';
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      let data;
+      try{ data = JSON.parse(ev.target.result); }
+      catch(err){ setStatus('That file isn\'t valid JSON.', true); return; }
+      if(!data || !Array.isArray(data.cadets)){ setStatus('That doesn\'t look like a backup file from this app.', true); return; }
+      if(cadets.length && !confirm(`Load this backup (${data.cadets.length} cadet${data.cadets.length===1?'':'s'})? This replaces everything currently loaded.`)) return;
+
+      cadets = data.cadets || [];
+      conflicts = data.conflicts || [];
+      idIssues = data.idIssues || [];
+      nameMismatches = data.nameMismatches || [];
+
+      const s = data.settings || {};
+      if(s.year){
+        year = s.year;
+        yearSelect.value = s.year;
+        const isCustom = year === 'custom';
+        customYearWrap.style.display = isCustom ? 'flex' : 'none';
+        customColorWrap.style.display = isCustom ? 'flex' : 'none';
+      }
+      if(s.customYearLabel !== undefined) customYearLabel.value = s.customYearLabel;
+      if(s.customYearColor !== undefined) customYearColor.value = s.customYearColor;
+      if(s.order){ order = s.order; orderSelect.value = s.order; }
+      if(s.date){ dateInput.value = s.date; }
+      if(s.form !== undefined){ formInput.value = s.form; }
+      if(typeof s.passThreshold === 'number'){ FAIL_THRESHOLD = s.passThreshold; passInput.value = s.passThreshold; }
+
+      render();
+      renderConflicts();
+      renderIdIssues();
+      renderMismatches();
+      setStatus(`Backup loaded (${cadets.length} cadet${cadets.length===1?'':'s'}, saved ${data.savedAt ? new Date(data.savedAt).toLocaleString() : 'unknown time'}).`);
+    };
+    reader.onerror = () => setStatus('Could not read that file.', true);
+    reader.readAsText(file);
+  });
+
+  // ---------------- Excel export ----------------
+  exportExcelBtn.addEventListener('click', async () => {
+    if(!cadets.length){ setStatus('Nothing to export yet.', true); return; }
+    exportExcelBtn.disabled = true;
+    exportExcelBtn.textContent = 'Building…';
+    try{
+      const yi = getYearInfo();
+      const oi = ORDER_INFO[order];
+      const dateLabel = formatDateShort(dateInput.value);
+      const formLabel = formInput.value.trim();
+      const list = sortedCadets();
+
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet('Scores');
+
+      const snW = Math.max(String(list.length).length, 3) + 3;
+      const idW = Math.max(...list.map(c => String(c.id).length), 8) + 3;
+      const nameW = Math.max(...list.map(c => String(c.name).length), 4) + 3;
+      const scoreW = Math.max(...list.map(c => String(c.absent ? 'Absent' : c.score).length), 5) + 3;
+      ws.columns = [
+        {width:snW}, {width:idW}, {width:nameW}, {width:scoreW}, {width:4}
+      ];
+
+      const thin = {style:'thin', color:{argb:'FF333333'}};
+      const border = {top:thin,left:thin,bottom:thin,right:thin};
+
+      // Row 1: title
+      ws.mergeCells('A1:E1');
+      const r1 = ws.getCell('A1');
+      r1.value = yi.label;
+      r1.font = {bold:true, size:14, name:'Georgia'};
+      r1.alignment = {horizontal:'center', vertical:'middle'};
+      r1.fill = {type:'pattern', pattern:'solid', fgColor:{argb:'FF'+yi.color}};
+      ws.getRow(1).eachCell(c => c.border = border);
+      ws.getRow(1).height = 22;
+
+      // Row 2: ALCPT | date | form
+      ws.getCell('A2').value = 'ALCPT';
+      ws.getCell('A2').font = {bold:true};
+      ws.getCell('A2').alignment = {horizontal:'center', vertical:'middle'};
+      ws.getCell('A2').fill = {type:'pattern', pattern:'solid', fgColor:{argb:'FFEFEDE6'}};
+      ws.mergeCells('B2:D2');
+      ws.getCell('B2').value = dateLabel;
+      ws.getCell('B2').font = {bold:true};
+      ws.getCell('B2').alignment = {horizontal:'center', vertical:'middle'};
+      ws.getCell('E2').value = formLabel ? ('Form ' + formLabel) : '';
+      ws.getCell('E2').font = {bold:true};
+      ws.getCell('E2').alignment = {horizontal:'center', vertical:'middle'};
+      ws.getCell('E2').fill = {type:'pattern', pattern:'solid', fgColor:{argb:'FFEFEDE6'}};
+      ws.getRow(2).eachCell(c => c.border = border);
+
+      // Row 3: order label
+      ws.mergeCells('A3:E3');
+      const r3 = ws.getCell('A3');
+      r3.value = oi.label;
+      r3.font = {bold:true, color:{argb:'FF'+oi.text}};
+      r3.alignment = {horizontal:'center', vertical:'middle'};
+      r3.fill = {type:'pattern', pattern:'solid', fgColor:{argb:'FF'+oi.color}};
+      ws.getRow(3).eachCell(c => c.border = border);
+
+      // Row 4: column headers
+      const headerRow = ws.getRow(4);
+      headerRow.values = ['S/N','Cadet ID','Name','Score',''];
+      headerRow.eachCell((c, colNum) => {
+        c.font = {bold:true, color:{argb:'FF152944'}};
+        c.fill = {type:'pattern', pattern:'solid', fgColor:{argb:'FFFFFFFF'}};
+        c.border = border;
+        c.alignment = {vertical:'middle', horizontal: colNum===3 ? 'center' : undefined};
+      });
+
+      // Data rows
+      list.forEach((c, i) => {
+        const row = ws.addRow([i+1, c.id, c.name, c.absent ? 'Absent' : c.score, '']);
+        const fail = !c.absent && c.score < FAIL_THRESHOLD;
+        row.eachCell((cell, colNum) => {
+          cell.border = border;
+          const isScore = colNum === 4;
+          cell.font = {bold:true, color: (fail && isScore) ? {argb:'FF8C1F1F'} : {argb:'FF1C1B18'}};
+          if(colNum===1 || colNum===2 || colNum===4) cell.alignment = {horizontal:'center'};
+          if(c.absent){
+            cell.fill = {type:'pattern', pattern:'solid', fgColor:{argb:'FFFFF3A3'}};
+          } else if(i % 2 === 1){
+            cell.fill = {type:'pattern', pattern:'solid', fgColor:{argb:'FFE6E2D3'}};
+          }
+        });
+      });
+
+      const buf = await wb.xlsx.writeBuffer();
+      const blob = new Blob([buf], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const fname = `ALCPT_${yi.label.replace(/\s+/g,'_')}_${order}_${dateInput.value}.xlsx`;
+      a.href = url; a.download = fname;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      setStatus(`Exported ${fname}`);
+    } catch(err){
+      console.error(err);
+      setStatus('Excel export failed — see console for details.', true);
+    } finally {
+      exportExcelBtn.disabled = false;
+      exportExcelBtn.textContent = 'Download Excel';
+    }
+  });
+
+  // ---------------- Auto-import from JustGrade ----------------
+  (function importFromJustGrade(){
+    try{
+      const raw = localStorage.getItem('justgrade_alcpt_import');
+      if(!raw) return;
+      localStorage.removeItem('justgrade_alcpt_import');
+      const payload = JSON.parse(raw);
+      if(!payload || !Array.isArray(payload.cadets) || !payload.cadets.length) return;
+      const allRows = payload.cadets.map(c => {
+        const id = String(c.id || '').trim();
+        return {
+          id, name: String(c.name || '').trim(),
+          score: c.absent ? null : c.score, absent: !!c.absent,
+          idIssue: id.length !== 5
+        };
+      });
+      const cadetRows = allRows.filter(c => !c.idIssue && c.id);
+      const flagged = allRows.filter(c => c.idIssue || !c.id);
+      idIssues.push(...flagged);
+      const {added, exactDupes, newConflicts} = mergeCadets(cadetRows);
+      render();
+      renderConflicts();
+      renderIdIssues();
+      const bits = [`Imported ${added} cadet${added===1?'':'s'} from JustGrade.`];
+      if(exactDupes) bits.push(`${exactDupes} duplicate${exactDupes===1?'':'s'} skipped.`);
+      if(newConflicts) bits.push(`${newConflicts} conflict${newConflicts===1?'':'s'} need review below.`);
+      if(flagged.length) bits.push(`${flagged.length} ID length issue${flagged.length===1?'':'s'} need review below.`);
+      setStatus(bits.join(' '));
+    } catch(e){
+      console.error('JustGrade import failed', e);
+    }
+  })();
+
+  // ---------------- Init ----------------
+  render();
+})();
+</script>
+</body>
+</html>
