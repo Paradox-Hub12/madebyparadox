@@ -20,12 +20,14 @@ That covers HTML apps and desktop software: JustStaple, JustGrade, JustFlix and 
   (no internet needed). Add `--light` for apps on a light background. Paste it into the About / Help screen.
 - **Desktop apps** (e.g. Python or Electron): use the PNG files (1024 px wide), shown at the same size, with the same captions.
 
-## Files
-| File | What |
-|---|---|
-| `madebyparadox-qr-<key>.svg/.png` | Website code for one page, with the inline MADE BY PARADOX (default) |
-| `madebyparadox-qr-<key>-nologo.svg/.png` | Square version without the logo line, when the brand is already shown next to it |
-| `madebyparadox-whatsapp-qr.svg/.png` | WhatsApp code, all green, "CHAT ON WHATSAPP" |
-| `madebyparadox-whatsapp-qr-nologo.svg/.png` | WhatsApp code without the logo line |
+## Files (all cards are the same width, and a website card and the WhatsApp card of the same version are exactly the same size)
+| Version | Website | WhatsApp | Use |
+|---|---|---|---|
+| **With label** | `madebyparadox-qr-<key>-label` | `madebyparadox-whatsapp-qr-label` | "VISIT OUR WEBSITE" / "CHAT ON WHATSAPP" on the card. Posters, flyers, print, anywhere with no caption next to it. |
+| **Plain** | `madebyparadox-qr-<key>` | `madebyparadox-whatsapp-qr` | No label on the card: write the caption outside, under it. Apps, websites, cards with captions. |
+| Label, no logo | `madebyparadox-qr-<key>-label-nologo` | `madebyparadox-whatsapp-qr-label-nologo` | When MADE BY PARADOX is already right next to it. |
+| Code only | `madebyparadox-qr-<key>-nologo` | `madebyparadox-whatsapp-qr-nologo` | Square. Tight spaces, with the brand and caption shown nearby. |
 
+Each comes as `.svg` and `.png` (1024 px wide). Always use the website and WhatsApp codes in the same version, side by side, at the same size.
 Keys: home, staple, grade, flix, forge, craft, draft, figure, seen, know. All codes were test-scanned.
+To rebuild them (for example after adding a product): `python3 src/brand/qr_cards.py`.

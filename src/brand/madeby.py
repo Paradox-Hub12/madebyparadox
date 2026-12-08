@@ -67,7 +67,11 @@ def page_colours():
     ns = {'__file__': str(ROOT / 'src/site/build.py')}
     end = min(i for i in (src.find("CSS = r'''"), src.find('\nimport sys, hashlib')) if i > 0)
     exec(src[:end], ns)
-    return [(a['k'], a['col'], a['colD']) for a in ns['APPS'] + ns['SERVICES'] + ns.get('LEARN', [])]
+    have = [(a['k'], a['col'], a['colD']) for a in ns['APPS'] + ns['SERVICES'] + ns.get('LEARN', [])]
+    return have + [u for u in UPCOMING if u[0] not in {h[0] for h in have}]
+
+# Products with a name and colour but no website page yet (8 Dec 2026). Remove once they're in build.py.
+UPCOMING = [('pixel', '#C026D3', '#C026D3'), ('press', '#0891B2', '#0891B2'), ('chalk', '#64748B', '#64748B')]
 
 if __name__ == '__main__':
     out = ROOT / 'assets/img'; out.mkdir(parents=True, exist_ok=True)
