@@ -124,6 +124,8 @@ main{flex:1;overflow:auto;padding:16px}
 .toast.card .acts2{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 .toast.card .x{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;background:none;border-radius:50%;cursor:pointer;color:var(--muted);font-size:18px;line-height:1}
 .menuwrap{position:relative}
+.tab.drop{outline:2px dashed #F23B3B;outline-offset:-2px;background:rgba(242,59,59,.12)}
+body.pgdrag .tab:not(.on){outline:1px dashed var(--line);outline-offset:-2px}
 #dlgAbout .ab-ver{margin:-6px 0 10px;font:12px var(--mono,"JetBrains Mono",monospace);color:var(--muted)}
 #dlgAbout .ab-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;font-size:14px}
 #dlgAbout .ab-links a,#dlgAbout .linkbtn{color:var(--ink);text-decoration:underline;text-decoration-color:#F23B3B;text-underline-offset:3px;background:none;border:0;padding:0;font:inherit;cursor:pointer}
@@ -335,6 +337,9 @@ main.has-pages .signoff{align-items:flex-end}
     <button class="btn sm needone" id="bEdit" data-i="edit" title="Add text, pictures, highlights and drawing, cover or black out">Edit page</button>
     <button class="btn sm danger needsel" id="bDel" data-i="trash">Delete</button>
     <span class="sep"></span>
+    <button class="btn sm needsel" id="bCopyTo" data-i="copyto" title="Copy or move the selected pages into another open file, or a new one (or drag them onto a file's tab)">Copy to file…</button>
+    <button class="btn sm" id="bPaste" data-i="paste" title="Paste the pages you copied (Ctrl+V): after the selected page, or at the end" hidden>Paste pages</button>
+    <span class="sep"></span>
     <button class="btn sm" id="bExtract" data-i="extract" title="Save the selected pages as a new PDF">Extract</button>
     <button class="btn sm" id="bSplit" data-i="split" title="Save this file as several PDFs">Split</button>
   </div>
@@ -515,6 +520,32 @@ main.has-pages .signoff{align-items:flex-end}
   </form>
 </dialog>
 
+<!-- Copy or move pages into another open file -->
+<dialog id="dlgCopy" aria-labelledby="cpTitle">
+  <form method="dialog" class="dlg narrow">
+    <h2 id="cpTitle">Copy pages to a file</h2>
+    <p class="note" id="cpMsg"></p>
+    <fieldset>
+      <legend>Into</legend>
+      <select id="cpTo" aria-label="Into which file"></select>
+    </fieldset>
+    <fieldset id="cpWhereF">
+      <legend>Where</legend>
+      <select id="cpWhere" aria-label="Where in that file">
+        <option value="end">At the end</option>
+        <option value="start">At the start</option>
+        <option value="after">After page…</option>
+      </select>
+      <label class="inline" id="cpAfterRow" hidden>After page <input type="number" id="cpAfter" min="1" value="1"> <em id="cpOf"></em></label>
+    </fieldset>
+    <label class="opt"><input type="checkbox" id="cpMove"> <span>Move them <em>take them out of this file</em></span></label>
+    <div class="row end">
+      <button class="btn" value="cancel">Cancel</button>
+      <button class="btn primary" value="ok" id="cpOk">Copy</button>
+    </div>
+  </form>
+</dialog>
+
 <!-- Password -->
 <dialog id="dlgPw">
   <form method="dialog" class="dlg narrow">
@@ -618,7 +649,7 @@ const ICONS = {
   save: 'M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6', print: 'M7 8V4h10v4M7 17H5V9h14v8h-2M7 14h10v6H7z', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   up: 'M6 15l6-6 6 6', down: 'M6 9l6 6 6-6', form: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h4', cal: 'M5 6h14v14H5zM5 10h14M9 4v4M15 4v4', extract: 'M6 3h8l4 4v6M14 3v4h4M6 3v18h6M15 16h6M18 13l3 3-3 3', split: 'M6 3h12v7H6zM6 14h12v7H6z',
   cursor: 'M5 3l14 8-6 2-2 6z', text: 'M5 7V5h14v2M12 5v14M9 19h6', image: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M8 9h.01',
-  square: 'M5 7h14v10H5z', redact: 'M3 9h18v6H3zM3 12h18M7 9v6M11 9v6M15 9v6M19 9v6', marker: 'M4 20h6M14 4l6 6-8 8H8v-4z', pen: 'M3 17c3-7 5 4 8-2s4-6 6-2 2 3 4 1', more: 'M5 12h.01M12 12h.01M19 12h.01', info: 'M12 21a9 9 0 110-18 9 9 0 010 18zM12 11v6M12 7.5h.01', star: 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z', refresh: 'M20 11a8 8 0 10-2.3 5.7M20 4v7h-7', help: 'M12 21a9 9 0 110-18 9 9 0 010 18zM9.5 9a2.5 2.5 0 114 2c-1 .6-1.5 1.2-1.5 2.5M12 17h.01', shield: 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z', eraser: 'M16 3l5 5-10 10H6l-3-3zM10 9l5 5M6 21h14'
+  square: 'M5 7h14v10H5z', redact: 'M3 9h18v6H3zM3 12h18M7 9v6M11 9v6M15 9v6M19 9v6', marker: 'M4 20h6M14 4l6 6-8 8H8v-4z', pen: 'M3 17c3-7 5 4 8-2s4-6 6-2 2 3 4 1', more: 'M5 12h.01M12 12h.01M19 12h.01', copyto: 'M8 8h11v11H8zM5 15V5h10M12 13.5h4M14 11.5l2 2-2 2', paste: 'M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M9 13h6M12 10v6', info: 'M12 21a9 9 0 110-18 9 9 0 010 18zM12 11v6M12 7.5h.01', star: 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z', refresh: 'M20 11a8 8 0 10-2.3 5.7M20 4v7h-7', help: 'M12 21a9 9 0 110-18 9 9 0 010 18zM9.5 9a2.5 2.5 0 114 2c-1 .6-1.5 1.2-1.5 2.5M12 17h.01', shield: 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z', eraser: 'M16 3l5 5-10 10H6l-3-3zM10 9l5 5M6 21h14'
 };
 const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
 $$('[data-i]').forEach(b => b.insertAdjacentHTML('afterbegin', icon(b.dataset.i)));
@@ -653,7 +684,7 @@ function notice(title, body, actions = [], key) {
 /* ---------- version, what's new and updates ---------- */
 // Version and notes come from src/version.json at build time. The web app (window.JUST_PWA) updates itself through
 // its service worker; the downloaded file only looks online when the person clicks Check for updates.
-const APP_VERSION = "1.4.0", APP_NOTES = [{"v":"1.4.0","items":["About JustStaple in the ⋯ menu: version, help links, and QR codes for our website and WhatsApp.","The sign-off now reads MADE BY PARADOX, in the app and on its Privacy and Credits pages."]},{"v":"1.3.0","items":["Updates are easier: an Update now button when a new version is ready, and Check for updates in the menu (the ⋯ button, top right)."]},{"v":"1.2.0","items":["Eraser size: set it with the Size slider.","Whole marks: remove a whole stroke, highlight or mark with one touch.","Area: drag a box to clear everything you added inside it."]},{"v":"1.1.0","items":["Eraser: rub out drawings, highlights, covers and redaction marks (before you save).","Undo and Redo arrows next to the page tools."]}];
+const APP_VERSION = "1.5.0", APP_NOTES = [{"v":"1.5.0","items":["Copy or move pages between open files: select them, then Copy to file… (choose the file and where), or drag them onto another file's tab.","Ctrl+C or Ctrl+X, then Ctrl+V in another file, pastes pages after the selected page."]},{"v":"1.4.0","items":["About JustStaple in the ⋯ menu: version, help links, and QR codes for our website and WhatsApp.","The sign-off now reads MADE BY PARADOX, in the app and on its Privacy and Credits pages."]},{"v":"1.3.0","items":["Updates are easier: an Update now button when a new version is ready, and Check for updates in the menu (the ⋯ button, top right)."]},{"v":"1.2.0","items":["Eraser size: set it with the Size slider.","Whole marks: remove a whole stroke, highlight or mark with one touch.","Area: drag a box to clear everything you added inside it."]},{"v":"1.1.0","items":["Eraser: rub out drawings, highlights, covers and redaction marks (before you save).","Undo and Redo arrows next to the page tools."]}];
 const SITE = 'https://madebyparadox.com/staple/';
 const vcmp = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
 function notesList(notes) {
@@ -899,7 +930,7 @@ function renderTabs() {
   for (const d of D.list) {
     const t = document.createElement('div'); t.className = 'tab' + (d === D.cur ? ' on' : ''); t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', d === D.cur);
     t.innerHTML = `<span class="tn"></span>${d.dirty ? '<i class="dirty" title="Changed since it was last saved"></i>' : ''}<button class="tx" type="button" title="Close this file" aria-label="Close this file">${icon('x')}</button>`;
-    $('.tn', t).textContent = d.saveName || d.name; t.title = d.saveName || d.name;
+    $('.tn', t).textContent = d.saveName || d.name; t.title = d.saveName || d.name; t._doc = d;
     t.onclick = e => { if (!e.target.closest('.tx')) switchDoc(d); };
     $('.tx', t).onclick = () => closeDoc(d);
     box.appendChild(t);
@@ -936,6 +967,75 @@ function startDoc(name, pages, mode) {
   const d = newDoc(name); d.pages = pages; if (mode) d.mode = mode; D.list.push(d);
   showDoc(d);
   return d;
+}
+/* ---------- pages between files ----------
+   Copy to file… (choose the file and where), Ctrl+C / Ctrl+X / Ctrl+V between tabs, or drag pages onto a tab.
+   Copies share the original file's pages, so marks, rotation and form answers come along. Each file keeps its own Undo. */
+let pageClip = null; // { from: file name, pages: [copies] }
+const copyOf = p => ({ id: uid(), src: p.src, idx: p.idx, w: p.w, h: p.h, srcRot: p.srcRot, rot: p.rot, annots: clone(p.annots) });
+const docName = d => d.saveName || d.name;
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+function putPages(target, pages, where, move, fromName) {
+  if (!pages.length) return;
+  const n = pages.length, copies = pages.map(copyOf);
+  if (move) { pushUndo(); const gone = new Set(pages); S.pages = S.pages.filter(p => !gone.has(p)); S.sel.clear(); }
+  if (target === 'new') {
+    if (move) stash();
+    const d = startDoc(`Pages from ${fromName}`, copies, 'organize'); d.dirty = true;
+    S.sel = new Set(copies.map(p => p.id)); sync(); renderTabs();
+    toast(`${move ? 'Moved' : 'Copied'} ${plural(n, 'page')} into a new file. Save it when it's ready.`);
+    return;
+  }
+  if (target !== D.cur) { stash(); target.mode = 'organize'; showDoc(target); }
+  else if (!$('#editor').hidden) closeEditor(true);
+  pushUndo();
+  const at = where === 'start' ? 0 : where === 'end' ? S.pages.length : Math.max(0, Math.min(S.pages.length, where));
+  S.pages.splice(at, 0, ...copies);
+  S.sel = new Set(copies.map(p => p.id)); S.last = copies[n - 1].id;
+  sync();
+  copies[0].el && copies[0].el.scrollIntoView({ block: 'nearest' });
+  toast(target === D.cur && fromName === docName(D.cur)
+    ? `Pasted ${plural(n, 'page')}.`
+    : `${move ? 'Moved' : 'Copied'} ${plural(n, 'page')} from "${fromName}" into "${docName(D.cur)}". They're selected; Undo takes them out again.`);
+}
+function openCopy() {
+  const pages = selPages(); if (!pages.length) { toast('Select the pages to copy first.', true); return; }
+  const others = D.list.filter(d => d !== D.cur), to = $('#cpTo'), from = docName(D.cur);
+  to.textContent = '';
+  for (const d of others) to.add(new Option(`${docName(d)} (${plural(d.pages.length, 'page')})`, D.list.indexOf(d)));
+  to.add(new Option('A new file', 'new'));
+  if (openCopy.last && others.includes(openCopy.last)) to.value = D.list.indexOf(openCopy.last);
+  $('#cpMsg').textContent = `${plural(pages.length, 'selected page')} from "${from}".` + (others.length ? '' : ' Open another file to copy into it, or make a new file.');
+  const upd = () => {
+    const d = to.value === 'new' ? null : D.list[+to.value];
+    $('#cpWhereF').hidden = !d;
+    $('#cpAfterRow').hidden = $('#cpWhere').value !== 'after';
+    if (d) { const a = $('#cpAfter'); a.max = d.pages.length; if (+a.value > d.pages.length) a.value = d.pages.length; $('#cpOf').textContent = `of ${d.pages.length}`; }
+    $('#cpOk').textContent = $('#cpMove').checked ? 'Move' : 'Copy';
+    $('#cpTitle').textContent = $('#cpMove').checked ? 'Move pages to a file' : 'Copy pages to a file';
+  };
+  to.onchange = $('#cpWhere').onchange = $('#cpMove').onchange = upd;
+  $('#cpMove').checked = false; $('#cpWhere').value = 'end'; upd();
+  const dl = $('#dlgCopy'); dl.returnValue = '';
+  dl.onclose = () => {
+    if (dl.returnValue !== 'ok') return;
+    const d = to.value === 'new' ? 'new' : D.list[+to.value], w = $('#cpWhere').value;
+    if (d !== 'new') openCopy.last = d;
+    putPages(d, pages, w === 'after' ? Math.max(0, +$('#cpAfter').value || 0) : w, $('#cpMove').checked, from);
+  };
+  dl.showModal();
+}
+function clipPages(cut) {
+  const pages = selPages(); if (!pages.length) return;
+  pageClip = { from: docName(D.cur), pages: pages.map(copyOf) };
+  if (cut) deleteSel();
+  $('#bPaste').hidden = false;
+  toast(`${cut ? 'Cut' : 'Copied'} ${plural(pages.length, 'page')}. Open any file and press Ctrl+V (or Paste pages) to put them after the selected page.`);
+}
+function pastePages() {
+  if (!pageClip || !D.cur) return;
+  const sel = selPages(), at = sel.length ? S.pages.indexOf(sel[sel.length - 1]) + 1 : 'end';
+  putPages(D.cur, pageClip.pages, at, false, pageClip.from);
 }
 function combineAll() {
   stash();
@@ -1456,9 +1556,22 @@ grid.addEventListener('dblclick', e => {
   const p = byId.get(li.dataset.id); if (p) openEditor(p);
 });
 
+let dragTab = null; // the tab a page is being dragged over
+const tabUnder = (x, y) => { const el = document.elementFromPoint(x, y); const t = el && el.closest && el.closest('.tab'); return t && t._doc && t._doc !== D.cur ? t : null; };
+const onPageDrag = e => { const t = tabUnder(e.clientX, e.clientY); if (t !== dragTab) { dragTab && dragTab.classList.remove('drop'); dragTab = t; t && t.classList.add('drop'); } };
 new Sortable(grid, {
   animation: 150, ghostClass: 'ghost', forceFallback: true, fallbackTolerance: 4, filter: '.acts', preventOnFilter: false, delay: 180, delayOnTouchOnly: true,
+  onStart() { if (D.list.length > 1) { document.body.classList.add('pgdrag'); document.addEventListener('pointermove', onPageDrag); document.addEventListener('mousemove', onPageDrag); } },
   onEnd(ev) {
+    document.body.classList.remove('pgdrag'); document.removeEventListener('pointermove', onPageDrag); document.removeEventListener('mousemove', onPageDrag);
+    if (dragTab) { // dropped on another file's tab: copy the page(s) to the end of that file
+      const t = dragTab; dragTab = null; t.classList.remove('drop');
+      const dragged = byId.get(ev.item.dataset.id), block = dragged && S.sel.has(dragged.id) ? selPages() : dragged ? [dragged] : [];
+      sync(); // put this file's pages back as they were
+      putPages(t._doc, block, 'end', false, docName(D.cur));
+      setTimeout(() => document.body.dispatchEvent(new MouseEvent('click', { bubbles: true })), 0); // use up the click the drag library still expects, so the next real click works
+      return;
+    }
     const order = [...grid.children].map(li => byId.get(li.dataset.id)).filter(Boolean);
     const dragged = byId.get(ev.item.dataset.id);
     let next = order;
@@ -1505,6 +1618,7 @@ $('#bUndo').onclick = $('#edUndo').onclick = undo; $('#bRedo').onclick = $('#edR
 $('#bAll').onclick = () => { S.pages.forEach(p => S.sel.add(p.id)); sync(); };
 $('#bNone').onclick = () => { S.sel.clear(); sync(); };
 $('#bRotL').onclick = () => rotateSel(-90); $('#bRotR').onclick = () => rotateSel(90);
+$('#bCopyTo').onclick = openCopy; $('#bPaste').onclick = pastePages;
 $('#bDup').onclick = dupSel; $('#bDel').onclick = deleteSel; $('#bBlank').onclick = () => addBlank();
 $('#bEdit').onclick = () => { const p = selPages()[0]; if (p) openEditor(p); };
 $('#zoom').oninput = e => document.documentElement.style.setProperty('--t', e.target.value + 'px');
@@ -2004,7 +2118,7 @@ document.addEventListener('keydown', e => {
   }
   if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
   if (t.closest && t.closest('.flayer') && !(e.ctrlKey || e.metaKey)) return;
-  if ($('#dlgExport').open || $('#dlgPw').open) return;
+  if ($('#dlgExport').open || $('#dlgPw').open || $('#dlgCopy').open) return;
   const mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
   if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if (mod && k === 'y') { e.preventDefault(); redo(); return; }
@@ -2022,6 +2136,8 @@ document.addEventListener('keydown', e => {
   }
   if (k === 'delete' || k === 'backspace') { if (S.sel.size) { e.preventDefault(); deleteSel(); } }
   else if (mod && k === 'a') { e.preventDefault(); $('#bAll').click(); }
+  else if (mod && (k === 'c' || k === 'x') && S.sel.size && !String(window.getSelection())) { e.preventDefault(); clipPages(k === 'x'); }
+  else if (mod && k === 'v' && pageClip && D.cur) { e.preventDefault(); pastePages(); }
   else if (k === 'escape') { S.sel.clear(); sync(); }
 });
 

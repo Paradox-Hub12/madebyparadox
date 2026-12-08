@@ -1,6 +1,13 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "notes": [
+    {
+      "v": "1.5.0",
+      "items": [
+        "Copy or move pages between open files: select them, then Copy to file… (choose the file and where), or drag them onto another file's tab.",
+        "Ctrl+C or Ctrl+X, then Ctrl+V in another file, pastes pages after the selected page."
+      ]
+    },
     {
       "v": "1.4.0",
       "items": [

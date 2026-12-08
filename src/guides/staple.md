@@ -60,6 +60,15 @@ Click the **×** on its tab. If you changed it since saving (a red dot shows on 
 ### Joining files
 With two or more files open, click **Combine all** next to the tabs. A new tab opens with every page of every file, ready to put in order. To add pages to the file you are working on instead, use **Add files** in Organize.
 
+### Taking pages from one file into another
+With several files open, you can copy or move pages between them in **Organize**:
+
+- **Copy to file…:** select the pages, click **Copy to file…**, choose the file (or **A new file**) and where they go: at the end, at the start, or after a page you choose. Tick **Move them** to take them out of the file they came from.
+- **Drag onto a tab:** drag the pages up onto another file's tab. The tab lights up; let go and a copy goes to the end of that file.
+- **Copy and paste:** select pages and press [[Ctrl]] + [[C]] ([[Ctrl]] + [[X]] to cut), click another file's tab, select the page they should follow, and press [[Ctrl]] + [[V]] or click **Paste pages**.
+
+JustStaple then shows the file they went into, with the new pages selected. Anything you added to those pages (text, highlights, signatures, form answers) comes with them. **Undo** in that file takes them out again.
+
 If a PDF has a password, JustStaple asks for it before opening the file.
 
 ## Reading pages
@@ -104,6 +113,7 @@ Click **Organize** to see every page of the file at once. **The order here is th
 | Move several together | Select them, then drag any one of them |
 | Rotate or delete a page | Point at it and use its buttons |
 | Add an empty page | Click **Blank page**. It goes after the selection, or at the end |
+| Copy or move pages into another open file | Select them, then click **Copy to file…**, or drag them onto that file's tab |
 | Take some pages out as a new PDF | Select them, then click **Extract** |
 | Cut the file into several PDFs | Click **Split**, then choose one PDF per page, every few pages, or ranges you type |
 | Open a page large | Double-click it |
@@ -217,6 +227,7 @@ You never need these, but they save time. On a Mac, use [[Cmd]] instead of [[Ctr
 | [[Ctrl]] + [[P]] | Print |
 | [[Ctrl]] + [[Z]] / [[Y]] | Undo / Redo |
 | [[Ctrl]] + [[A]] | Select all pages on the board |
+| [[Ctrl]] + [[C]] / [[X]], then [[V]] | Copy or cut the selected pages, then paste them after the selected page, in this file or another |
 | [[Delete]] | Delete the selected pages, or the selected item on a page |
 | [[Esc]] | Clear the selection, or put the tool back |
 | [[↑]] [[↓]] | Scroll, or jump page by page in Fit height |
