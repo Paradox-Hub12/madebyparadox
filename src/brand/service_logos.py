@@ -43,6 +43,10 @@ SERVICES = {
     'seen':   ('Seen',   '#E2563F'),
     # Learning
     'know':   ('Know',   '#5E8F0C'),
+    # Products added 8 Dec 2026
+    'pixel':  ('Pixel',  '#C026D3'),
+    'press':  ('Press',  '#0891B2'),
+    'chalk':  ('Chalk',  '#64748B'),
 }
 
 if __name__ == '__main__':
