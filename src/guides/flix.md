@@ -113,8 +113,8 @@ JustFlix remembers where you stopped. In a series, it offers the next episode wh
 
 ### Sound and subtitles
 - **Sound:** if a file has more than one language, pick it in the sound menu at the top. JustFlix remembers your language and picks it next time.
-- **Subtitles:** pick them in the subtitle menu at the top. Subtitle files next to the video, and subtitles inside the file, are listed on their own.
-- **More subtitles:** click `CC ＋`. `Search online subtitles` finds them for this exact title and episode, `Choose .srt or .vtt file…` adds one you already have, and `Timing` moves them earlier or later if they're out of sync.
+- **Subtitles:** pick them in the subtitle menu at the top. Subtitles inside the file are listed on their own, and so are subtitle files next to the video when they share its name (`Movie.2024.en.srt`), carry the episode code (`S01E02`), sit in a `Subs` folder, or the video is alone in its folder.
+- **More subtitles:** click `CC ＋`. **In this folder** lists every other subtitle file beside the video: click one to use it, and JustFlix remembers it. `Search online subtitles` finds them for this exact title and episode, `Choose a subtitle file…` adds one from anywhere, and `Timing` moves them earlier or later if they're out of sync. JustFlix reads `.srt`, `.vtt`, `.ass` and `.ssa` files.
 
 ![The subtitle panel](img/subtitles.webp "Subtitles from inside the file, from your PC, or online, plus timing")
 

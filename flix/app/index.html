@@ -334,6 +334,8 @@ body.tv .card:focus .poster{box-shadow:0 14px 30px rgba(0,0,0,.55),0 0 0 5px var
 /* own compositing layers so the controls repaint over hardware-decoded video (Windows MP4/H.264) */
 .ptop,.pbar,.pnext{will-change:opacity;transform:translateZ(0)}
 #player.idle:not(.mini) video{cursor:none}
+/* opacity just under 1 keeps hardware-decoded video (MP4/H.264 on Windows) out of the GPU overlay plane, so the controls drawn over it always repaint */
+#player video{opacity:.999}
 .pbtn{background:none;border:0;color:#fff;cursor:pointer;padding:6px;border-radius:8px;display:grid;place-items:center}
 .pbtn:hover{background:rgba(255,255,255,.12);color:var(--gold2)}
 .pbtn .ic{width:22px;height:22px}
@@ -437,7 +439,7 @@ const API = {
   proxy: u => 'https://images.weserv.nl/?url=' + encodeURIComponent(u.replace(/^https?:\/\//, '')) + '&w=500&output=jpg',
 };
 const VIDEO_EXT = new Set(['mp4','mkv','avi','mov','m4v','webm','wmv','mpg','mpeg','m2ts','mts','ts','flv','ogv','3gp','divx','vob']);
-const SUB_EXT = new Set(['srt','vtt']);
+const SUB_EXT = new Set(['srt','vtt','ass','ssa']);
 const IMG_EXT = new Set(['jpg','jpeg','png','webp']);
 const STILL_EXT = new Set(['mp4','m4v','webm','mov','mkv','ogv']);
 const MIME = {mp4:'video/mp4',m4v:'video/mp4',mov:'video/quicktime',webm:'video/webm',mkv:'video/x-matroska',ogv:'video/ogg',avi:'video/x-msvideo',wmv:'video/x-ms-wmv'};
@@ -730,6 +732,8 @@ function groupKeyOf(p) {
 /* subtitle languages */
 const LANGS = {english:'en',eng:'en',en:'en',spanish:'es',spa:'es',es:'es',esp:'es',latino:'es-419',french:'fr',fre:'fr',fra:'fr',fr:'fr',german:'de',ger:'de',deu:'de',de:'de',italian:'it',ita:'it',it:'it',portuguese:'pt',por:'pt',pt:'pt','pt-br':'pt-BR',ptbr:'pt-BR',pob:'pt-BR',brazilian:'pt-BR',dutch:'nl',dut:'nl',nld:'nl',nl:'nl',arabic:'ar',ara:'ar',ar:'ar',russian:'ru',rus:'ru',ru:'ru',japanese:'ja',jpn:'ja',ja:'ja',korean:'ko',kor:'ko',ko:'ko',chinese:'zh',chi:'zh',zho:'zh',zh:'zh',chs:'zh-Hans',cht:'zh-Hant',hindi:'hi',hin:'hi',hi:'hi',turkish:'tr',tur:'tr',tr:'tr',polish:'pl',pol:'pl',pl:'pl',swedish:'sv',swe:'sv',sv:'sv',norwegian:'no',nor:'no',nob:'no',no:'no',danish:'da',dan:'da',da:'da',finnish:'fi',fin:'fi',fi:'fi',greek:'el',gre:'el',ell:'el',el:'el',hebrew:'he',heb:'he',he:'he',czech:'cs',cze:'cs',ces:'cs',cs:'cs',hungarian:'hu',hun:'hu',hu:'hu',romanian:'ro',rum:'ro',ron:'ro',ro:'ro',indonesian:'id',ind:'id',malay:'ms',may:'ms',msa:'ms',ms:'ms',thai:'th',tha:'th',th:'th',vietnamese:'vi',vie:'vi',vi:'vi',ukrainian:'uk',ukr:'uk',uk:'uk',persian:'fa',per:'fa',fas:'fa',farsi:'fa',fa:'fa',urdu:'ur',urd:'ur',ur:'ur',bengali:'bn',ben:'bn',bn:'bn',tamil:'ta',tam:'ta',ta:'ta',croatian:'hr',hrv:'hr',hr:'hr',serbian:'sr',srp:'sr',sr:'sr',bulgarian:'bg',bul:'bg',bg:'bg',slovenian:'sl',slv:'sl',sl:'sl',slovak:'sk',slk:'sk',sk:'sk',catalan:'ca',cat:'ca',ca:'ca'};
 let _dn; try { _dn = new Intl.DisplayNames(['en'], {type: 'language'}); } catch { _dn = null; }
+/* "S01E02", "s1e2", "1x02" in a subtitle's name → {s, e, end}; matches episode subtitles named differently from the video */
+function epTagAt(n) { const m = /s(\d{1,2})[ ._-]?e(\d{1,3})|(?:^|[^\d])(\d{1,2})x(\d{2,3})(?!\d)/i.exec(n); if (!m) return null; return {s: +(m[1] || m[3]), e: +(m[2] || m[4]), end: m.index + m[0].length}; }
 function subInfo(rest) {
   const toks = String(rest || '').toLowerCase().split(/[._\s()\[\]]+/).filter(Boolean).map(t => t.replace(/^\d+_?/, '')).filter(Boolean);
   let lang = '', forced = false, sdh = false;
@@ -907,7 +911,9 @@ async function scanRoot(r) {
       const base = splitExt(name)[0];
       const fsubs = subs.filter(s => s.toLowerCase().startsWith(base.toLowerCase())).map(s => ({path: rel + s, ...subInfo(splitExt(s)[0].slice(base.length))}));
       if (!fsubs.length && vids.length === 1) for (const s of subs) fsubs.push({path: rel + s, ...subInfo(splitExt(s)[0])});
+      if (!fsubs.length && p.episode != null) for (const s of subs) { const m = epTagAt(splitExt(s)[0]); if (m && m.s === (p.season || 1) && m.e === p.episode) fsubs.push({path: rel + s, ...subInfo(splitExt(s)[0].slice(m.end))}); }
       const own = imgs.find(i => { const ib = splitExt(i)[0].toLowerCase(); const bl = base.toLowerCase(); return ib === bl || ib === bl + '-poster' || ib === bl + '.poster'; });
+      if (old && old.subs) for (const ps of old.subs) if (ps.picked && subs.includes(ps.path.slice(rel.length)) && !fsubs.some(x => x.path === ps.path)) fsubs.push(ps);
       const rec = {key, rootId: r.id, path, dir: rel, name, size: file.size, mtime: file.lastModified, ext: p.ext, p, groupKey: p.kind === 'video' ? 'v|' + key : S.overrides.has('x|' + key) ? 'x|' + key : groupKeyOf(p), subs: fsubs, added: old ? old.added : Date.now()};
       if (!old) added.push(rec);
       const g = ensureGroup(p, rec.groupKey);
@@ -940,7 +946,8 @@ async function scanRoot(r) {
         const base = splitExt(rec.name)[0].toLowerCase();
         for (const s of out) {
           const sb = splitExt(s.n)[0];
-          const mine = s.parent.toLowerCase() === base || sb.toLowerCase().startsWith(base) || (recs.length === 1 && s.parent.toLowerCase() === sname.toLowerCase());
+          const et = rec.p.episode != null ? epTagAt(sb) : null;
+          const mine = s.parent.toLowerCase() === base || sb.toLowerCase().startsWith(base) || (recs.length === 1 && s.parent.toLowerCase() === sname.toLowerCase()) || !!(et && et.s === (rec.p.season || 1) && et.e === rec.p.episode);
           if (mine && !rec.subs.some(x => x.path === s.rp)) rec.subs.push({path: s.rp, ...subInfo(sb.toLowerCase().startsWith(base) ? sb.slice(base.length) : sb)});
         }
         DB.put('files', rec);
@@ -982,6 +989,17 @@ async function getFileObj(rec, interactive) {
   return (await d.getFileHandle(name)).getFile();
 }
 async function getRelFile(rootId, path) { return getFileObj({rootId, path}, false); }
+async function folderSubs(f) {
+  const r = S.roots.get(f.rootId); if (!r || !r.handle || !(await ensurePerm(r, false))) return [];
+  let d = r.handle; for (const sg of f.dir.split('/').filter(Boolean)) d = await d.getDirectoryHandle(sg);
+  const out = [];
+  const walk = async (dh, rp, lvl) => { for await (const [n, h] of dh.entries()) {
+    if (h.kind === 'file' && SUB_EXT.has(splitExt(n)[1])) out.push(rp + n);
+    else if (h.kind === 'directory' && lvl < 2 && (lvl > 0 || /^(subs?|subtitles?|subtitle files)$/i.test(n))) await walk(h, rp + n + '/', lvl + 1);
+  } };
+  await walk(d, f.dir, 0);
+  return out.sort(natCmp);
+}
 function winPath(rec) { const fp = fullPath(rec); if (fp) return fp; const r = S.roots.get(rec.rootId); return (r ? r.name : '') + '\\' + rec.path.replace(/\//g, '\\'); }
 
 /* =====================================================================
@@ -2785,7 +2803,7 @@ const Player = {
       <div class="pnext hidden"><button class="btn gold">Next episode ▶</button></div>
       <div class="ppanel hidden"></div>
       <div class="perr hidden"></div>
-      <input type="file" class="hidden" accept=".srt,.vtt" data-subfile>`;
+      <input type="file" class="hidden" accept=".srt,.vtt,.ass,.ssa" data-subfile>`;
     document.body.appendChild(el); this.el = el; this.v = el.querySelector('video');
     const v = this.v;
     el.querySelector('[data-pback]').onclick = () => this.close();
@@ -2840,6 +2858,7 @@ const Player = {
     const onMove = ev => { const k = ev.clientX + ',' + ev.clientY; if (k === lastXY) return; lastXY = k; this.wake(); };
     el.addEventListener('pointermove', onMove); el.addEventListener('mousemove', onMove);
     el.addEventListener('pointerenter', () => this.wake()); el.addEventListener('pointerdown', () => this.wake());
+    window.addEventListener('mousemove', ev => { if (!el.classList.contains('hidden') && this.mode !== 'mini') onMove(ev); }, {capture: true, passive: true});
     const onKey = ev => {
       if (ev.target.tagName === 'SELECT' || (ev.target.tagName === 'INPUT' && ev.target.type !== 'range')) return;
       if (ev.target.type === 'range' && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight' || ev.key === 'ArrowUp' || ev.key === 'ArrowDown')) ev.target.blur();
@@ -3224,7 +3243,8 @@ const Player = {
         <div class="dim small">Use + if subtitles appear too early, − if they appear too late.</div></div>
       ${(() => { const pr = this.cur && this.cur.probe; if (!pr || !pr.subs.length) return ''; const txt = pr.subs.filter(x => x.text), pic = pr.subs.length - txt.length; const c = this.cur;
         return `<div class="psec"><h5>Inside this file</h5>${txt.length ? (c.extracting ? `<div class="small muted">Reading ${txt.length} subtitle track${txt.length > 1 ? 's' : ''} from the file… large files can take a minute.</div>` : this.tracks.some(t => t.source === 'embedded') ? `<div class="small muted">${this.tracks.filter(t => t.source === 'embedded').length} subtitle track${this.tracks.filter(t => t.source === 'embedded').length > 1 ? 's' : ''} loaded — pick one above.</div>` : `<button class="btn sm gold" data-emb>Load ${txt.length} subtitle track${txt.length > 1 ? 's' : ''} (${esc(uniq(txt.map(x => x.lang ? langLabel(code2(x.lang) || x.lang) : 'unknown')).join(', '))})</button>`) : ''}${pic ? `<div class="dim small" style="margin-top:6px">${pic} picture-based subtitle track${pic > 1 ? 's' : ''} can’t be shown here — use ${esc(EXT_LABEL)} for those.</div>` : ''}</div>`; })()}
-      <div class="psec"><h5>Add a subtitle file</h5><button class="btn sm" data-addsub>Choose .srt or .vtt file…</button><div class="dim small">Saved in JustFlix for this video only.</div></div>
+      <div class="psec"><h5>In this folder</h5><div data-fsubs class="dim small">Looking for subtitle files next to the video…</div></div>
+      <div class="psec"><h5>Add a subtitle file</h5><button class="btn sm" data-addsub>Choose a subtitle file…</button><div class="dim small">Saved in JustFlix for this video only.</div></div>
       <div class="psec"><h5>Find online</h5>${onlineHTML}<div class="dim small" style="margin-top:8px">Source: OpenSubtitles via Stremio’s free subtitle service — no account or key needed. Downloads are saved for offline use.</div></div>`;
     p.querySelector('[data-pclose2]').onclick = () => p.classList.add('hidden');
     p.querySelectorAll('[data-use]').forEach(b => b.onclick = () => { const sel = this.el.querySelector('.psub'); sel.value = b.dataset.use; this.offset = 0; this.setSub(b.dataset.use, true); this.renderPanel(); });
@@ -3235,6 +3255,27 @@ const Player = {
     const em = p.querySelector('[data-emb]'); if (em) em.onclick = () => this.extractEmbedded();
     const ol = p.querySelector('[data-olang]'); if (ol) ol.onchange = () => { this.online.lang = ol.value; this.renderPanel(); };
     p.querySelectorAll('[data-oid]').forEach(b => b.onclick = () => this.downloadOnline(b.dataset.oid));
+    this.fillFolderSubs(p);
+  },
+  /* every .srt/.vtt/.ass/.ssa in the video's folder (and its Subs/Subtitles folders), so one named differently can still be used */
+  async fillFolderSubs(p) {
+    const box = p.querySelector('[data-fsubs]'); const c = this.cur; if (!box || !c) return;
+    const f = S.files.get(c.key); let found = [];
+    try { found = await folderSubs(f); } catch { box.textContent = 'Couldn’t read the folder.'; return; }
+    if (this.cur !== c || !box.isConnected) return;
+    const have = new Set((f.subs || []).map(x => x.path));
+    const rest = found.filter(x => !have.has(x));
+    if (!found.length) { box.textContent = 'No subtitle files next to this video.'; return; }
+    if (!rest.length) { box.textContent = `${found.length === 1 ? 'The subtitle file' : `All ${found.length} subtitle files`} in this folder ${found.length === 1 ? 'is' : 'are'} already listed above.`; return; }
+    box.classList.remove('dim', 'small');
+    box.innerHTML = `<div class="dim small" style="margin-bottom:6px">Pick one to use with this video${rest.length > 1 ? ` (${rest.length} files)` : ''}:</div>` + rest.slice(0, 60).map(x => `<div class="osub" tabindex="0" data-fsub="${esc(x)}"><div class="t">${esc(x.slice(f.dir.length))}</div><div class="dim small">${esc(subInfo(splitExt(x.split('/').pop())[0]).label)}</div></div>`).join('');
+    box.querySelectorAll('[data-fsub]').forEach(b => b.onclick = async () => {
+      const path = b.dataset.fsub, base = splitExt(path.split('/').pop())[0];
+      const bl = splitExt(f.name)[0].toLowerCase(); const info = subInfo(base.toLowerCase().startsWith(bl) ? base.slice(bl.length) : base);
+      f.subs = [...(f.subs || []), {path, ...info, label: info.lang === 'und' ? base.slice(0, 40) : info.label, picked: true}];
+      DB.put('files', f); await DB.flush();
+      await this.loadTracks('loc:' + path); this.renderPanel(); toast('Subtitle added — JustFlix remembers it for this video.');
+    });
   },
   async searchOnline() {
     const oid = this.onlineId(); if (!oid) return;
@@ -3274,9 +3315,9 @@ const Player = {
   async addSubFile(file) {
     if (!file || !this.cur) return;
     const [base, ext] = splitExt(file.name);
-    if (!SUB_EXT.has(ext)) return toast('Choose an .srt or .vtt file.');
+    if (!SUB_EXT.has(ext)) return toast('Choose an .srt, .vtt, .ass or .ssa file.');
     const txt = await readText(file);
-    if (!/-->/.test(txt)) return toast('That file doesn’t look like a subtitle file.');
+    if (!/-->/.test(txt) && !/^dialogue\s*:/im.test(txt)) return toast('That file doesn’t look like a subtitle file.');
     const info = subInfo(base);
     await this.saveSub(this.cur.key, {id: 'add:' + Date.now(), lang: info.lang, label: info.lang === 'und' ? base.slice(0, 40) : info.label, forced: info.forced, source: 'added', name: file.name, text: toVTT(txt, ext)});
     toast('Subtitle added — saved for this video.');
@@ -3489,7 +3530,27 @@ async function readText(file) {
   if ((s.match(/�/g) || []).length > 3) s = new TextDecoder('windows-1252').decode(buf);
   return s.replace(/^﻿/, '');
 }
+function assToVTT(text) {
+  // SubStation Alpha (.ass/.ssa): keep the dialogue lines, drop styling tags
+  let fmt = null, inEv = false; const cues = [];
+  const tm = x => { const m = /(\d+):(\d{1,2}):(\d{1,2})[.:](\d{1,3})/.exec(x || ''); return m ? `${m[1].padStart(2, '0')}:${m[2].padStart(2, '0')}:${m[3].padStart(2, '0')}.${(m[4] + '00').slice(0, 3)}` : null; };
+  for (const ln of text.replace(/\r\n?/g, '\n').split('\n')) {
+    if (/^\[events\]/i.test(ln.trim())) { inEv = true; continue; }
+    if (/^\[/.test(ln.trim())) { inEv = false; continue; }
+    if (!inEv) continue;
+    if (/^format\s*:/i.test(ln)) { fmt = ln.replace(/^format\s*:/i, '').split(',').map(x => x.trim().toLowerCase()); continue; }
+    if (!fmt || !/^dialogue\s*:/i.test(ln)) continue;
+    const parts = ln.replace(/^dialogue\s*:/i, '').split(','); const ti = fmt.indexOf('text'); if (ti < 0) continue;
+    const get = k => (parts[fmt.indexOf(k)] || '').trim();
+    const a = tm(get('start')), b = tm(get('end'));
+    const txt = parts.slice(ti).join(',').replace(/\{[^}]*\}/g, '').replace(/\\N/gi, '\n').replace(/\\h/g, ' ').trim();
+    if (a && b && txt) cues.push([a, b, txt]);
+  }
+  cues.sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0);
+  return 'WEBVTT\n\n' + cues.map(c => `${c[0]} --> ${c[1]}\n${c[2]}`).join('\n\n') + '\n';
+}
 function toVTT(text, ext) {
+  if (ext === 'ass' || ext === 'ssa' || /^\uFEFF?\s*\[Script Info\]/i.test(text)) return assToVTT(text);
   if (ext === 'vtt' || /^WEBVTT/.test(text)) return text;
   const body = text.replace(/\r\n?/g, '\n').replace(/(\d{1,2}:\d{2}:\d{2}),(\d{1,3})/g, '$1.$2')
     .replace(/(\d{2}:\d{2}:\d{2}\.\d{3}\s*-->\s*\d{2}:\d{2}:\d{2}\.\d{3}).*$/gm, '$1')
