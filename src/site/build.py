@@ -356,7 +356,7 @@ sys.path.insert(0, str(ROOT / 'src/brand'))
 from boxy import boxword          # needs shapely: pip install shapely
 e = html.escape
 STYLE = ROOT / 'src/site/style'
-UPDATED = '3 December 2026'       # shown on the Privacy, Terms and Disclaimer pages
+UPDATED = '8 December 2026'       # shown on the Privacy, Terms and Disclaimer pages
 
 for a in APPS: a['svc'], a['learn'] = False, False
 for a in SERVICES: a['svc'], a['learn'] = True, False
@@ -964,7 +964,7 @@ def privacy():
 <h2>When you email us</h2>
 <p>If you write to us, we receive your email address and whatever you choose to send. We use it only to reply and, for a project, to do the work you asked for. We don’t sell it, share it for marketing, or add you to a mailing list. Our email is hosted by Zoho Mail. Ask us any time to delete your emails and we will, unless we must keep something for a legal reason.</p>
 <h2>Our apps</h2>
-<p>Each app explains its own privacy. JustStaple runs entirely in your browser: your files never leave your computer (<a href="/staple/app/privacy.html">JustStaple privacy</a>). JustFlix, in your browser or as a Windows app, never uploads your videos; to show posters, ratings and subtitles it looks titles up by name on free public catalogues (Cinemeta, Wikidata and, when you ask, OpenSubtitles), straight from your browser (<a href="/flix/guide/#privacy">JustFlix privacy</a>). JustKnow’s classes live on My Rough Page, a separate site with its own policy.</p>
+<p>Each app explains its own privacy. JustStaple runs entirely in your browser: your files never leave your computer (<a href="/staple/app/privacy.html">JustStaple privacy</a>). JustFlix, in your browser or as a Windows app, never uploads your videos; to show posters, ratings and subtitles it looks titles up by name on free public catalogues (Cinemeta, Wikidata and, when you ask, OpenSubtitles), straight from your browser (<a href="/flix/guide/#privacy">JustFlix privacy</a>). JustGrade, in your browser, reads every answer sheet on your own computer and uploads nothing; it keeps your last batch (results, corrections and sheet images) in your browser’s own storage on your device so you can come back to it, until your next batch, after 30 days, or when you press <b>Forget</b> (<a href="/grade/guide/">JustGrade guide</a>). JustKnow’s classes live on My Rough Page, a separate site with its own policy.</p>
 <h2>Links to other sites</h2>
 <p>Some links take you to other websites. Their own privacy policies apply there.</p>
 <h2>Children</h2>
