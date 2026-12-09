@@ -5,7 +5,7 @@
 // 30 days at most, or until "Forget" is clicked.
 (function () {
   'use strict';
-  const VERSION = '1.2.1';
+  const VERSION = '1.2.2';
   const KEEP_DAYS = 30;
   const realFetch = window.fetch.bind(window);
   let enginePromise = null;
