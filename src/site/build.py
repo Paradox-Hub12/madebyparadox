@@ -110,7 +110,7 @@ APPS = [
               ('movies.webp', 'Filter by language and genre, or sort.')],
        seo=('JustFlix: Movie and TV Library App for the Videos on Your PC',
             'Turn the films and series on your Windows PC into a library with posters, ratings, episodes, subtitles and a built-in player. Free, with no account.'),
-       facts=[('Price', 'Free. Pay what you feel, or nothing.'), ('Runs on', 'Windows 10 and 11, or in your browser (Chrome or Edge) on Windows, Mac and Linux.'), ('Version', '1.2.5'),
+       facts=[('Price', 'Free. Pay what you feel, or nothing.'), ('Runs on', 'Windows 10 and 11, or in your browser (Chrome or Edge) on Windows, Mac and Linux.'), ('Version', '1.2.6'),
               ('Download', 'A 141 MB installer or a 137 MB portable .exe for Windows. Or open it in your browser, nothing to download.'),
               ('Plays', 'Just about any video file, or opens it in another player.'),
               ('Subtitles', 'From inside the file, from your PC, or found online.'), ('Privacy', 'Your videos never leave your PC. No account, no tracking.')],
@@ -120,11 +120,11 @@ APPS = [
             ('Can it find subtitles?', 'Yes. It lists subtitles inside the file and next to it, lets you add a .srt or .vtt file, and can search OpenSubtitles for you.')],
        local=('In your browser', 'JustFlix also runs in your browser: open it from this page in Chrome or Edge on Windows, Mac or Linux, and install it if you like. Your videos stay on your own computer.'),
        platform='Windows · free',
-       dl=('Download JustFlix', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.5/JustFlix-Setup.exe'),
+       dl=('Download JustFlix', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.6/JustFlix-Setup.exe'),
        more=[('Open in your browser', '/flix/app/', ''),
-             ('Portable version', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.5/JustFlix.exe', ''),
+             ('Portable version', 'https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.6/JustFlix.exe', ''),
              ('HTML file', '/flix/download/JustFlix.html', 'JustFlix.html')],
-       hint='Version 1.2.5. <b>Download</b> installs the Windows app in one click (141 MB): it plays just about anything. <b>Open in your browser</b> runs JustFlix right here in Chrome or Edge on Windows, Mac or Linux, and you can install it from there; Dolby, DTS and some HEVC files play only in the Windows app. The <b>portable version</b> is one .exe you can run from anywhere (137 MB), and the <b>HTML file</b> is the browser version to keep. If Windows warns you, click More info → Run anyway. Your videos never leave your computer.'),
+       hint='Version 1.2.6. <b>Download</b> installs the Windows app in one click (141 MB): it plays just about anything. <b>Open in your browser</b> runs JustFlix right here in Chrome or Edge on Windows, Mac or Linux, and you can install it from there; Dolby, DTS and some HEVC files play only in the Windows app. The <b>portable version</b> is one .exe you can run from anywhere (137 MB), and the <b>HTML file</b> is the browser version to keep. If Windows warns you, click More info → Run anyway. Your videos never leave your computer.'),
 ]
 
 SERVICES = [
