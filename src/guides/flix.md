@@ -1,7 +1,7 @@
 ---
 title: How to use JustFlix
 intro: Turn the films, series and home videos on your PC into a proper library, with posters, ratings, episodes and a player that plays just about anything. Everything stays on your PC.
-updated: 8 December 2026
+updated: 9 December 2026
 ---
 
 ## Get JustFlix
@@ -187,7 +187,7 @@ Open `Settings`:
 
 **Windows blocks the download or the app.** Click `More info` → `Run anyway`. JustFlix is safe, just not signed with a paid certificate yet.
 
-Still stuck? Email [hello@madebyparadox.com](mailto:hello@madebyparadox.com).
+Still stuck? Email [hello@madebyparadox.com](mailto:hello@madebyparadox.com), or chat with us on WhatsApp: the code is at the bottom of **Settings**, next to the code for this app's page on madebyparadox.com.
 
 ## Privacy
 Your videos never leave your PC, and JustFlix has no account and no tracking. To fill in details, it looks up titles by name on free public catalogues: Cinemeta for posters and details, Wikidata for Rotten Tomatoes scores and languages, and OpenSubtitles when you ask for subtitles. Trailers open on YouTube. Everything it downloads is saved on your PC, so it works offline afterwards.
