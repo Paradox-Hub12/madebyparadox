@@ -14,9 +14,9 @@ The quickest way: nothing to install, and it gives the same results as the Windo
 > **Your sheets stay on this computer.** JustGrade reads every sheet here in the browser; nothing is uploaded. It keeps your last batch in this browser so you can come back to it, until you grade the next batch or for 30 days at most. On a shared computer, click `Forget` on the Last session banner when you're done.
 
 ## Or install it on Windows
-Prefer a Windows app? The **portable version** is the easiest: download [JustGrade.exe](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justgrade-v1.2.1/JustGrade.exe) (116 MB) and double-click it. No Python needed. If Windows warns you, click `More info`, then `Run anyway`.
+Prefer a Windows app? The **portable version** is the easiest: download [JustGrade.exe](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justgrade-v1.2.2/JustGrade.exe) (116 MB) and double-click it. No Python needed. If Windows warns you, click `More info`, then `Run anyway`.
 
-The **zip version** is smaller but needs Python. About 15–20 minutes, once per PC: you need a Windows 10 or 11 PC, an internet connection for the setup (grading itself works offline), and [JustGRADE.zip](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justgrade-v1.2.1/JustGRADE.zip).
+The **zip version** is smaller but needs Python. About 15–20 minutes, once per PC: you need a Windows 10 or 11 PC, an internet connection for the setup (grading itself works offline), and [JustGRADE.zip](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justgrade-v1.2.2/JustGRADE.zip).
 
 ### 1. Install Python
 JustGrade runs on Python, a free programming language.
