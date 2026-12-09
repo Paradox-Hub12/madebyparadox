@@ -174,6 +174,25 @@ for f in sorted(ROOT.glob('**/index.html')):
 for f in ['assets/img/made-by-paradox-logo.png', 'assets/img/favicon-48.png', 'assets/img/apple-touch-icon.png']:
     if not (ROOT / f).exists(): err(f'/{f} is missing: run python3 src/site/og_images.py')
 
+# ---------- 2c. installable web apps each have their own identity ----------
+# A browser identifies an installed app by its manifest "id", resolved against the SITE's root, not the app's
+# folder: "./" in /staple/app/ and in /grade/app/ both become https://madebyparadox.com/, so the browser
+# merges the two apps (JustStaple's window opened JustGrade, 9 Dec 2026). Every app needs its own id.
+from urllib.parse import urljoin as _uj
+_ids = {}
+for mf in sorted(ROOT.glob('*/app/manifest.webmanifest')) + sorted(ROOT.glob('*/app/manifest.json')):
+    rel = mf.relative_to(ROOT).as_posix()
+    try: m = _json.loads(mf.read_text())
+    except ValueError as x: err(f'{rel}: not valid JSON: {x}'); continue
+    murl = f'https://{DOMAIN}/{rel}'
+    start = _uj(murl, m.get('start_url', ''))
+    origin = f'https://{DOMAIN}/'
+    app_id = _uj(origin, m['id']).split('#')[0] if m.get('id') else start.split('#')[0]
+    if app_id in _ids:
+        err(f'{rel}: its app id {app_id} is the same as {_ids[app_id]}: browsers would treat them as one app. '
+            f'Set "id" to its own folder, e.g. "/{rel.split("/")[0]}/app/"')
+    else: _ids[app_id] = rel
+
 # ---------- 3. generated pages match the generator (no hand edits) ----------
 def regen(script, env_key, rel_out, include):
     with tempfile.TemporaryDirectory() as tmp:
