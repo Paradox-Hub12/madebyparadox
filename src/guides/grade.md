@@ -125,6 +125,8 @@ The summary cards show the sheets graded, the class average, each section and ca
 ### Scans that weren't perfect
 JustGrade reads sheets that are a little off. A sheet scanned **upside down** is turned round, a sheet **tilted** up to about 5° is straightened, and a scan that's **too pale** is brightened. It also warns you when a scan looks **dark** or **blurry**, because light marks can be misread there.
 
+On every sheet, JustGrade also lines up each block of questions with the bubbles printed on that page, so a small second mark (a ringed letter plus a dot in another bubble, say) is still caught even when the answer key came from a different scan.
+
 Each of these sheets gets a **check scan** tag. Open it to see what happened. A page is only read when all its alignment marks line up, so a page that still can't be lined up is listed as unreadable rather than read wrong.
 
 ## The Students tab
@@ -156,7 +158,7 @@ Click `View` on any row to see the scanned sheet with every mark circled: green 
 
 ![The sheet window](img/view-window.webp "The sheet window for a tilted sheet: the Check this scan note, every mark circled, and a blank question in amber.")
 
-**Choose what to review.** Untick `Correct`, `Incorrect` or `Flags` to hide that group. With only Flags ticked, you see just the questions that need a decision.
+**Choose what to review.** Untick `Correct`, `Incorrect` or `Flags` to hide that group. With only Flags ticked, you see just the questions that need a decision: blanks, double marks, and any question the double-check disagrees with, even if it was read as correct or incorrect. Those rows are bold.
 
 **Colours.** Correct rows are green, incorrect red, blank amber and multiple purple. Blank and multiple rows are shaded and bold.
 
@@ -221,7 +223,7 @@ The JustGRADE folder includes `sample_roster_format.xlsx` as a working example.
 - **A student shows as absent but took the test.** Their ID was misread. Find the sheet under **Unmatched ID only** and correct it.
 - **Your corrections are gone.** Click `Restore` on the Last session banner. Only the most recent batch can be restored, and batches older than 30 days are cleared.
 
-Still stuck? Email [hello@madebyparadox.com](mailto:hello@madebyparadox.com?subject=JustGrade%20help) with a screenshot.
+Still stuck? Email [hello@madebyparadox.com](mailto:hello@madebyparadox.com?subject=JustGrade%20help) with a screenshot, or open **About JustGrade** at the bottom of the app: it has QR codes for this page and for our WhatsApp chat.
 
 ## Privacy
 JustGrade runs on your own computer, in the browser or as a Windows app. Answer sheets, rosters and scores never leave it: nothing is uploaded, and there's no account. The browser version keeps your last batch (results, corrections and sheet images) in this browser's own storage, so you can restore it; grading a new batch replaces it, it's cleared after 30 days, and `Forget` deletes it at once. The Windows app keeps it in its own folder.
