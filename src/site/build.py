@@ -79,6 +79,7 @@ APPS = [
             ('What happens when a mark is faint or doubled?', 'JustGrade doesn’t guess. It flags the answer so you can open the sheet, see what was read, and decide.'),
             ('Do I need to install anything?', 'No. Open JustGrade in your browser and start. For Windows there’s also a portable JustGrade.exe (no Python needed) and a zip version that needs Python, installed once.'),
             ('Are the answer sheets uploaded?', 'No. In the browser, JustGrade reads every sheet on your own computer: nothing is sent anywhere. It keeps your last batch in this browser so you can come back to it; Forget deletes it.'),
+            ('Does JustGrade work on a Mac?', 'Yes: open it in your browser. On a Mac (or Linux), use the browser version in Chrome or Edge; it gives the same results as the Windows app. The download is for Windows only.'),
             ('Is the browser version as accurate as the Windows app?', 'Yes. It uses the same PDF reader and the same image library, and gives the same answers, flags and scores on every test sheet we have.'),
             ('Can I get the scores into Excel?', 'Yes. Export to Excel or CSV, or print a colour PDF report.')],
        local=('HTML app', 'JustGrade runs right here in Chrome or Edge on Windows, Mac or Linux, with nothing to install. It reads every sheet on your own computer, gives the same results as the Windows app, and works offline once it’s loaded. Install it from the browser if you like.'),
