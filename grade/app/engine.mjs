@@ -1,9 +1,9 @@
 // JustGrade grading engine (browser + Node). A line-for-line port of the
-// Windows version's omr_lib.py and grade_core.py (v1.2.1). It uses the same
+// Windows version's omr_lib.py and grade_core.py (v1.2.2). It uses the same
 // PDF renderer (MuPDF) and image library (OpenCV) builds, so every page is
 // read from the same pixels with the same rules. Made by Paradox.
 
-export const VERSION = '1.2.1';
+export const VERSION = '1.2.2';
 export const CHOICE_LABELS = ['a', 'b', 'c', 'd'];
 const DPI = 300;
 const NUM_BLOCKS = 6;
@@ -380,10 +380,38 @@ function classifyRow(fills, base, cutoff) {
   return [top1, 'single'];
 }
 
-function decodeAnswers(gray, M, template) {
-  const rows = [];
-  for (const block of template.answer_grid) for (const row of block)
-    rows.push(row.map(p => { const [x, y] = applyAffine(M, p); return sampleFillScore(gray, x, y, RADIUS); }));
+// Line each answer block up with the bubbles actually printed on this page: a key or
+// blank from another scan can put the measuring spots a few pixels off-centre.
+const SNAP_MAX_PX = 8, SNAP_MIN_MATCHES = 10;
+function snapOffsets(gray, M, template) {
+  const circles = detectAllCircles(gray);
+  const offsets = [];
+  for (const block of template.answer_grid) {
+    const dx = [], dy = [];
+    if (circles.length) for (const row of block) for (const p of row) {
+      const [px, py] = applyAffine(M, p);
+      let bi = 0, bd = Infinity;
+      for (let i = 0; i < circles.length; i++) {
+        const d = Math.hypot(circles[i][0] - px, circles[i][1] - py);
+        if (d < bd) { bd = d; bi = i; }
+      }
+      if (bd <= SNAP_MAX_PX) { dx.push(circles[bi][0] - px); dy.push(circles[bi][1] - py); }
+    }
+    offsets.push(dx.length >= SNAP_MIN_MATCHES ? [npMedian(dx), npMedian(dy)] : [0, 0]);
+  }
+  return offsets;
+}
+function bubbleCentres(M, template, offsets) {
+  const out = [];
+  template.answer_grid.forEach((block, bi) => {
+    const [ox, oy] = offsets ? offsets[bi] : [0, 0];
+    for (const row of block) out.push(row.map(p => { const [x, y] = applyAffine(M, p); return [x + ox, y + oy]; }));
+  });
+  return out;
+}
+
+function decodeAnswers(gray, M, template, offsets) {
+  const rows = bubbleCentres(M, template, offsets).map(row => row.map(([x, y]) => sampleFillScore(gray, x, y, RADIUS)));
   const base = npMedian(rows.flat());
   const cutoff = sheetBlankCutoff(rows);
   const answers = [], statuses = [];
@@ -405,9 +433,10 @@ function decodeId(gray, M, grid) {
 
 export function decodePage(gray, template) {
   const M = registerPage(gray, template);
-  const { answers, statuses, cutoff, rows } = decodeAnswers(gray, M, template);
+  const offsets = snapOffsets(gray, M, template);
+  const { answers, statuses, cutoff, rows } = decodeAnswers(gray, M, template, offsets);
   return { answers, statuses, scn: decodeId(gray, M, template.scn_grid), tcn: decodeId(gray, M, template.tcn_grid),
-           M, blank_cutoff: cutoff, fills: rows };
+           M, blank_cutoff: cutoff, fills: rows, offsets };
 }
 
 // ---------- upside-down, pale and crooked pages ----------
@@ -494,11 +523,10 @@ export function scanWarnings(gray) {
 
 // ---------- double-checks ----------
 
-function localSearch(gray, M, template, answers, statuses) {
+function localSearch(gray, M, template, answers, statuses, offsets) {
   const allRows = [];
-  for (const block of template.answer_grid) for (const row of block) {
-    allRows.push(row.map(p => {
-      const [px, py] = applyAffine(M, p);
+  for (const row of bubbleCentres(M, template, offsets)) {
+    allRows.push(row.map(([px, py]) => {
       let best = sampleFillScore(gray, px, py, RADIUS);
       for (const dx of LOCAL_SEARCH_OFFSETS) for (const dy of LOCAL_SEARCH_OFFSETS) {
         if (dx === 0 && dy === 0) continue;
@@ -651,16 +679,17 @@ export async function loadRoster(ExcelJS, bytes) {
 export function makeReviewOverlay(img, template, decoded, key) {
   const ov = copyMat(img);
   let qi = 0;
-  for (const block of template.answer_grid) for (const row of block) {
+  const cents = bubbleCentres(decoded.M, template, decoded.offsets);
+  for (const row of cents) {
     const a = decoded.answers[qi], st = decoded.statuses[qi];
     const k = qi < key.length ? key[qi] : null;
     if (a !== null) {
-      const [px, py] = applyAffine(decoded.M, row[a]);
+      const [px, py] = row[a];
       const color = k !== null ? (a === k ? [0, 150, 0, 255] : [0, 0, 220, 255]) : [180, 130, 0, 255];
       cv.circle(ov, new cv.Point(pyInt(px), pyInt(py)), 17, new cv.Scalar(...color), 5);
     }
     if (st !== 'single') {
-      const [px, py] = applyAffine(decoded.M, row[0]);
+      const [px, py] = row[0];
       cv.putText(ov, st, new cv.Point(Math.max(0, pyInt(px) - 40), pyInt(py) - 22), cv.FONT_HERSHEY_SIMPLEX, 0.8, new cv.Scalar(0, 140, 255, 255), 3);
     }
     qi++;
@@ -695,7 +724,7 @@ export function gradePage(doc, pageIdx, ctx, meta, wantOverlay = true) {
   const grade = gradeSheet(d.answers, d.statuses, ctx.key, ctx.sections, ctx.categories);
   const [name, matchStatus, matchedId] = matchRoster(d.scn, ctx.roster);
   const secondary = {};
-  if (ctx.checks.includes('local')) secondary.local_flags = localSearch(r.gray, d.M, ctx.template, d.answers, d.statuses);
+  if (ctx.checks.includes('local')) secondary.local_flags = localSearch(r.gray, d.M, ctx.template, d.answers, d.statuses, d.offsets);
   if (ctx.checks.includes('block6')) secondary.block6_raw = block6Check(r.gray, d.M, ctx.template);
   Object.assign(entry, {
     student_id: d.scn, test_id: d.tcn, name, roster_status: matchStatus, matched_id: matchedId,
