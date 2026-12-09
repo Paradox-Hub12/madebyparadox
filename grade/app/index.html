@@ -141,6 +141,8 @@
   #modalFlagged tr.res-multiple td:first-child{ border-left-color:var(--multi); }
   #modalFlagged tr.res-blank td{ background:var(--review-bg); font-weight:700; }
   #modalFlagged tr.res-multiple td{ background:var(--multi-bg); font-weight:700; }
+  #modalFlagged tr.dc td{ font-weight:700; }
+  #modalFlagged tr.dc .tag.review{ font-weight:800; }
   #modalFlagged .tag{ font-size:0.75rem; }
   #modalFlagged tr.res-blank .tag.blank{ background:var(--review); color:var(--surface); font-weight:800; }
   #modalFlagged tr.res-multiple .tag.multiple{ background:var(--multi); color:var(--surface); font-weight:800; }
@@ -395,7 +397,7 @@
     <div class="toolbar" style="margin:10px 0 6px;">
       <label><input type="checkbox" id="modalShowCorrect" checked> <span class="legend-dot" style="background:var(--correct)"></span>Correct</label>
       <label><input type="checkbox" id="modalShowIncorrect" checked> <span class="legend-dot" style="background:var(--incorrect)"></span>Incorrect</label>
-      <label><input type="checkbox" id="modalShowFlags" checked> <b>Flags:</b> <span class="legend-dot" style="background:var(--review)"></span><b>blank</b> <span class="legend-dot" style="background:var(--multi)"></span><b>multiple</b></label>
+      <label><input type="checkbox" id="modalShowFlags" checked> <b>Flags:</b> <span class="legend-dot" style="background:var(--review)"></span><b>blank</b> <span class="legend-dot" style="background:var(--multi)"></span><b>multiple</b> <span class="tag review" style="font-weight:700">double-check disagrees</span></label>
     </div>
     <table id="modalFlagged"><thead><tr><th>Q</th><th>Marked</th><th>Correct</th><th>Result</th><th>Override</th></tr></thead><tbody></tbody></table>
   </div>
@@ -1177,12 +1179,14 @@ function renderModalQuestions(sheetId){
     const qi0 = d.q - 1;
     const overridden = r.overrides && r.overrides[qi0];
     const category = d.result === 'correct' ? 'correct' : d.result === 'incorrect' ? 'incorrect' : 'flags';
-    const visible = (category==='correct' && showCorrect) || (category==='incorrect' && showIncorrect) || (category==='flags' && showFlags);
+    const disagrees = disagreeQs.has(d.q);  // a double-check disagreement is always a flag, even on a correct/incorrect answer
+    const visible = (category==='correct' && showCorrect) || (category==='incorrect' && showIncorrect) || (category==='flags' && showFlags) || (disagrees && showFlags);
     if(!visible) return;
     const tr = document.createElement('tr');
     const res = ['correct','incorrect','blank','multiple'].includes(d.result) ? d.result : '';
     if(res) tr.className = 'res-' + res;
-    const flag = disagreeQs.has(d.q) ? ' <span class="tag review">double-check disagrees</span>' : '';
+    if(disagrees) tr.classList.add('dc');
+    const flag = disagrees ? ' <span class="tag review">double-check disagrees</span>' : '';
     const editedTag = overridden ? ' <span class="tag review">edited</span>' : '';
     const opts = ['', 'A','B','C','D'].map(letter=>{
       const label = letter ? letter : '(blank)';
