@@ -193,6 +193,25 @@ for mf in sorted(ROOT.glob('*/app/manifest.webmanifest')) + sorted(ROOT.glob('*/
             f'Set "id" to its own folder, e.g. "/{rel.split("/")[0]}/app/"')
     else: _ids[app_id] = rel
 
+# ---------- 2d. every app follows the app rules (CLAUDE.md "Every new app or version") ----------
+# Checked in each web app (/<key>/app/index.html) and each downloadable HTML app (/<key>/download/*.html):
+#   - the brand is written "Made by Paradox": never a bare "by Paradox" / "by PARADOX"
+#   - both QR codes: a link to the app's own page madebyparadox.com/<key>/ and the WhatsApp chat (src/brand/qr_block.py)
+# Windows programs can't be read here: their chats confirm the same in the pull request.
+# Apps listed in APP_RULES_PENDING already have a fix promised for their next version: warnings, not errors.
+WHATSAPP_LINK = 'wa.me/message/EUSMYCICRRTSM1'
+APP_RULES_PENDING = {'flix': 'JustFlix: fix promised in its next version (9 Dec 2026)'}
+for f in sorted(list(ROOT.glob('*/app/index.html')) + list(ROOT.glob('*/download/*.html'))):
+    rel = f.relative_to(ROOT).as_posix(); key = rel.split('/')[0]
+    t = f.read_text(errors='replace')
+    problems = []
+    bare = re.findall(r'(?<![Mm]ade )(?<![Mm]ade&nbsp;)\bby (?:Paradox|PARADOX)\b', t)
+    if bare: problems.append(f'says "by Paradox" {len(bare)} time(s): write "Made by Paradox"')
+    if WHATSAPP_LINK not in t: problems.append('has no WhatsApp QR code (python3 src/brand/qr_block.py ' + key + ')')
+    if f'madebyparadox.com/{key}/' not in t: problems.append(f'has no website QR code for madebyparadox.com/{key}/')
+    for pr in problems:
+        (warn if key in APP_RULES_PENDING else err)(f'{rel}: {pr}' + (f'  [{APP_RULES_PENDING[key]}]' if key in APP_RULES_PENDING else ''))
+
 # ---------- 3. generated pages match the generator (no hand edits) ----------
 def regen(script, env_key, rel_out, include):
     with tempfile.TemporaryDirectory() as tmp:

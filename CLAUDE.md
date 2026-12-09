@@ -21,6 +21,18 @@ This repo **is** the live website (GitHub Pages → https://madebyparadox.com). 
 6. **Big files** (installers, .exe, .zip) go in GitHub Releases, not the site. Nothing over 50 MB.
 7. **Brand:** always write the brand as **Made by Paradox** (never just "Paradox" or "by Paradox"). No "love" wording ("made for the love of it"): say passion instead ("Driven by passion."). Follow the brand guide (colours, boxy logos, "JUST" in mono, MADE BY PARADOX logo (stacked in headers, inline in footers; generate with `src/brand/madeby.py`), "Just what you need." under each tagline, pay-what-you-feel pricing). App colours: Staple #F23B3B, Grade #0F9A4B, Flix #FFC21A (text #B07D00), Forge #2F7BF5, Craft #9B5CF6, Draft #0A968F, Figure #E0368F, Seen #E2563F, Know #5E8F0C (Learning group), Pixel #C026D3, Press #0891B2, Chalk #64748B (new products, 8 Dec 2026: logos in `assets/img/`, no website pages yet).
 
+## Every new app or new version: checklist
+Before you open the pull request (or push), make sure:
+1. **Brand wording:** "Made by Paradox" everywhere in the app (title bar, About, footer, installer, file properties). Never "by Paradox" or "by PARADOX".
+2. **Both QR codes** in the About / Help screen: the website code for the app's own page and the WhatsApp code (rule 4).
+3. **Installable web app:** its own manifest `"id"`: `"/<key>/app/"` (rule 3). New version → new service-worker cache name, so people get it.
+4. **HTML version:** `local=(...)` on its entry in `src/site/build.py` (rule 3).
+5. **User guide + PDF** updated for what changed (`src/guides/<key>.md`, then `guide_pdf.py <key>`).
+6. **Windows or other downloads:** the files go in a GitHub Release (only Justine can upload: give her the files, the tag and the steps); point the download buttons at the new tag in the same pull request or straight after.
+7. `python3 src/site/check.py` says `RESULT: PASS`.
+
+The site check enforces 1–3 for web apps and downloadable HTML apps (`*/app/index.html`, `*/download/*.html`), and the guide PDF rule. It can't read Windows programs: confirm 1 and 2 for those in the pull request description. The pull request template on GitHub lists the same points.
+
 ## User guides (written by each app's chat)
 - One Markdown file per product: `src/guides/<key>.md` (`staple`, `grade`, `flix`, `know`, …). Screenshots in `/<key>/guide/img/`, written as `img/name.png`.
 - `python3 src/site/build.py` turns it into `https://madebyparadox.com/<key>/guide/` and adds a **User guide** button to the product page, plus entries in the site map and `sitemap.xml`. No file means no page and no button.
