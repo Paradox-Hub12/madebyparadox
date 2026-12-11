@@ -1,7 +1,7 @@
 ---
 title: How to use JustFlix
 intro: Turn the films, series and home videos on your PC into a proper library, with posters, ratings, episodes and a player that plays just about anything. Everything stays on your PC.
-updated: 9 December 2026
+updated: 11 December 2026
 ---
 
 ## Get JustFlix
@@ -94,9 +94,9 @@ JustFlix matches titles by their file names. Messy names sometimes match the wro
 If nothing fits, use `Enter a local title manually`. Titles JustFlix wasn't sure about are listed under `Review` at the top.
 
 ## Watch something
-Click `Play`. Move the mouse to show the controls. They hide again after a few seconds, along with the pointer.
+Click `Play`. Move the mouse to show the controls: subtitles and sound at the top, the time bar with play, skip and volume at the bottom. They hide again after a few seconds, along with the pointer.
 
-![The player](img/player.webp "Skip buttons, subtitles, sound and Open in another player at the top; time and volume at the bottom")
+![The player](img/player.webp "Subtitles, sound and Open in another player at the top; the time bar, play, skip and volume at the bottom")
 
 | Key | Does |
 |---|---|

@@ -245,8 +245,10 @@ summary{cursor:pointer;color:var(--gold2)}
 .osub .t{font-size:13px;word-break:break-all}
 .pinfo code{background:#0d0c0b;padding:1px 5px;border-radius:4px}
 .pinfo ol{padding-left:20px}
-.ptop{flex-wrap:wrap}
-.ptop .pt{flex:1;min-width:160px;font-weight:650;font-size:16px;text-shadow:0 1px 4px #000}
+.ptop{flex-wrap:nowrap}
+.ptop .pt{flex:1;min-width:0;font-weight:650;font-size:16px;text-shadow:0 1px 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptop .pctl{flex:0 1 auto;min-width:0}
+.ptop .pclose{flex:none}
 .ptop .pt small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
 .pnext{position:absolute;right:24px;bottom:90px;z-index:3;transition:opacity .3s}
 .perr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:4;background:rgba(0,0,0,.82);padding:20px}
@@ -326,10 +328,10 @@ input[type=color]{width:40px;height:32px;border:1px solid var(--line2);border-ra
 body.tv header,body.tv main,body.tv .sign{zoom:1.3}
 body.tv #status{display:none}
 body.tv .dlg{zoom:1.2}
-body.tv .ptop{zoom:1.35}
+body.tv .ptop,body.tv .pbar{zoom:1.3}
 body.tv #hoverCard .hc-body{zoom:1.25}
 body.tv .card:focus .poster{box-shadow:0 14px 30px rgba(0,0,0,.55),0 0 0 5px var(--gold2)}
-.pbar{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;padding:26px 18px 14px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);transition:opacity .3s;color:#fff}
+.pbar{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:30px 18px 12px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);transition:opacity .3s;color:#fff}
 #player.idle .pbar{opacity:0}
 /* own compositing layers so the controls repaint over hardware-decoded video (Windows MP4/H.264) */
 .ptop,.pbar,.pnext{will-change:opacity;transform:translateZ(0)}
@@ -340,6 +342,13 @@ body.tv .card:focus .poster{box-shadow:0 14px 30px rgba(0,0,0,.55),0 0 0 5px var
 .pbtn:hover{background:rgba(255,255,255,.12);color:var(--gold2)}
 .pbtn .ic{width:22px;height:22px}
 .pseek{flex:1;accent-color:var(--gold);height:5px;cursor:pointer;min-width:60px}
+.pseekrow,.pctlrow,.pgrp{display:flex;align-items:center;gap:8px}
+.pseekrow{gap:12px}
+.pctlrow{justify-content:space-between;gap:14px}
+.pctlrow .pmode{flex:1;min-width:0;text-align:center;max-width:none}
+.pbar .pskip{background:rgba(30,28,26,.7);font-size:13px;padding:5px 10px;color:#fff;border-color:rgba(255,255,255,.18)}
+.pbar .pskip:hover{color:var(--gold2)}
+.pbar .pvolb .ic{width:20px;height:20px}
 .pvol{width:100px;accent-color:var(--gold);cursor:pointer}
 .ptime,.pdur{font-variant-numeric:tabular-nums;font-size:13.5px;min-width:44px;text-align:center;text-shadow:0 1px 3px #000}
 .pmode{font-size:11.5px;color:var(--gold2);max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -354,13 +363,14 @@ body.tv .card:focus .poster{box-shadow:0 14px 30px rgba(0,0,0,.55),0 0 0 5px var
 /* mini player: floats over the library, can be moved and resized */
 #player.mini{inset:auto;z-index:140;border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);cursor:grab}
 #player.mini:active{cursor:grabbing}
-#player.mini .pctl,#player.mini [data-pmini],#player.mini .pvol,#player.mini .pmode,#player.mini .ppanel,#player.mini .pdur,#player.mini [data-fs]{display:none!important}
+#player.mini .pctl,#player.mini [data-pmini],#player.mini .pvol,#player.mini .pmode,#player.mini .ppanel,#player.mini .pdur,#player.mini [data-fs],#player.mini .pskip,#player.mini .pvolb{display:none!important}
 #player.mini .ptop{padding:8px 10px;opacity:0}
 #player.mini:hover .ptop,#player.mini:hover .pbar,#player.mini:focus-within .ptop{opacity:1}
 #player.mini .pt{font-size:13px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #player.mini .pt small{display:none}
 #player.mini .pmini-btns{display:flex;gap:4px}
-#player.mini .pbar{padding:16px 10px 8px;gap:6px;opacity:0}
+#player.mini .pbar{padding:16px 10px 6px;gap:0;opacity:0}
+#player.mini .pseekrow{gap:6px}
 #player.mini .pbtn .ic{width:18px;height:18px}
 #player.mini .pnext{right:10px;bottom:46px;transform:scale(.85);transform-origin:right bottom}
 #player.mini .perr .box{padding:12px;font-size:12px;max-height:100%;overflow:auto}
@@ -2788,14 +2798,6 @@ const Player = {
     const el = document.createElement('div'); el.id = 'player'; el.className = 'hidden';
     el.innerHTML = `<div class="ptop"><button class="btn sm" data-pmini title="Mini player — keep watching while you browse (Esc)">${I.mini} Mini</button><div class="pt"></div>
       <div class="pctl">
-        <button class="btn sm" data-skip="-10" title="Back 10 seconds (←)">⟲ 10s</button>
-        <button class="btn sm" data-skip="-5" title="Back 5 seconds (Shift+←)">⟲ 5s</button>
-        <button class="btn sm" data-skip="5" title="Forward 5 seconds (Shift+→)">5s ⟳</button>
-        <button class="btn sm" data-skip="10" title="Forward 10 seconds (→)">10s ⟳</button>
-        <span class="pdiv"></span>
-        <button class="btn sm" data-vol="-0.1" title="Volume down (↓)">${I.volDown} −</button>
-        <button class="btn sm" data-vol="0.1" title="Volume up (↑)">${I.volUp} +</button>
-        <span class="pdiv"></span>
         <select class="psub" aria-label="Subtitles" title="Subtitles"></select>
         <button class="btn sm" data-subpanel title="Find subtitles online, add a subtitle file, adjust timing">CC ＋</button>
         <select class="paud" aria-label="Audio track" title="Audio track"></select>
@@ -2805,14 +2807,28 @@ const Player = {
       <video tabindex="-1" playsinline></video>
       <div class="pbuf hidden"><i></i></div>
       <div class="pbar">
-        <button class="pbtn" data-pp title="Play / pause (Space)"></button>
-        <span class="ptime">0:00</span>
-        <input type="range" class="pseek" min="0" max="1000" step="1" value="0" aria-label="Position">
-        <span class="pdur">0:00</span>
-        <span class="pmode" data-pmode></span>
-        <input type="range" class="pvol" min="0" max="100" step="1" aria-label="Volume" title="Volume (↑ ↓)">
-        <button class="pbtn" data-pmini2 title="Mini player (Esc)">${I.mini}</button>
-        <button class="pbtn" data-fs title="Full screen (F)">${I.expand}</button>
+        <div class="pseekrow">
+          <span class="ptime">0:00</span>
+          <input type="range" class="pseek" min="0" max="1000" step="1" value="0" aria-label="Position">
+          <span class="pdur">0:00</span>
+        </div>
+        <div class="pctlrow">
+          <div class="pgrp">
+            <button class="pbtn" data-pp title="Play / pause (Space)"></button>
+            <button class="btn sm pskip" data-skip="-10" title="Back 10 seconds (←)">⟲ 10s</button>
+            <button class="btn sm pskip" data-skip="-5" title="Back 5 seconds (Shift+←)">⟲ 5s</button>
+            <button class="btn sm pskip" data-skip="5" title="Forward 5 seconds (Shift+→)">5s ⟳</button>
+            <button class="btn sm pskip" data-skip="10" title="Forward 10 seconds (→)">10s ⟳</button>
+          </div>
+          <span class="pmode" data-pmode></span>
+          <div class="pgrp">
+            <button class="pbtn pvolb" data-vol="-0.1" title="Volume down (↓)">${I.volDown}</button>
+            <input type="range" class="pvol" min="0" max="100" step="1" aria-label="Volume" title="Volume (↑ ↓)">
+            <button class="pbtn pvolb" data-vol="0.1" title="Volume up (↑)">${I.volUp}</button>
+            <button class="pbtn" data-pmini2 title="Mini player (Esc)">${I.mini}</button>
+            <button class="pbtn" data-fs title="Full screen (F)">${I.expand}</button>
+          </div>
+        </div>
       </div>
       <div class="presize" title="Drag to resize"></div>
       <div class="pnext hidden"><button class="btn gold">Next episode ▶</button></div>
@@ -3354,15 +3370,15 @@ const Player = {
     const sel = this.el.querySelector('.paud'); const at = this.v.audioTracks;
     const pr = this.cur && this.cur.probe;
     if (pr && pr.audio.length) {
-      sel.innerHTML = pr.audio.map(a => `<option value="${a.i}" ${a.i === this.cur.aIdx ? 'selected' : ''}>${esc((a.lang ? langLabel(a.lang) : 'Audio ' + (a.i + 1)) + (a.title && !/^(stereo|surround|5\.1|main)$/i.test(a.title) ? ' – ' + a.title : '') + ' · ' + (ACODEC[a.codec] || a.codec.toUpperCase()) + ' ' + chLabel(a.ch))}</option>`).join('');
+      sel.innerHTML = pr.audio.map(a => `<option value="${a.i}" ${a.i === this.cur.aIdx ? 'selected' : ''}>${esc((a.lang ? langLabel(a.lang) : 'Audio ' + (a.i + 1)) + (cleanTrackName(a.title) && !/^(stereo|surround|5\.1|main)$/i.test(a.title) ? ' – ' + cleanTrackName(a.title) : '') + ' · ' + (ACODEC[a.codec] || a.codec.toUpperCase()) + ' ' + chLabel(a.ch))}</option>`).join('');
       sel.title = pr.audio.length > 1 ? 'Audio language / track' : 'Audio';
       return;
     }
     if (at && at.length > 1) {
-      sel.innerHTML = [...Array(at.length)].map((_, i) => { const t = at[i]; return `<option value="${i}" ${t.enabled ? 'selected' : ''}>Audio: ${esc(t.label || (t.language ? langLabel(t.language) : '') || 'Audio ' + (i + 1))}</option>`; }).join('');
+      sel.innerHTML = [...Array(at.length)].map((_, i) => { const t = at[i]; return `<option value="${i}" ${t.enabled ? 'selected' : ''}>Audio: ${esc((t.language ? langLabel(t.language) : '') || cleanTrackName(t.label) || 'Track ' + (i + 1))}</option>`; }).join('');
       sel.title = 'Audio track';
     } else if (at) {
-      const t = at[0]; sel.innerHTML = `<option>Audio: ${esc(t ? (t.label || (t.language ? langLabel(t.language) : '') || 'Audio') : 'Audio')}</option><option value="help">Only one audio track in this file</option>`;
+      const t = at[0]; sel.innerHTML = `<option>Audio: ${esc(t ? ((t.language ? langLabel(t.language) : '') || cleanTrackName(t.label) || 'Original') : 'Original')}</option><option value="help">Only one audio track in this file</option>`;
     } else {
       sel.innerHTML = `<option>Audio: default</option><option value="help">Switch audio track…</option>`;
     }
@@ -3501,6 +3517,11 @@ function mseType(plan, pr, aIdx) {
     if (!ac) return null;
   }
   return `video/mp4; codecs="${vc}${ac ? ', ' + ac : ''}"`;
+}
+function cleanTrackName(t) {
+  t = String(t || '').trim();
+  if (!t || /(www\.|https?:|\.(com|net|org|fr|in|to|me|cc|xyz|io|tv|ws|nl|se|ru|lol)\b|tamilmv|tamilblasters|yts|rarbg|psa|telegram|t\.me)/i.test(t)) return '';
+  return t.length > 40 ? t.slice(0, 38) + '…' : t;
 }
 function pickAudio(pr) {
   if (!pr.audio.length) return 0;
