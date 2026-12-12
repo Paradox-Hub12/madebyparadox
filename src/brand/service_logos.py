@@ -47,6 +47,7 @@ SERVICES = {
     'pixel':  ('Pixel',  '#C026D3'),
     'press':  ('Press',  '#0891B2'),
     'chalk':  ('Chalk',  '#64748B'),
+    'claim':  ('Claim',  '#A4824A'),   # 12 Dec 2026
 }
 
 if __name__ == '__main__':

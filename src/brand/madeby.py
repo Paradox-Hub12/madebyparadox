@@ -71,7 +71,7 @@ def page_colours():
     return have + [u for u in UPCOMING if u[0] not in {h[0] for h in have}]
 
 # Products with a name and colour but no website page yet (8 Dec 2026). Remove once they're in build.py.
-UPCOMING = [('pixel', '#C026D3', '#C026D3'), ('press', '#0891B2', '#0891B2'), ('chalk', '#64748B', '#64748B')]
+UPCOMING = [('pixel', '#C026D3', '#C026D3'), ('press', '#0891B2', '#0891B2'), ('chalk', '#64748B', '#64748B'), ('claim', '#A4824A', '#A4824A')]
 
 if __name__ == '__main__':
     out = ROOT / 'assets/img'; out.mkdir(parents=True, exist_ok=True)
