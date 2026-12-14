@@ -259,7 +259,7 @@ SERVICES = [
              'You think the numbers are telling you something but can’t see what.'],
        platform='Service · data and analysis'),
   dict(k='seen', name='JustSeen', col='#E2563F', colD='#E2563F',
-       seo=('JustSeen: Logo Design and Brand Identity with a Brand Guide', 'A logo, colours, fonts and a simple brand guide, plus ready-made files for social media and print. New brands or a refresh. Pay what you feel.'),
+       seo=('JustSeen: Logo Design and Brand Identity with a Brand Guide', 'A logo, colours, fonts and a simple brand guide, plus business cards, printed calendars and other print. New brands or a refresh. Pay what you feel.'),
        line='Get seen.',
        short='Logos, colours and a full brand, so people notice you.',
        about='A brand is how people find you and remember you. We make yours from scratch or tidy up the one you have: the logo, the colours, the fonts, and a simple guide so everything you put out looks like you.',
@@ -268,13 +268,16 @@ SERVICES = [
               ('Fonts', 'Type that suits you, and the rules for using it.'),
               ('Brand guide', 'One document that shows how to use it all.'),
               ('Ready-made files', 'Social profile images, QR codes, letterheads and more.'),
+              ('Business cards', 'Cards in your brand, designed and ready for the printer.'),
+              ('Calendars and print', 'Wall and desk calendars, flyers and posters, made to print.'),
               ('Refresh', 'Already have a brand? We sharpen it without starting over.')],
-       plain='JustSeen gives you a look people remember. We design your logo, choose your colours and fonts, and write it all down in a short guide, then hand over ready-made files for your social profiles, documents and signs. Made by Paradox and every Just app were branded this way.',
+       plain='JustSeen gives you a look people remember. We design your logo, choose your colours and fonts, and write it all down in a short guide, then hand over ready-made files for your social profiles, documents and signs. We also design the things you print: business cards, calendars for the wall or the desk, flyers and posters, sent as print-ready files. Made by Paradox and every Just app were branded this way.',
        good=['You’re starting something and want it to look the part.',
              'Your logo is blurry, old, or different everywhere.',
              'You need files for social media, print and the web.',
-             'Different people make your materials and nothing matches.'],
-       platform='Service · branding'),
+             'Different people make your materials and nothing matches.',
+             'You need business cards, a calendar or flyers that look like you.'],
+       platform='Service · branding and print'),
 ]
 HOME_STEPS = [('Tell us the job', 'The task that eats your time: the copying, checking, sorting and re-typing.'),
               ('We build it', 'A custom app or AI workflow made around the way you already work.'),
@@ -366,7 +369,7 @@ for a in APPS: a['svc'], a['learn'] = False, False
 for a in SERVICES: a['svc'], a['learn'] = True, False
 for a in LEARN: a['svc'], a['learn'] = False, True
 KIND = {'staple': 'PDF tool', 'grade': 'OMR sheet grading', 'flix': 'Movie & TV library', 'know': 'Learning',
-        'forge': 'Websites', 'craft': 'Apps & software', 'draft': 'Documents & design', 'figure': 'Data & analysis', 'seen': 'Branding'}
+        'forge': 'Websites', 'craft': 'Apps & software', 'draft': 'Documents & design', 'figure': 'Data & analysis', 'seen': 'Branding & print'}
 for a in APPS + SERVICES + LEARN:
     a['kind'] = ('Service' if a['svc'] else 'Product') + ' · ' + KIND.get(a['k'], a['name'][4:])
 ALLM = APPS + LEARN + SERVICES                     # JustKnow sits under Products for now
