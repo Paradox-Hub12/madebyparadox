@@ -6,6 +6,11 @@
   const easeOut = t => 1 - Math.pow(1 - t, 3);
   const mouse = e => e.pointerType === 'mouse';
   let deckHover = false;
+  // Rest while this window isn't the one in use (another window or screen has the focus, or the tab is hidden):
+  // nothing keeps redrawing behind a film playing elsewhere. Picks up again the moment the window is used.
+  const idle = () => root.classList.toggle('idle', document.hidden || !document.hasFocus());
+  addEventListener('blur', idle); addEventListener('focus', idle); document.addEventListener('visibilitychange', idle);
+  addEventListener('pointerdown', idle, true); idle();
   // One live accent: the glow, the logo, buttons and full stops follow the rolling name or whatever is hovered.
   // App pages keep their own colour (never another app's colour on an app's page).
   const fixed = body.classList.contains('is-detail');
@@ -33,10 +38,17 @@
     };
     accRaf = requestAnimationFrame(step);
   };
-  const setGlow = (a, b) => {
-    if (fixed) return;
-    if (a) { body.style.setProperty('--g1', a); fadeAccent(a); }
-    if (b) body.style.setProperty('--g2', b);
+  // The glow changes colour by cross-fading two layers (opacity only), never by fading its colour: a colour fade
+  // repaints the whole window-sized glow on every frame.
+  const glow = document.querySelector('.glow');
+  let glowNow = '';
+  const setGlow = a => {
+    if (fixed || !a || a === glowNow) return;
+    glowNow = a; fadeAccent(a);
+    if (!glow) return;
+    const toB = !glow.classList.contains('b');
+    body.style.setProperty(toB ? '--g2' : '--g1', a);
+    glow.classList.toggle('b', toB);
   };
 
   /* ================= colour curtain between pages ================= */
@@ -235,7 +247,7 @@
       const d = data[pos % n];
       hr.style.setProperty('--c', d.dataset.c);
       pips.forEach((p, j) => { p.classList.toggle('on', j === pos % n); p.setAttribute('aria-current', j === pos % n ? 'true' : 'false'); });
-      if (!openG && !deckHover) setGlow(d.dataset.c, data[(pos + 3) % n].dataset.c);
+      if (!openG && !deckHover) setGlow(d.dataset.c);
       const fill = () => {
         sk.textContent = d.dataset.kind; sl.textContent = d.dataset.line;
         so.firstChild.textContent = `Open ${d.dataset.name} `; so.href = `/${d.dataset.k}/`;
@@ -252,12 +264,15 @@
       requestAnimationFrame(() => requestAnimationFrame(() => reel.classList.remove('snap')));
     });
     const step = (to) => { pos = to === undefined ? pos + 1 : to; render(); };
-    const start = () => { clearInterval(timer); if (!rm()) timer = setInterval(() => { if (!paused && !document.hidden) step(); }, 2400); };
+    const start = () => { clearInterval(timer); if (!rm()) timer = setInterval(() => { if (!paused && !away && !root.classList.contains('idle')) step(); }, 2400); };
     pips.forEach((p, i) => p.addEventListener('click', () => {
       const ahead = (i - (pos % n) + n) % n; if (!ahead) return;
       if (rm()) { pos = n + i; render(true); } else step(pos + ahead);
       start();
     }));
+    // rest while the name is scrolled out of sight
+    let away = 0;
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => (away = !e.isIntersecting)).observe(hr);
     hr.addEventListener('pointerenter', () => (paused = 1));
     hr.addEventListener('pointerleave', () => (paused = 0));
     hr.addEventListener('focusin', () => (paused = 1));
