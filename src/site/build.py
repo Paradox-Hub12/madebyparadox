@@ -175,23 +175,26 @@ SERVICES = [
                    shots=[])],
        platform='Service · websites'),
   dict(k='craft', name='JustCraft', col='#9B5CF6', colD='#9B5CF6',
-       seo=('JustCraft: Custom Apps and Office Automation for Your Daily Work', 'Apps built around your day-to-day work that automate repetitive office tasks: marking, merging files, re-typing data, building the same report. Pay what you feel.'),
+       seo=('JustCraft: Custom Apps and Office Automation for Your Daily Work', 'Apps built around your day-to-day work that automate repetitive office tasks, plus device management (MDM) for school iPads and Android tablets. Pay what you feel.'),
        line='The app you need, made to fit.',
        short='Custom apps and tools for the job you do.',
        about='We make apps built for your own day-to-day work. Tell us the task that eats your time, the copying, checking, sorting and re-typing you do every week, and we make a tool that does it for you, on the web, your desktop or your phone.',
        feats=[('HTML apps', 'Apps that run in your browser and stay on your computer. Windows, Mac and Linux, online or offline.'),
               ('Desktop apps', 'Windows apps you download and open.'),
+              ('Phone apps', 'Apps for iPhone and Android, for your team or your customers.'),
               ('Automations', 'The boring, repeated steps, done for you.'),
               ('Forms and trackers', 'Collect, check and total things without the mess.'),
               ('Your brand', 'Your name, colours and logo on it.'),
-              ('Support', 'Updates and fixes as your needs change.')],
-       plain='Most office work has a few jobs that come round again and again: marking the same forms, merging the same files, copying numbers from one place to another, building the same report. JustCraft turns jobs like that into an app made just for you, so a morning of repetitive work becomes a few clicks. You tell us how you do it now; we build the tool around the way you already work, and keep it running as your needs change.',
+              ('Support', 'Updates and fixes as your needs change.'),
+              ('Devices for schools', 'Device management (MDM) for iPads, iPhones and Android tablets, set up for your school, college or institute.')],
+       plain='Most office work has a few jobs that come round again and again: marking the same forms, merging the same files, copying numbers from one place to another, building the same report. JustCraft turns jobs like that into an app made just for you, so a morning of repetitive work becomes a few clicks. You tell us how you do it now; we build the tool around the way you already work, and keep it running as your needs change. We do the same for schools, colleges and other places of learning: device management (MDM) software for iOS and Android that sets up every iPad, phone and tablet the way your institute needs, with the right apps, Wi-Fi and restrictions, and an exam mode, and keeps them that way. We can build it to fit you, or set up and configure the system you already have.',
        good=['You do the same task by hand every day or every week.',
              'You copy information from one file or system into another.',
              'Checking or marking takes hours, and mistakes slip in.',
              'A spreadsheet has grown into something nobody trusts.',
              'Your team needs a form or tracker they can use without training.',
-             'Ready-made apps do too much, or not quite the right thing.'],
+             'Ready-made apps do too much, or not quite the right thing.',
+             'Your school’s iPads or tablets need setting up, and keeping set up, for class.'],
        parts_over='Apps we’ve made',
        parts=[dict(t='JustStaple', kind='Web app · PDF jobs',
                    p='Made for the office job of putting documents together: merging files, putting pages in order, filling in and signing forms, and blacking out private details before sending. It runs in the browser, works offline, and never uploads a file.',
@@ -384,6 +387,9 @@ SERVICE_FAQ = [('How much does it cost?', 'There’s no price list: you pay what
                ('How do I start?', 'Email hello@madebyparadox.com or send a WhatsApp message with what you need, when you need it by, and anything you already have. We reply with a short plan.'),
                ('Do you work with people outside my country?', 'Yes. Everything is done online, by email, WhatsApp and shared files.'),
                ('Can you change it later?', 'Yes. Changes and fixes after hand-over are part of the service, whenever you need them.')]
+# JustCraft adds one question about device management for schools (Justine, 14 Dec 2026)
+CRAFT_FAQ = [('Can you manage our school’s iPads and Android tablets?', 'Yes. We make device management (MDM) for iOS and Android that sets up every device for your school, college or institute: the apps it needs, Wi-Fi, restrictions, exam mode and lost devices. We can build it to fit you, or set up and configure the MDM system you already use. Tell us how many devices you have and how they’re used.')]
+next(x for x in SERVICES if x['k'] == 'craft')['faq'] = CRAFT_FAQ + SERVICE_FAQ
 JUSTON = {'flix': '#7A5600'}   # JUST on a coloured curtain: paper, except on yellow
 LEAD = MAIN_LINE + ' The slow, repetitive parts of your work, done for you. Plus small apps you can use for free, websites, documents, dashboards and online classes.'
 WHY_H = 'Driven by passion.'
