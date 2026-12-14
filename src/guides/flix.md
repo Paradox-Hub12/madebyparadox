@@ -1,7 +1,7 @@
 ---
 title: How to use JustFlix
-intro: Turn the films, series and home videos on your PC into a proper library, with posters, ratings, episodes and a player that plays just about anything. Everything stays on your PC.
-updated: 11 December 2026
+intro: This guide covers JustFlix 1.2.9. Turn the films, series and home videos on your PC into a proper library, with posters, ratings, episodes and a player that plays just about anything. Everything stays on your PC.
+updated: 14 December 2026
 ---
 
 ## Get JustFlix
@@ -9,13 +9,13 @@ JustFlix runs on Windows 10 and 11, or in Chrome or Edge on any computer. Pick t
 
 | Version | What you get |
 |---|---|
-| **Installer** (recommended) | [JustFlix-Setup.exe](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.7/JustFlix-Setup.exe), 141 MB. Adds JustFlix to the Start menu and the desktop, and opens fastest. |
-| **Portable** | [JustFlix.exe](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.7/JustFlix.exe), 137 MB. One file, no install. Put it anywhere, even on a USB stick, and double-click it. |
+| **Installer** (recommended) | [JustFlix-1.2.9-Setup.exe](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.9/JustFlix-1.2.9-Setup.exe), 141 MB. Adds JustFlix to the Start menu and the desktop, and opens fastest. |
+| **Portable** | [JustFlix-1.2.9-Portable.exe](https://github.com/Paradox-Hub12/madebyparadox/releases/download/justflix-v1.2.9/JustFlix-1.2.9-Portable.exe), 137 MB. One file, no install. Put it anywhere, even on a USB stick, and double-click it. |
 | **In your browser** | [Open JustFlix](https://madebyparadox.com/flix/app/). Nothing to download, on Windows, Mac or Linux. Plays fewer formats than the Windows app, because it uses the browser's own player. |
 | **HTML file** | [JustFlix.html](https://madebyparadox.com/flix/download/JustFlix.html), 0.4 MB. The browser version as one file to keep. Opens in Edge or Chrome, even offline. |
 
 ### Install it
-1. Download **JustFlix-Setup.exe** and open it.
+1. Download **JustFlix-1.2.9-Setup.exe** and open it.
 2. If Windows says *Windows protected your PC*, click `More info`, then `Run anyway`. JustFlix isn't signed with a paid certificate yet, so Windows doesn't recognise it.
 3. It installs in a few seconds and opens. No admin password needed.
 
