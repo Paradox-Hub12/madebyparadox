@@ -197,9 +197,13 @@ for mf in sorted(ROOT.glob('*/app/manifest.webmanifest')) + sorted(ROOT.glob('*/
 # Checked in each web app (/<key>/app/index.html) and each downloadable HTML app (/<key>/download/*.html):
 #   - the brand is written "Made by Paradox": never a bare "by Paradox" / "by PARADOX"
 #   - both QR codes: a link to the app's own page madebyparadox.com/<key>/ and the WhatsApp chat (src/brand/qr_block.py)
+#   - a version number: const APP_VERSION = "x.y.z", the same as in the web app's sw.js cache name
 # Windows programs can't be read here: their chats confirm the same in the pull request.
 # Apps listed in APP_RULES_PENDING already have a fix promised for their next version: warnings, not errors.
 WHATSAPP_LINK = 'wa.me/message/EUSMYCICRRTSM1'
+# Version-number rule added 14 Dec 2026: these apps get APP_VERSION in their next version (warnings until then).
+VERSION_PENDING = {'flix': 'JustFlix: version number due in its next version (14 Dec 2026)',
+                   'grade': 'JustGrade: version number due in its next version (14 Dec 2026)'}
 APP_RULES_PENDING = {'flix': 'JustFlix: fix promised in its next version (9 Dec 2026)'}
 for f in sorted(list(ROOT.glob('*/app/index.html')) + list(ROOT.glob('*/download/*.html'))):
     rel = f.relative_to(ROOT).as_posix(); key = rel.split('/')[0]
@@ -209,6 +213,15 @@ for f in sorted(list(ROOT.glob('*/app/index.html')) + list(ROOT.glob('*/download
     if bare: problems.append(f'says "by Paradox" {len(bare)} time(s): write "Made by Paradox"')
     if WHATSAPP_LINK not in t: problems.append('has no WhatsApp QR code (python3 src/brand/qr_block.py ' + key + ')')
     if f'madebyparadox.com/{key}/' not in t: problems.append(f'has no website QR code for madebyparadox.com/{key}/')
+    # version number (CLAUDE.md rule 5): one APP_VERSION constant, MAJOR.MINOR.PATCH, matching the service-worker cache name
+    vm = re.search(r'APP_VERSION\s*=\s*["\'](\d+\.\d+\.\d+)["\']', t)
+    if not vm:
+        (warn if key in VERSION_PENDING else err)(f'{rel}: has no version number: add const APP_VERSION = "1.2.3" and show it in the About screen (CLAUDE.md rule 5)'
+            + (f'  [{VERSION_PENDING[key]}]' if key in VERSION_PENDING else ''))
+    else:
+        sw = f.parent / 'sw.js'
+        if rel.endswith('/app/index.html') and sw.exists() and f'-{vm.group(1)}' not in sw.read_text(errors='replace'):
+            err(f'{rel}: APP_VERSION is {vm.group(1)} but sw.js has a different cache name: give the cache the same version so the update reaches people')
     for pr in problems:
         (warn if key in APP_RULES_PENDING else err)(f'{rel}: {pr}' + (f'  [{APP_RULES_PENDING[key]}]' if key in APP_RULES_PENDING else ''))
 

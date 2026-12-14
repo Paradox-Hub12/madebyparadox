@@ -17,21 +17,29 @@ This repo **is** the live website (GitHub Pages → https://madebyparadox.com). 
 2. **Never delete files you didn't create.** Never sync a build folder by deleting and replacing the repo. The check blocks deletions unless the commit message contains `[allow-delete]`.
 3. **App chats: prefer a pull request.** Put your app in `/<app>/app/`. If the product page needs a new button or text (e.g. "Open JustX"), add the fields to that app's entry in `src/site/build.py` (see `open`, `privacy`, `hint` on JustStaple) and rebuild. Don't edit the page HTML. **If your app has an HTML (browser) version**, add `local=('HTML app' or 'HTML version', 'one-sentence note')` to its entry: the page then shows *Runs in your browser · Stays on your computer · Windows · Mac · Linux* (see JustStaple and JustFlix). **If your app can be installed**, its `manifest.webmanifest` needs its own `"id"`: `"/<key>/app/"`. Never `"./"`: browsers resolve it against the site root, so every app would get the same id and be merged into one installed app (JustStaple keeps `"./"` for its existing installs; the check blocks any repeat).
 4. **Every app shows our two QR codes** (from its next version on, HTML apps and desktop software alike): the website code for the app's own page (`assets/qr/madebyparadox-qr-<key>.svg`) and the WhatsApp code (`assets/qr/madebyparadox-whatsapp-qr.svg`), in the About / Help screen, with the captions in `assets/qr/README.md`. HTML apps: `python3 src/brand/qr_block.py <key>` prints the ready-made block. Desktop apps: use the PNGs.
-5. **Run the check before every push, after rebasing:** `python3 src/site/check.py` (needs Python 3.12+, plus `pip install shapely`). It must say `RESULT: PASS`; gate the push on that text (a `| tail` pipe hides failures). GitHub runs it again on every push and pull request and flags failures with a red ✗.
-6. **Big files** (installers, .exe, .zip) go in GitHub Releases, not the site. Nothing over 50 MB.
-7. **Brand:** always write the brand as **Made by Paradox** (never just "Paradox" or "by Paradox"). No "love" wording ("made for the love of it"): say passion instead ("Driven by passion."). Follow the brand guide (colours, boxy logos, "JUST" in mono, MADE BY PARADOX logo (stacked in headers, inline in footers; generate with `src/brand/madeby.py`), "Just what you need." under each tagline, pay-what-you-feel pricing). App colours: Staple #F23B3B, Grade #0F9A4B, Flix #FFC21A (text #B07D00), Forge #2F7BF5, Craft #9B5CF6, Draft #0A968F, Figure #E0368F, Seen #E2563F, Know #5E8F0C (Learning group), Pixel #C026D3, Press #0891B2, Chalk #64748B, Claim #A4824A (new products, 8–12 Dec 2026: logos in `assets/img/`, no website pages yet).
+5. **Every build has a version number** (Justine, 14 Dec 2026). One number per release, `MAJOR.MINOR.PATCH` (start at 1.0.0; a fix adds to the last number, 1.2.7 → 1.2.8; new features the middle one, 1.2.8 → 1.3.0; a big redesign the first, 1.9.0 → 2.0.0). It lives in **one place** in the app and everything reads it from there (web and HTML apps: `const APP_VERSION = "1.2.8"`; Windows apps: one constant that also feeds the file properties). It shows:
+   - in the app's **About / Help screen** as "Version 1.2.8", next to the QR codes, and small in mono ("v1.2.8") at the bottom of Settings or the menu;
+   - in **Windows file properties** (File version and Product version) and the installer's title;
+   - in **release file names and tags**: tag `<key>-v1.2.8`, files `JustFlix-1.2.8-Setup.exe`, `JustFlix-1.2.8-Portable.exe`, `JustGrade-1.2.8.zip`. Files kept on the site (`/<key>/download/*.html`) keep their fixed names so links don't break, but carry the version inside;
+   - in the web app's **service-worker cache name** (`justflix-1.2.8-…`), so updates reach people;
+   - on the **product page** (the "Version" line in `facts`) and in the user guide's opening line ("This guide covers JustX 1.2.8").
+   Raise the number for **every** build you give anyone, even a one-line fix. Never ship two different builds with the same number.
+6. **Run the check before every push, after rebasing:** `python3 src/site/check.py` (needs Python 3.12+, plus `pip install shapely`). It must say `RESULT: PASS`; gate the push on that text (a `| tail` pipe hides failures). GitHub runs it again on every push and pull request and flags failures with a red ✗.
+7. **Big files** (installers, .exe, .zip) go in GitHub Releases, not the site. Nothing over 50 MB.
+8. **Brand:** always write the brand as **Made by Paradox** (never just "Paradox" or "by Paradox"). No "love" wording ("made for the love of it"): say passion instead ("Driven by passion."). Follow the brand guide (colours, boxy logos, "JUST" in mono, MADE BY PARADOX logo (stacked in headers, inline in footers; generate with `src/brand/madeby.py`), "Just what you need." under each tagline, pay-what-you-feel pricing). App colours: Staple #F23B3B, Grade #0F9A4B, Flix #FFC21A (text #B07D00), Forge #2F7BF5, Craft #9B5CF6, Draft #0A968F, Figure #E0368F, Seen #E2563F, Know #5E8F0C (Learning group), Pixel #C026D3, Press #0891B2, Chalk #64748B, Claim #A4824A (new products, 8–12 Dec 2026: logos in `assets/img/`, no website pages yet).
 
 ## Every new app or new version: checklist
 Before you open the pull request (or push), make sure:
 1. **Brand wording:** "Made by Paradox" everywhere in the app (title bar, About, footer, installer, file properties). Never "by Paradox" or "by PARADOX".
 2. **Both QR codes** in the About / Help screen: the website code for the app's own page and the WhatsApp code (rule 4).
-3. **Installable web app:** its own manifest `"id"`: `"/<key>/app/"` (rule 3). New version → new service-worker cache name, so people get it.
-4. **HTML version:** `local=(...)` on its entry in `src/site/build.py` (rule 3).
-5. **User guide + PDF** updated for what changed (`src/guides/<key>.md`, then `guide_pdf.py <key>`).
-6. **Windows or other downloads:** the files go in a GitHub Release (only Justine can upload: give her the files, the tag and the steps); point the download buttons at the new tag in the same pull request or straight after.
-7. `python3 src/site/check.py` says `RESULT: PASS`.
+3. **Version number** raised and shown (rule 5): `APP_VERSION`, About screen, cache name, file names and tag, the product page's Version line.
+4. **Installable web app:** its own manifest `"id"`: `"/<key>/app/"` (rule 3). New version → new service-worker cache name, so people get it.
+5. **HTML version:** `local=(...)` on its entry in `src/site/build.py` (rule 3).
+6. **User guide + PDF** updated for what changed (`src/guides/<key>.md`, then `guide_pdf.py <key>`).
+7. **Windows or other downloads:** the files go in a GitHub Release (only Justine can upload: give her the files, the tag and the steps); point the download buttons at the new tag in the same pull request or straight after.
+8. `python3 src/site/check.py` says `RESULT: PASS`.
 
-The site check enforces 1–3 for web apps and downloadable HTML apps (`*/app/index.html`, `*/download/*.html`), and the guide PDF rule. It can't read Windows programs: confirm 1 and 2 for those in the pull request description. The pull request template on GitHub lists the same points.
+The site check enforces 1–4 for web apps and downloadable HTML apps (`*/app/index.html`, `*/download/*.html`), and the guide PDF rule. It can't read Windows programs: confirm 1 and 2 for those in the pull request description. The pull request template on GitHub lists the same points.
 
 ## User guides (written by each app's chat)
 - One Markdown file per product: `src/guides/<key>.md` (`staple`, `grade`, `flix`, `know`, …). Screenshots in `/<key>/guide/img/`, written as `img/name.png`.
