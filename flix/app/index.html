@@ -272,6 +272,11 @@ summary{cursor:pointer;color:var(--gold2)}
 #aurora i:nth-child(1){left:-20vmax;top:-30vmax;background:radial-gradient(circle,var(--aur1) 0,transparent 62%);animation:aur1 34s ease-in-out infinite alternate}
 #aurora i:nth-child(2){right:-25vmax;top:-10vmax;background:radial-gradient(circle,var(--aur2) 0,transparent 62%);animation:aur2 42s ease-in-out infinite alternate}
 #aurora i:nth-child(3){left:10vmax;bottom:-40vmax;background:radial-gradient(circle,var(--aur3) 0,transparent 62%);animation:aur3 50s ease-in-out infinite alternate}
+/* Save the graphics card for the film: nothing behind the full-size player is drawn, and the flowing
+   background rests while a film plays in the mini player or while another window has the focus. */
+body.pl-full #aurora,body.pl-full .ov,body.pl-full #hoverCard{display:none!important}
+body.pl-full header,body.pl-full #main,body.pl-full .sign,body.pl-full #status{visibility:hidden}
+body.pl-mini #aurora i,body.away #aurora i{animation-play-state:paused}
 @keyframes aur1{0%{transform:translate(0,0) scale(1)}50%{transform:translate(28vw,18vh) scale(1.15)}100%{transform:translate(8vw,40vh) scale(.95)}}
 @keyframes aur2{0%{transform:translate(0,0) scale(1.05)}50%{transform:translate(-30vw,25vh) scale(.9)}100%{transform:translate(-12vw,55vh) scale(1.15)}}
 @keyframes aur3{0%{transform:translate(0,0) scale(1)}50%{transform:translate(25vw,-25vh) scale(1.2)}100%{transform:translate(45vw,-8vh) scale(1)}}
@@ -1872,6 +1877,14 @@ function heroList() {
   const matched = all.filter(e => e.title && !e.title.local);
   return (matched.length ? matched : all).sort((a, b) => b.mtime - a.mtime || b.added - a.added).slice(0, HERO_N);
 }
+/* keep body classes in step with the player and window focus (see the pl-full / pl-mini / away CSS) */
+function syncScene() {
+  const p = document.getElementById('player'); const on = p && !p.classList.contains('hidden');
+  document.body.classList.toggle('pl-full', !!on && !p.classList.contains('mini'));
+  document.body.classList.toggle('pl-mini', !!on && p.classList.contains('mini'));
+}
+addEventListener('blur', () => document.body.classList.add('away'));
+addEventListener('focus', () => document.body.classList.remove('away'));
 function heroPaused() {
   const h = $('#hero');
   return !h || document.hidden || S.modal || S.panel || S.fix || !$('#player').classList.contains('hidden') || h.matches(':hover') || h.contains(document.activeElement);
@@ -2836,6 +2849,7 @@ const Player = {
       <div class="perr hidden"></div>
       <input type="file" class="hidden" accept=".srt,.vtt,.ass,.ssa" data-subfile>`;
     document.body.appendChild(el); this.el = el; this.v = el.querySelector('video');
+    new MutationObserver(syncScene).observe(el, {attributes: true, attributeFilter: ['class']}); syncScene();
     const v = this.v;
     el.querySelector('[data-pback]').onclick = () => this.close();
     el.querySelector('[data-pmini]').onclick = () => this.setMode('mini');
