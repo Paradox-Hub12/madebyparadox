@@ -7,7 +7,7 @@ codes sit on their own cream cards. Nothing else on the site changes.
 
 What it holds, left to right (wraps on phones):
   1. the JustKnow logo + "A JustKnow site", linking to madebyparadox.com/know
-  2. the two QR codes, same size (website: madebyparadox.com/know; WhatsApp), captions outside
+  2. the two QR codes, same size, without their own MADE BY PARADOX line (website: madebyparadox.com/know; WhatsApp), captions outside
   3. the inline MADE BY PARADOX in lime, last, linking to madebyparadox.com
 
 Usage:  python3 src/brand/endorse_block.py [know] [--name "My Rough Page"]  > footer-block.html
@@ -39,7 +39,8 @@ def block(key='know', site_name=None):
     name, col = BRANDS[key]
     lockup = inline_svg(IMG / f'just{key}-lockup.svg', name)
     madeby = inline_svg(IMG / f'made-by-paradox-inline-{key}.svg', 'Made by Paradox')
-    web, wa = data_uri(QR / f'madebyparadox-qr-{key}.svg'), data_uri(QR / 'madebyparadox-whatsapp-qr.svg')
+    # the -nologo cards: MADE BY PARADOX is already in this block, so the codes don't repeat it
+    web, wa = data_uri(QR / f'madebyparadox-qr-{key}-nologo.svg'), data_uri(QR / 'madebyparadox-whatsapp-qr-nologo.svg')
     line = f'{site_name} is a {name} site. Made by Paradox.' if site_name else f'A {name} site. Made by Paradox.'
     return f'''<!-- {name} · Made by Paradox footer block (src/brand/endorse_block.py {key}). Keep on every page, unchanged. -->
 <section class="mbp-endorse" aria-label="{name} and Made by Paradox">
@@ -51,11 +52,11 @@ def block(key='know', site_name=None):
 .mbp-endorse .mbp-small{{font-size:13px;line-height:1.45;opacity:.72;margin:0;max-width:34ch}}
 .mbp-endorse .mbp-qrs{{display:flex;gap:16px;flex-wrap:wrap}}
 .mbp-endorse .mbp-qr{{display:block;width:150px;text-align:center;font-size:11.5px;line-height:1.35}}
-.mbp-endorse .mbp-qr img{{display:block;height:146px;width:auto;margin:0 auto 6px}}
+.mbp-endorse .mbp-qr img{{display:block;width:132px;height:132px;margin:0 auto 6px}}
 .mbp-endorse .mbp-qr b{{display:block;font-weight:600}}
 .mbp-endorse .mbp-qr span{{opacity:.72}}
 .mbp-endorse .mbp-madeby svg{{height:18px;width:auto;display:block}}
-@media (max-width:640px){{.mbp-endorse{{flex-direction:column;align-items:flex-start}}.mbp-endorse .mbp-qrs{{flex-wrap:nowrap;gap:12px}}.mbp-endorse .mbp-qr{{width:132px}}.mbp-endorse .mbp-qr img{{height:128px}}}}
+@media (max-width:640px){{.mbp-endorse{{flex-direction:column;align-items:flex-start}}.mbp-endorse .mbp-qrs{{flex-wrap:nowrap;gap:12px}}.mbp-endorse .mbp-qr{{width:132px}}.mbp-endorse .mbp-qr img{{width:118px;height:118px}}}}
 </style>
 <a class="mbp-brand" href="https://madebyparadox.com/{key}/" target="_blank" rel="noopener">{lockup}<p class="mbp-small">{line}</p></a>
 <div class="mbp-qrs">
