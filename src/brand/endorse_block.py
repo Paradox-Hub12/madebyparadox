@@ -10,8 +10,14 @@ What it holds, left to right (wraps on phones):
   2. the two QR codes, same size, without their own MADE BY PARADOX line (website: madebyparadox.com/know; WhatsApp), captions outside
   3. the inline MADE BY PARADOX in lime, last, linking to madebyparadox.com
 
-Usage:  python3 src/brand/endorse_block.py [know] [--name "My Rough Page"]  > footer-block.html
-Paste it at the bottom of the site's footer, on every page. Images are built in (works offline).
+Two parts (Justine, 15 Dec 2026: no second footer):
+  --footer  only the JustKnow logo + "A JustKnow site · Made by Paradox", for the empty right side of the
+            site's own footer (top row, level with the site's logo), on every page.
+  --about   the full block above (logo, both QR codes, MADE BY PARADOX), for the About page only.
+
+Usage:  python3 src/brand/endorse_block.py know --footer > footer-mark.html
+        python3 src/brand/endorse_block.py know --about --name "My Rough Page" > about-block.html
+Images are built in (works offline).
 """
 import base64, re, sys
 from pathlib import Path
@@ -41,8 +47,8 @@ def block(key='know', site_name=None):
     madeby = inline_svg(IMG / f'made-by-paradox-inline-{key}.svg', 'Made by Paradox')
     # the -nologo cards: MADE BY PARADOX is already in this block, so the codes don't repeat it
     web, wa = data_uri(QR / f'madebyparadox-qr-{key}-nologo.svg'), data_uri(QR / 'madebyparadox-whatsapp-qr-nologo.svg')
-    line = f'{site_name} is a {name} site. Made by Paradox.' if site_name else f'A {name} site. Made by Paradox.'
-    return f'''<!-- {name} · Made by Paradox footer block (src/brand/endorse_block.py {key}). Keep on every page, unchanged. -->
+    line = f'{site_name} is part of {name}, the learning side of Made by Paradox.' if site_name else f'A {name} site. Made by Paradox.'
+    return f'''<!-- {name} · Made by Paradox block for the About page (src/brand/endorse_block.py {key} --about). Keep it unchanged. -->
 <section class="mbp-endorse" aria-label="{name} and Made by Paradox">
 <style>
 .mbp-endorse{{--mbp-c:{col};color:inherit;font-family:inherit;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);margin-top:24px;padding:22px 0 8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 32px}}
@@ -67,7 +73,25 @@ def block(key='know', site_name=None):
 </section>'''
 
 
+def footer_mark(key='know'):
+    name, col = BRANDS[key]
+    lockup = inline_svg(IMG / f'just{key}-lockup.svg', name)
+    return f'''<!-- {name} mark for the right side of the site's own footer (src/brand/endorse_block.py {key} --footer). Every page, unchanged. -->
+<a class="mbp-know-mark" href="https://madebyparadox.com/{key}/" target="_blank" rel="noopener" aria-label="A {name} site, made by Made by Paradox">
+<style>
+.mbp-know-mark{{display:inline-flex;flex-direction:column;align-items:flex-end;gap:5px;color:inherit;text-decoration:none;font-family:inherit}}
+.mbp-know-mark svg{{height:20px;width:auto;display:block}}
+.mbp-know-mark span{{font-size:12px;line-height:1.3;opacity:.72;white-space:nowrap}}
+@media (max-width:640px){{.mbp-know-mark{{align-items:flex-start}}}}
+</style>
+{lockup}<span>A {name} site · Made by Paradox</span>
+</a>'''
+
+
 if __name__ == '__main__':
+    if '--footer' in sys.argv:
+        args = [a for a in sys.argv[1:] if not a.startswith('--')]
+        print(footer_mark(args[0] if args else 'know')); sys.exit()
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     name = sys.argv[sys.argv.index('--name') + 1] if '--name' in sys.argv else None
     if name in args: args.remove(name)
