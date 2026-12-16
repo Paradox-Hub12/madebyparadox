@@ -1,5 +1,5 @@
-"""Print the "a JustKnow site · MADE BY PARADOX" footer block for sites that keep their own brand
-(My Rough Page and its cbse. / sat. sites first).
+"""Print the "a JustKnow site" / "Website by JustForge" + MADE BY PARADOX blocks for sites that keep their own brand
+(JustKnow: My Rough Page and its cbse. / sat. sites; JustForge: sites we built, e.g. trackalmanac.com, nexustimeline.com).
 
 The block fits any theme: the logos' dark parts use the site's own text colour (currentColor), the
 lime parts stay JustKnow lime, the captions use the site's text colour at lower strength, and the QR
@@ -26,6 +26,16 @@ ROOT = Path(__file__).resolve().parents[2]
 IMG, QR = ROOT / 'assets' / 'img', ROOT / 'assets' / 'qr'
 WHATSAPP = 'https://wa.me/message/EUSMYCICRRTSM1'
 BRANDS = {'know': ('JustKnow', '#5E8F0C')}
+BRANDS['forge'] = ('JustForge', '#2F7BF5')
+# wording per brand: (footer mark line, About sentence with {site}, About sentence without a site name, website QR caption)
+WORDS = {
+    'know':  ('A JustKnow site · Made by Paradox',
+              '{site} is part of JustKnow, the learning side of Made by Paradox.', 'A JustKnow site. Made by Paradox.',
+              'More from JustKnow'),
+    'forge': ('Website by JustForge · Made by Paradox',
+              '{site} was designed and built by JustForge, the website service of Made by Paradox.', 'Website by JustForge. Made by Paradox.',
+              'Want a website like this?'),
+}
 
 
 def inline_svg(path, label):
@@ -47,7 +57,8 @@ def block(key='know', site_name=None):
     madeby = inline_svg(IMG / f'made-by-paradox-inline-{key}.svg', 'Made by Paradox')
     # the -nologo cards: MADE BY PARADOX is already in this block, so the codes don't repeat it
     web, wa = data_uri(QR / f'madebyparadox-qr-{key}-nologo.svg'), data_uri(QR / 'madebyparadox-whatsapp-qr-nologo.svg')
-    line = f'{site_name} is part of {name}, the learning side of Made by Paradox.' if site_name else f'A {name} site. Made by Paradox.'
+    w = WORDS[key]
+    line = w[1].format(site=site_name) if site_name else w[2]
     return f'''<!-- {name} · Made by Paradox block for the About page (src/brand/endorse_block.py {key} --about). Keep it unchanged. -->
 <section class="mbp-endorse" aria-label="{name} and Made by Paradox">
 <style>
@@ -66,7 +77,7 @@ def block(key='know', site_name=None):
 </style>
 <a class="mbp-brand" href="https://madebyparadox.com/{key}/" target="_blank" rel="noopener">{lockup}<p class="mbp-small">{line}</p></a>
 <div class="mbp-qrs">
-<a class="mbp-qr" href="https://madebyparadox.com/{key}/" target="_blank" rel="noopener"><img src="{web}" alt="QR code for madebyparadox.com/{key}"><b>madebyparadox.com/{key}</b><span>More from {name}</span></a>
+<a class="mbp-qr" href="https://madebyparadox.com/{key}/" target="_blank" rel="noopener"><img src="{web}" alt="QR code for madebyparadox.com/{key}"><b>madebyparadox.com/{key}</b><span>{w[3]}</span></a>
 <a class="mbp-qr" href="{WHATSAPP}" target="_blank" rel="noopener"><img src="{wa}" alt="QR code to chat with Made by Paradox on WhatsApp"><b>Chat on WhatsApp</b><span>Questions, or help</span></a>
 </div>
 <a class="mbp-madeby" href="https://madebyparadox.com/" target="_blank" rel="noopener">{madeby}</a>
@@ -77,14 +88,14 @@ def footer_mark(key='know'):
     name, col = BRANDS[key]
     lockup = inline_svg(IMG / f'just{key}-lockup.svg', name)
     return f'''<!-- {name} mark for the right side of the site's own footer (src/brand/endorse_block.py {key} --footer). Every page, unchanged. -->
-<a class="mbp-know-mark" href="https://madebyparadox.com/{key}/" target="_blank" rel="noopener" aria-label="A {name} site, made by Made by Paradox">
+<a class="mbp-know-mark" href="https://madebyparadox.com/{key}/" target="_blank" rel="noopener" aria-label="{WORDS[key][0]}">
 <style>
 .mbp-know-mark{{display:inline-flex;flex-direction:column;align-items:flex-end;gap:5px;color:inherit;text-decoration:none;font-family:inherit}}
 .mbp-know-mark svg{{height:20px;width:auto;display:block}}
 .mbp-know-mark span{{font-size:12px;line-height:1.3;opacity:.72;white-space:nowrap}}
 @media (max-width:640px){{.mbp-know-mark{{align-items:flex-start}}}}
 </style>
-{lockup}<span>A {name} site · Made by Paradox</span>
+{lockup}<span>{WORDS[key][0]}</span>
 </a>'''
 
 
