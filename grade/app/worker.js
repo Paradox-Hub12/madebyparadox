@@ -4,6 +4,16 @@
 let E = null, mupdf = null, ready = null;
 const docs = new Map();      // file index -> opened PDF
 let ctx = null;
+let P = null;                // photo reader (camera mode only), loaded on first use
+
+async function photoLibs() { await loadLibs(); if (!P) P = await import('./photo.mjs'); }
+// a phone photo -> RGBA pixels (the browser applies the photo's own rotation setting)
+async function decodeImage(bytes, mime) {
+  const bmp = await createImageBitmap(new Blob([bytes], { type: mime || 'image/jpeg' }));
+  const c = new OffscreenCanvas(bmp.width, bmp.height), g = c.getContext('2d');
+  g.drawImage(bmp, 0, 0); bmp.close();
+  return g.getImageData(0, 0, c.width, c.height);
+}
 
 function loadLibs() {
   if (ready) return ready;
@@ -50,6 +60,24 @@ self.onmessage = async ev => {
       ctx = { ...m.ctx, roster: new Map(m.ctx.roster),
               categories: m.ctx.categories ? Object.fromEntries(m.ctx.categories.map(([n, qs]) => [n, new Set(qs)])) : null };
       self.postMessage({ type: 'inited' });
+      return;
+    }
+    if (m.type === 'photoKey' || m.type === 'photo') {
+      await photoLibs();
+      const img = await decodeImage(m.bytes, m.mime);
+      try {
+        if (m.type === 'photoKey') {
+          const { keyDecoded, overlay } = P.readPhotoKey(img, m.lastQ);
+          self.postMessage({ type: 'photoKey', keyDecoded, overlay: await toJpeg(overlay) });
+        } else {
+          const pctx = { ...m.ctx, roster: new Map(), categories: null };
+          const { entry, statuses, answers, overlay } = P.gradePhoto(img, pctx, m.meta);
+          self.postMessage({ type: 'photo', entry, statuses, answers, overlay: await toJpeg(overlay) });
+        }
+      } catch (e) {
+        if (e && e.name === 'Retake') { self.postMessage({ type: 'retake', message: e.message }); return; }
+        throw e;
+      }
       return;
     }
     if (m.type === 'page') {

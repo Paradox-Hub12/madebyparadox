@@ -5,7 +5,7 @@
 // 30 days at most, or until "Forget" is clicked.
 (function () {
   'use strict';
-  const VERSION = '1.2.2';
+  const VERSION = window.APP_VERSION;   // set once, in index.html
   const KEEP_DAYS = 30;
   const realFetch = window.fetch.bind(window);
   let enginePromise = null;
@@ -215,6 +215,114 @@
     });
   }
 
+  // ---------- camera mode (browser only): answer key photo, then sheet by sheet ----------
+  // One worker stays open for the session. Each sheet is read as soon as its photo is taken;
+  // a photo that can't be read safely is refused ("retake") and nothing is added.
+  // Scores are worked out with the settings on the page at the time, and again at Done.
+  let PH = null;
+
+  async function photoSettings(fd, E) {
+    let sections = E.DEFAULT_SECTIONS;
+    const le = String(fd.get('listening_end') || '').trim(), re = String(fd.get('reading_end') || '').trim();
+    if (le && re && /^\d+$/.test(le) && /^\d+$/.test(re) && 1 <= +le && +le < +re && +re <= 120) sections = [['Listening', 1, +le], ['Reading', +le + 1, +re]];
+    const catFields = { Vocabulary: 'cat_vocabulary', Grammar: 'cat_grammar', Skill: 'cat_skill', Function: 'cat_function' };
+    const cats = Object.entries(catFields).map(([n, f]) => [n, E.parseQuestionList(String(fd.get(f) || ''))]).filter(([, st]) => st.size);
+    const categories = cats.length ? Object.fromEntries(cats) : null;
+    let roster = new Map();
+    const rf = fd.get('roster');
+    if (rf && rf.name) {
+      const sig = rf.name + '|' + rf.size + '|' + rf.lastModified;
+      if (PH && PH.rosterSig === sig) roster = PH.roster;
+      else { roster = await E.loadRoster(await loadExcel(), await rf.arrayBuffer()); if (PH) { PH.roster = roster; PH.rosterSig = sig; } }
+    }
+    const meta = { quiz_type: String(fd.get('quiz_type') || 'alcpt'), test_name: String(fd.get('test_name') || '').trim().slice(0, 80),
+                   listening_end: sections[0][2], graded_at: new Date().toISOString().slice(0, 19), source: 'camera' };
+    return { sections, categories, roster, meta };
+  }
+  function scoreSheet(E, sh, set) {
+    const grade = E.gradeSheet(sh.answers, sh.statuses, PH.keyDecoded.answers, set.sections, set.categories);
+    const [name, matchStatus, matchedId] = E.matchRoster(sh.entry.student_id, set.roster);
+    return Object.assign({}, sh.entry, { name, roster_status: matchStatus, matched_id: matchedId,
+      overall: grade.overall, sections: grade.sections, categories: grade.categories, detail: grade.detail });
+  }
+  function photoSummary(E, sh, set) {
+    const r = scoreSheet(E, sh, set);
+    const flags = r.detail.filter(d => d.result === 'blank' || d.result === 'multiple').length;
+    return { sheet_id: r.sheet_id, n: sh.n, student_id: r.student_id, name: r.name, roster_status: r.roster_status,
+             overall: r.overall.correct, out_of: r.overall.graded, quiz_type: set.meta.quiz_type, flags, notes: r.scan_notes };
+  }
+  const imagePart = async fd => { const f = fd.get('image'); return { bytes: await f.arrayBuffer(), mime: f.type || 'image/jpeg' }; };
+
+  async function photoKey(fd) {
+    const E = await engine();
+    if (PH) { PH.worker.terminate(); PH = null; }
+    const set = await photoSettings(fd, E);
+    const lastQ = Math.max(...set.sections.map(x => x[2]));
+    const worker = makeWorker();
+    const { bytes, mime } = await imagePart(fd);
+    let k;
+    try { k = await call(worker, { type: 'photoKey', bytes, mime, lastQ }, [bytes]); }
+    catch (e) { worker.terminate(); throw e; }
+    if (k.type === 'retake') { worker.terminate(); return json({ retake: k.message }); }
+    PH = { worker, keyDecoded: k.keyDecoded, keyOverlay: k.overlay, sheets: [], seq: 0, roster: set.roster };
+    const kd = k.keyDecoded, inRange = kd.statuses.slice(0, lastQ);
+    return json({ ok: true, answered: inRange.filter(x => x === 'single').length, out_of: lastQ,
+                  blank: inRange.map((x, i) => (x === 'blank' ? i + 1 : 0)).filter(Boolean),
+                  multiple: inRange.map((x, i) => (x === 'multiple' ? i + 1 : 0)).filter(Boolean),
+                  letters: kd.answers.slice(0, lastQ).map((a, i) => (kd.statuses[i] === 'single' ? 'ABCD'[a] : kd.statuses[i] === 'blank' ? '–' : '*')).join(''),
+                  notes: kd.scan_notes || [] });
+  }
+
+  async function photoSheet(fd) {
+    if (!PH) return json({ error: 'Take a photo of the answer key first.' }, 400);
+    const E = await engine();
+    const set = await photoSettings(fd, E);
+    const { bytes, mime } = await imagePart(fd);
+    const n = PH.seq + 1;
+    const meta = { sheet_id: 'p' + String(n).padStart(4, '0'), file: 'Photo ' + n };
+    const ctx = { key: PH.keyDecoded.answers, sections: set.sections };
+    const r = await call(PH.worker, { type: 'photo', bytes, mime, meta, ctx }, [bytes]);
+    if (r.type === 'retake') return json({ retake: r.message });
+    PH.seq = n;
+    const sh = { n, entry: r.entry, answers: r.answers, statuses: r.statuses, overlay: r.overlay };
+    PH.sheets.push(sh);
+    return json({ ok: true, sheet: photoSummary(E, sh, set), count: PH.sheets.length });
+  }
+
+  async function photoFinish(fd) {
+    if (!PH || !PH.sheets.length) return json({ error: 'Take a photo of at least one student sheet first.' }, 400);
+    const E = await engine();
+    const set = await photoSettings(fd, E);
+    const results = PH.sheets.map(sh => scoreSheet(E, sh, set));
+    const result = E.finishBatch({ results, statusesList: PH.sheets.map(sh => sh.statuses), roster: set.roster,
+                                   keyDecoded: PH.keyDecoded, sections: set.sections, categories: set.categories, checks: [] });
+    const runId = newId();
+    result.run_id = runId; result.skipped_duplicates = []; result.meta = set.meta;
+    const overlays = [['KEY', PH.keyOverlay], ...PH.sheets.map(sh => [sh.entry.sheet_id, sh.overlay])];
+    const blobs = [];
+    for (const [sid, o] of overlays) if (o) blobs.push([sid, o.blob || await rawToJpeg(o.raw)]);
+    await clearAll();   // only the newest batch is kept on this computer
+    await tx(['runs', 'overlays'], 'readwrite', (runs, ov) => {
+      runs.put({ run_id: runId, result, edits: {}, saved: Date.now() }, runId);
+      for (const [sid, b] of blobs) if (b) ov.put(b, runId + '/' + sid);
+    });
+    PH.worker.terminate(); PH = null;
+    return json({ result });
+  }
+
+  async function photoApi(path, opts) {
+    const fd = opts.body instanceof FormData ? opts.body : new FormData();
+    if (path === '/api/photo/key') return photoKey(fd);
+    if (path === '/api/photo/sheet') return photoSheet(fd);
+    if (path === '/api/photo/finish') return photoFinish(fd);
+    if (path === '/api/photo/remove') {
+      if (PH) PH.sheets = PH.sheets.filter(sh => sh.entry.sheet_id !== String(fd.get('sheet_id')));
+      return json({ ok: true, count: PH ? PH.sheets.length : 0 });
+    }
+    if (path === '/api/photo/cancel') { if (PH) { PH.worker.terminate(); PH = null; } return json({ ok: true }); }
+    return json({ error: 'not found' }, 404);
+  }
+
   // ---------- Excel export (mirrors api_export_excel) ----------
   async function exportExcel(payload) {
     const ExcelJS = await loadExcel();
@@ -307,6 +415,7 @@
       return json({ result: run.result, edits: run.edits || {} });
     }
     if (path === '/api/export_excel' && method === 'POST') return exportExcel(JSON.parse(opts.body || '{}'));
+    if (path.startsWith('/api/photo/') && method === 'POST') return photoApi(path, opts);
     return json({ error: 'not found' }, 404);
   }
 
