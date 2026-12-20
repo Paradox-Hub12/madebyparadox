@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JustGrade</title>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -69,6 +70,23 @@
   .field label{ display:block; font-size:0.85rem; color:var(--muted); margin-bottom:6px; font-weight:600; }
   .field input[type=number]{ padding:7px 9px; border:1px solid var(--line); border-radius:6px; background:var(--surface-2); color:var(--ink); width:90px; font-family:var(--font-mono); }
   .filehint{ font-size:0.78rem; color:var(--muted); margin-top:3px; }
+  .mode-switch{ display:inline-flex; border:1.5px solid var(--ink); border-radius:999px; overflow:hidden; margin:0 0 16px; }
+  .mode-switch button{ border-radius:0; background:var(--surface); color:var(--ink); padding:8px 16px; border:none; font-weight:600; }
+  .mode-switch button[aria-pressed="true"]{ background:var(--accent); color:var(--on-accent); }
+  .cam-step{ border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:14px; background:var(--surface-2); }
+  .cam-step h3{ margin:0 0 4px; font-size:1rem; }
+  .cam-step .cam-actions{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  .cam-msg{ margin-top:10px; font-size:0.88rem; }
+  .cam-msg.retake{ background:var(--incorrect-bg); color:var(--incorrect); border-radius:10px; padding:9px 12px; font-weight:600; }
+  .cam-msg.ok{ background:var(--correct-bg); color:var(--ink); border-radius:10px; padding:9px 12px; }
+  #camList{ list-style:none; padding:0; margin:12px 0 0; display:grid; gap:6px; }
+  #camList li{ display:grid; grid-template-columns:auto 1fr auto auto; gap:10px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:0.88rem; }
+  #camList .n{ font-family:var(--font-mono); color:var(--muted); min-width:2.2em; }
+  #camList .who{ display:flex; gap:6px 8px; align-items:center; flex-wrap:wrap; min-width:0; }
+  #camList .score{ font-weight:700; }
+  #camList .sid{ font-family:var(--font-mono); }
+  #camList button.ghost{ padding:4px 2px; }
+  .cam-busy{ color:var(--muted); font-size:0.88rem; margin-top:10px; }
   input[type=radio], input[type=checkbox]{ accent-color:var(--accent); }
 
   .dropzone{ border:2px dashed var(--accent-line); border-radius:12px; padding:16px 14px; text-align:center; color:var(--muted); font-size:0.85rem; cursor:pointer; background:var(--accent-soft); transition:all .15s; }
@@ -109,7 +127,8 @@
   .card.c-correct{ border-top-color:var(--accent); } .card.c-correct .n{ color:var(--correct); }
   .inline-warning{ background:var(--review-bg); color:var(--ink); border:1px solid var(--review-line); border-radius:12px; padding:9px 14px; font-size:0.85rem; margin-bottom:16px; }
 
-  .tabs{ display:flex; gap:6px; margin-bottom:14px; border-bottom:1px solid var(--line); }
+  .tabs{ display:flex; gap:6px; margin-bottom:14px; border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none; }
+  .tab{ flex:none; white-space:nowrap; }
   .tab{ padding:9px 16px; cursor:pointer; font-size:0.9rem; color:var(--muted); font-weight:600; border-bottom:3px solid transparent; margin-bottom:-1px; }
   .tab.active{ color:var(--ink); border-bottom-color:var(--accent); }
   .tabpanel{ display:none; } .tabpanel.active{ display:block; }
@@ -229,8 +248,40 @@
       <button class="ghost" id="restoreDismiss">Dismiss</button>
       <button class="ghost" id="restoreForget" title="Delete the saved batch from this browser">Forget</button>
     </div>
+    <div class="mode-switch no-print" role="group" aria-label="How to add the sheets">
+      <button type="button" id="modePdf" aria-pressed="true">📄 Scanned PDFs</button>
+      <button type="button" id="modeCamera" aria-pressed="false">📷 Use camera</button>
+    </div>
     <div class="grid">
       <div>
+        <div id="cameraPanel" hidden>
+          <div class="cam-step">
+            <h3>1 · Answer key</h3>
+            <div class="filehint">Lay the filled-in key flat in good light and photograph the whole sheet, black marks included. On a computer, choose a photo instead.</div>
+            <div class="cam-actions">
+              <button type="button" class="primary" id="camKeyBtn">📷 Photo of the answer key</button>
+              <input type="file" id="camKeyInput" accept="image/*" capture="environment" hidden>
+            </div>
+            <div class="cam-msg" id="camKeyMsg" hidden></div>
+          </div>
+          <div class="cam-step" id="camSheetStep" hidden>
+            <h3>2 · Student sheets</h3>
+            <div class="filehint">One photo per sheet. Each one is read straight away; a photo that can't be read safely asks for a retake and isn't added.</div>
+            <div class="cam-actions">
+              <button type="button" class="primary" id="camSheetBtn">📷 Photo of the next sheet</button>
+              <button type="button" class="secondary" id="camPickBtn">Choose photos…</button>
+              <input type="file" id="camSheetInput" accept="image/*" capture="environment" hidden>
+              <input type="file" id="camPickInput" accept="image/*" multiple hidden>
+            </div>
+            <div class="cam-msg" id="camSheetMsg" hidden></div>
+            <ol id="camList"></ol>
+            <div class="cam-actions">
+              <button type="button" class="primary" id="camDoneBtn" disabled>Done: show results</button>
+              <span class="filehint" id="camCount"></span>
+            </div>
+          </div>
+        </div>
+        <div id="pdfInputs">
         <div class="field">
           <label>Answer key (single filled-in sheet, PDF)</label>
           <div class="dropzone" id="dz-key"><input type="file" id="keyFile" accept=".pdf"><div>Drag &amp; drop or <span class="browse">browse</span></div><div class="fname" id="fn-key"></div></div>
@@ -242,6 +293,7 @@
         <div class="field">
           <label>Student sheets (one or more PDFs, each can have many pages)</label>
           <div class="dropzone" id="dz-students"><input type="file" id="studentFiles" accept=".pdf" multiple><div>Drag &amp; drop or <span class="browse">browse</span></div><div class="fname" id="fn-students"></div></div>
+        </div>
         </div>
       </div>
       <div>
@@ -277,7 +329,7 @@
             <div><span style="font-size:0.82rem; color:var(--muted);">Function</span><input type="text" id="catFunction" placeholder="e.g. 36-50" style="width:100%; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font-family:var(--font-mono);"></div>
           </div>
         </div>
-        <div class="field">
+        <div class="field" id="doubleCheckField">
           <label>Double-check methods <span style="color:var(--muted); font-weight:400;">(optional — off by default, never change a score, only add a flag if something disagrees)</span></label>
           <label style="display:flex; gap:6px; margin-bottom:4px;"><input type="checkbox" class="secondary-check" value="local" checked> <b>Local search for slightly-off marks</b> — strongly advised, catches faint/partial marks (roughly doubles processing time)</label>
           <label style="display:flex; gap:6px;"><input type="checkbox" class="secondary-check" value="block6"> Cross-check page alignment using the blank Q101–120 columns</label>
@@ -362,6 +414,7 @@
 <details class="panel about no-print" id="aboutPanel">
     <summary>About JustGrade</summary>
     <p>JustGrade grades DLI Form 6748a OMR answer sheets (ALCPT and Book Quiz) right here in your browser. Every sheet is read on this computer: nothing is uploaded. Your last batch is kept in this browser until you grade the next one, for 30 days at most, or until you click <b>Forget</b> on the Last session banner.</p>
+    <p>Version <span id="aboutVersion"></span></p>
     <p><a href="/grade/guide/" target="_blank" rel="noopener">User guide</a> · <a href="/grade/" target="_blank" rel="noopener">madebyparadox.com/grade</a> · <a href="LICENSES.txt" target="_blank" rel="noopener">Open source (AGPL)</a></p>
     <!-- Made by Paradox: website + WhatsApp QR codes (from src/brand/qr_block.py grade). Required in every app. -->
 <section class="mbp-reach" aria-label="Get in touch with Made by Paradox">
@@ -403,6 +456,7 @@
   </div>
 </div>
 
+<script>const APP_VERSION = "1.3.0"; window.APP_VERSION = APP_VERSION;</script>
 <script src="local-api.js"></script>
 <script>if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 <script>
@@ -1374,6 +1428,7 @@ document.getElementById('printPdfBtn').addEventListener('click', ()=> window.pri
   try{
     const info = await (await fetch('/api/info')).json();
     document.getElementById('versionLabel').textContent = `JustGrade v${info.version}`;
+    document.getElementById('aboutVersion').textContent = info.version;
   } catch(e){}
   try{
     const last = await (await fetch('/api/last_session')).json();
@@ -1406,6 +1461,126 @@ document.getElementById('printPdfBtn').addEventListener('click', ()=> window.pri
       document.getElementById('restoreBanner').hidden = true;
     };
   } catch(e){}
+})();
+
+// ---------- camera mode (browser version only): key photo first, then sheet by sheet ----------
+(function(){
+  const $ = id => document.getElementById(id);
+  let sheetCount = 0, keyRead = false, busy = false;
+  function setMode(cam){
+    $('modePdf').setAttribute('aria-pressed', String(!cam));
+    $('modeCamera').setAttribute('aria-pressed', String(cam));
+    $('cameraPanel').hidden = !cam; $('pdfInputs').hidden = cam;
+    $('doubleCheckField').hidden = cam; $('gradeBtn').hidden = cam;
+    $('error').textContent = '';
+  }
+  $('modePdf').addEventListener('click', ()=>setMode(false));
+  $('modeCamera').addEventListener('click', ()=>setMode(true));
+  function settings(){
+    const fd = new FormData();
+    const rosterFile = $('rosterFile').files[0];
+    if(rosterFile) fd.append('roster', rosterFile);
+    const quizType = document.querySelector('input[name="quizType"]:checked').value;
+    fd.append('listening_end', $('listeningEnd').value);
+    fd.append('reading_end', $('readingEnd').value);
+    fd.append('quiz_type', quizType);
+    fd.append('test_name', $('testName').value.trim());
+    if(quizType === 'book'){
+      fd.append('cat_vocabulary', $('catVocabulary').value); fd.append('cat_grammar', $('catGrammar').value);
+      fd.append('cat_skill', $('catSkill').value); fd.append('cat_function', $('catFunction').value);
+    }
+    return fd;
+  }
+  function msg(id, text, kind){ const el = $(id); el.hidden = !text; el.className = 'cam-msg' + (kind ? ' ' + kind : ''); el.textContent = text || ''; }
+  async function post(path, fd){
+    const r = await fetch(path, {method:'POST', body:fd});
+    const j = await r.json();
+    if(!r.ok) throw new Error(j.error || 'Unknown error');
+    return j;
+  }
+  function setBusy(b){ busy = b; ['camKeyBtn','camSheetBtn','camPickBtn','camDoneBtn'].forEach(id => $(id).disabled = b || (id === 'camDoneBtn' && !sheetCount)); }
+  function updateCount(){
+    $('camCount').textContent = sheetCount ? sheetCount + (sheetCount === 1 ? ' sheet' : ' sheets') : '';
+    $('camDoneBtn').disabled = busy || !sheetCount;
+  }
+  const qList = qs => qs.length > 8 ? qs.slice(0, 8).join(', ') + '…' : qs.join(', ');
+
+  $('camKeyBtn').addEventListener('click', ()=>$('camKeyInput').click());
+  $('camKeyInput').addEventListener('change', async e=>{
+    const f = e.target.files[0]; e.target.value = '';
+    if(!f || busy) return;
+    if(sheetCount && !confirm('A new answer key starts again: the ' + sheetCount + ' sheet(s) photographed so far are dropped.\n\nContinue?')) return;
+    setBusy(true);
+    msg('camKeyMsg', keyRead ? 'Reading the answer key…' : 'Reading the answer key… The first photo also loads the reader (about 25 MB, once).', '');
+    try{
+      const fd = settings(); fd.append('image', f);
+      const j = await post('/api/photo/key', fd);
+      if(j.retake){ msg('camKeyMsg', 'Retake: ' + j.retake, 'retake'); return; }
+      keyRead = true; sheetCount = 0; $('camList').innerHTML = ''; msg('camSheetMsg', '');
+      let t = 'Key read: ' + j.answered + ' of ' + j.out_of + ' questions have one answer.';
+      if(j.blank.length) t += ' No answer on Q' + qList(j.blank) + '.';
+      if(j.multiple.length) t += ' Two answers on Q' + qList(j.multiple) + '.';
+      if(j.notes.length) t += ' ' + j.notes.join(' ');
+      if(j.blank.length || j.multiple.length) t += ' Those questions are left out of every score: fix the key and photograph it again if that is a mistake.';
+      msg('camKeyMsg', t, j.blank.length || j.multiple.length ? 'retake' : 'ok');
+      $('camKeyBtn').textContent = '📷 Photograph the key again';
+      $('camSheetStep').hidden = false;
+      updateCount();
+    } catch(err){ msg('camKeyMsg', 'Could not read that photo: ' + err.message, 'retake'); }
+    finally{ setBusy(false); updateCount(); }
+  });
+
+  function addRow(sh){
+    const li = document.createElement('li');
+    const who = sh.name ? escapeHtml(sh.name)
+      : !sh.student_id ? '<span class="tag unmatched">no ID read</span>'
+      : sh.roster_status === 'unmatched' ? '<span class="tag unmatched">not on roster</span>' : '';
+    const flags = sh.flags ? '<span class="tag review">' + sh.flags + (sh.flags === 1 ? ' flag' : ' flags') + '</span>' : '';
+    const scan = sh.notes && sh.notes.length ? '<span class="tag review" title="' + escapeHtml(sh.notes.join(' ')) + '">check scan</span>' : '';
+    li.innerHTML = '<span class="n">#' + sh.n + '</span><span class="who"><span class="sid">' + escapeHtml(sh.student_id || '?????') + '</span>' + who + flags + scan + '</span>' +
+      '<span class="score">' + sh.overall + '/' + sh.out_of + '</span><button type="button" class="ghost" title="Remove this sheet">Remove</button>';
+    li.querySelector('button').addEventListener('click', async ()=>{
+      if(busy) return;
+      const fd = new FormData(); fd.append('sheet_id', sh.sheet_id);
+      try{ const j = await post('/api/photo/remove', fd); li.remove(); sheetCount = j.count; updateCount(); } catch(err){ msg('camSheetMsg', err.message, 'retake'); }
+    });
+    $('camList').prepend(li);
+  }
+  async function readSheets(files){
+    if(!files.length || busy) return;
+    setBusy(true);
+    let added = 0, refused = [];
+    try{
+      for(let i = 0; i < files.length; i++){
+        msg('camSheetMsg', files.length > 1 ? 'Reading photo ' + (i + 1) + ' of ' + files.length + '…' : 'Reading the sheet…', '');
+        const fd = settings(); fd.append('image', files[i]);
+        let j;
+        try{ j = await post('/api/photo/sheet', fd); }
+        catch(err){ refused.push((files.length > 1 ? files[i].name + ': ' : '') + 'could not read that photo (' + err.message + ')'); continue; }
+        if(j.retake){ refused.push((files.length > 1 ? files[i].name + ': ' : '') + j.retake); continue; }
+        addRow(j.sheet); sheetCount = j.count; added++;
+      }
+      if(refused.length) msg('camSheetMsg', 'Retake' + (refused.length > 1 ? ' (' + refused.length + ' photos)' : '') + ': ' + refused.join(' · '), 'retake');
+      else msg('camSheetMsg', added === 1 ? 'Sheet read. Next one?' : added + ' sheets read.', 'ok');
+    } finally{ setBusy(false); updateCount(); }
+  }
+  $('camSheetBtn').addEventListener('click', ()=>$('camSheetInput').click());
+  $('camPickBtn').addEventListener('click', ()=>$('camPickInput').click());
+  $('camSheetInput').addEventListener('change', e=>{ const fs = [...e.target.files]; e.target.value = ''; readSheets(fs); });
+  $('camPickInput').addEventListener('change', e=>{ const fs = [...e.target.files]; e.target.value = ''; readSheets(fs); });
+  $('camDoneBtn').addEventListener('click', async ()=>{
+    if(busy || !sheetCount) return;
+    if(hasEdits() && !confirm('Showing these results replaces the current results, including your corrections. Export first if you need them.\n\nContinue?')) return;
+    setBusy(true);
+    try{
+      const j = await post('/api/photo/finish', settings());
+      keyRead = false; sheetCount = 0; $('camList').innerHTML = '';
+      msg('camKeyMsg', ''); msg('camSheetMsg', ''); $('camSheetStep').hidden = true;
+      $('camKeyBtn').textContent = '📷 Photo of the answer key';
+      loadResults(j.result, null);
+    } catch(err){ msg('camSheetMsg', 'Could not finish: ' + err.message, 'retake'); }
+    finally{ setBusy(false); updateCount(); }
+  });
 })();
 
 function escapeHtml(t){ return String(t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }

@@ -1,7 +1,7 @@
 ---
 title: How to use JustGrade
-intro: Open JustGrade in your browser (or install it on Windows), grade a batch of DLI Form 6748a answer sheets, check anything the scanner wasn't sure about, and export clean scores. Everything runs on your own computer.
-updated: 8 December 2026
+intro: Open JustGrade in your browser (or install it on Windows), grade a batch of DLI Form 6748a answer sheets from scans or straight from your phone's camera, check anything it wasn't sure about, and export clean scores. Everything runs on your own computer or phone. This guide covers JustGrade 1.3.0 in the browser and 1.2.2 on Windows.
+updated: 20 December 2026
 ---
 
 ## Open it in your browser
@@ -113,6 +113,29 @@ If you add the same PDF twice, the copy is skipped. Two different files with the
 
 ![Progress bar](img/progress.webp "The progress bar while grading.")
 
+## Grade with your phone's camera
+No scanner? In the browser version, JustGrade can read the sheets from photos: the answer key first, then one photo per student sheet. It works on a phone or tablet (open [madebyparadox.com/grade](/grade/) and tap `Open JustGrade`), and on a computer with photos you've already taken. The Windows app reads scans only.
+
+1. Set the **quiz type**, **section split**, **test name** and **roster** as usual.
+2. Tap `📷 Use camera` at the top of the Upload & grade panel.
+3. Tap `Photo of the answer key` and photograph the filled-in key. JustGrade reads it and says how many questions have one answer. A blank or doubled key answer is named, so you can fix the key and photograph it again.
+4. Tap `Photo of the next sheet` for each student sheet. Each one is read in a couple of seconds and added to the list with its ID and score. `Choose photos…` adds several photos you've already taken; `Remove` takes a sheet out.
+5. Tap `Done: show results`. You get the usual results: summary cards, the Students tab, the sheet window, exports and Restore.
+
+![Camera mode on a phone](img/camera.webp "Camera mode on a phone: the key is read, and three sheets are in the list with their scores. IDs are blurred here.")
+
+**For a photo that reads first time:**
+
+- Lay the sheet flat on a dark or plain surface, in good light, with no shadow from your hand or phone across it.
+- Get the whole sheet in, including the black marks along the top and left edge. A sheet turned or held sideways is fine.
+- Fill most of the picture with the sheet, and hold the phone still so the photo is sharp.
+
+**When JustGrade asks for a retake**, it couldn't read that photo safely, so nothing was added. The message says why: it couldn't find the black marks, the sheet is too small in the photo, the photo is blurred, or part of the sheet couldn't be lined up (a shadow, a fold or an edge cut off). Take that sheet again.
+
+**Shiny pencil.** Pencil can catch the light and look pale grey in a photo. JustGrade looks again at those answers by colour, reads them, and tags the sheet **check scan** with the question numbers, so you can check them in the sheet window.
+
+In testing, every answer and every student ID on real phone photos was read correctly, including photos at a steep angle, turned sideways, with an edge cut off or with a keyboard in the shot. As with scans, open any sheet with a flag or a **check scan** tag before you export.
+
 ## Reading your results
 **Check the key first.** If a red banner appears above the summary cards, the key has a question with no answer or two answers. That question is left out of every score; if it's a mistake, fix the key sheet and grade again. Then click `View answer key reading` to see every key answer circled. If the key was misread, every score is wrong.
 
@@ -217,6 +240,7 @@ The JustGRADE folder includes `sample_roster_format.xlsx` as a working example.
 - **"Reading the roster needs the add-ons…" or Excel export fails.** The same missing add-ons. Close JustGrade, open it again and choose `Yes`, or run `py -m pip install pandas openpyxl`. Export CSV works in the meantime.
 - **JustGrade.pyw does nothing.** Double-click **JustGrade (debug console).bat** instead. It opens the same app with a window behind it that shows any error. Send us a screenshot of it.
 - **A fix or new version isn't showing.** An old copy is still open or in use. Close JustGrade, delete the old folder, unzip the new one and open it again.
+- **A photo keeps asking for a retake.** Lay the sheet flat in good light, get the whole sheet and its black marks in the picture, move closer so the sheet fills it, and hold still. If one photo still won't read, scan that sheet instead.
 - **"registration mark mismatch" or "page alignment does not fit".** That page is cropped, folded, sideways, tilted more than about 5°, or very dark. Rescan it flat and straight, then grade again.
 - **A red key warning.** A bubble was missed or doubled on the key. Fix the key and grade again, or accept that those questions are left out.
 - **"alignment check: disabled".** Questions 101–120 weren't blank on most sheets. Scores are fine; only the extra check is skipped.
@@ -226,4 +250,4 @@ The JustGRADE folder includes `sample_roster_format.xlsx` as a working example.
 Still stuck? Email [hello@madebyparadox.com](mailto:hello@madebyparadox.com?subject=JustGrade%20help) with a screenshot, or open **About JustGrade** at the bottom of the app: it has QR codes for this page and for our WhatsApp chat.
 
 ## Privacy
-JustGrade runs on your own computer, in the browser or as a Windows app. Answer sheets, rosters and scores never leave it: nothing is uploaded, and there's no account. The browser version keeps your last batch (results, corrections and sheet images) in this browser's own storage, so you can restore it; grading a new batch replaces it, it's cleared after 30 days, and `Forget` deletes it at once. The Windows app keeps it in its own folder.
+JustGrade runs on your own computer, in the browser or as a Windows app. Answer sheets, photos, rosters and scores never leave it (photos are read on the phone or computer that took them): nothing is uploaded, and there's no account. The browser version keeps your last batch (results, corrections and sheet images) in this browser's own storage, so you can restore it; grading a new batch replaces it, it's cleared after 30 days, and `Forget` deletes it at once. The Windows app keeps it in its own folder.

@@ -3,7 +3,6 @@
 // PDF renderer (MuPDF) and image library (OpenCV) builds, so every page is
 // read from the same pixels with the same rules. Made by Paradox.
 
-export const VERSION = '1.2.2';
 export const CHOICE_LABELS = ['a', 'b', 'c', 'd'];
 const DPI = 300;
 const NUM_BLOCKS = 6;
@@ -28,6 +27,7 @@ export const DEFAULT_SECTIONS = [['Listening', 1, 66], ['Reading', 67, 100]];
 
 let cv = null, mupdf = null;
 export function setLibs(opencv, mupdfLib) { cv = opencv; mupdf = mupdfLib; }
+export const getCv = () => cv;
 
 // ---------- numpy-compatible helpers ----------
 
@@ -59,7 +59,7 @@ function npMean(a, single = false) {
   const s = npSum(a, 0, a.length, single);
   return single ? f32(s / a.length) : s / a.length;
 }
-function npMedian(a) {
+export function npMedian(a) {
   const s = Float64Array.from(a).sort();
   const n = s.length;
   if (n % 2) return s[(n - 1) / 2];
@@ -259,7 +259,7 @@ export function sampleFillScore(gray, cx, cy, radius) {
 
 // ---------- template (bubble grid from the key or a blank sheet) ----------
 
-function detectAllCircles(gray, minR = 11, maxR = 20) {
+export function detectAllCircles(gray, minR = 11, maxR = 20) {
   const blur = new cv.Mat(); cv.medianBlur(gray, blur, 3);
   const circ = new cv.Mat();
   cv.HoughCircles(blur, circ, cv.HOUGH_GRADIENT, 1, 20, 60, 22, minR, maxR);
@@ -361,13 +361,13 @@ export function classify(fills, base = null) {
   return [top1, 'single'];
 }
 
-function sheetBlankCutoff(rows) {
+export function sheetBlankCutoff(rows) {
   const marked = rows.map(r => Math.max(...r) - Math.min(...r)).filter(sp => sp >= FAINT_FLOOR);
   if (marked.length < FAINT_MIN_ROWS) return BLANK_SPREAD;
   return Math.min(Math.max(FAINT_K * npMedian(marked), FAINT_FLOOR), BLANK_SPREAD);
 }
 
-function classifyRow(fills, base, cutoff) {
+export function classifyRow(fills, base, cutoff) {
   const spread = Math.max(...fills) - Math.min(...fills);
   if (cutoff >= BLANK_SPREAD || spread >= BLANK_SPREAD || spread < cutoff) return classify(fills, base);
   const order = orderDesc(fills);
