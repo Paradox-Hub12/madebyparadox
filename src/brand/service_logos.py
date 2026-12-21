@@ -48,6 +48,7 @@ SERVICES = {
     'press':  ('Press',  '#0891B2'),
     'chalk':  ('Chalk',  '#64748B'),
     'claim':  ('Claim',  '#A4824A'),   # 12 Dec 2026
+    'beam':   ('Beam',   '#7404B0'),   # 21 Dec 2026; on dark use #A445EB, icon letters cream
 }
 
 if __name__ == '__main__':
